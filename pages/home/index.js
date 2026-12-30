@@ -14,6 +14,7 @@ Page({
     isLoggedIn: false,
     stories: [],
     filteredStories: [],
+    sectionTitle: '全部故事',
     userPictureBooks: [],
     loading: true,
     searchText: '',
@@ -216,6 +217,7 @@ Page({
             that.setData({
               stories: [],
               filteredStories: [],
+    sectionTitle: '全部故事',
               loading: false
             });
           }
@@ -393,7 +395,15 @@ Page({
       });
     }
 
-    that.setData({ filteredStories: filtered });
+    var sectionTitle = '全部故事 (' + filtered.length + ')';
+    if (selectedStoryType === 'featured') {
+      sectionTitle = '精选故事 (' + filtered.length + ')';
+    } else if (selectedStoryType === 'interactive') {
+      sectionTitle = '互动故事 (' + filtered.length + ')';
+    } else if (selectedStoryType === 'user_generated') {
+      sectionTitle = 'Q版形象故事 (' + filtered.length + ')';
+    }
+    that.setData({ filteredStories: filtered, sectionTitle: sectionTitle });
   },
 
   // 场景推荐

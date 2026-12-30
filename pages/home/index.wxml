@@ -1,7 +1,7 @@
 <!-- 灵犀绘梦 - 首页 -->
 <!-- AI陪伴，绘出童年梦想 -->
 
-<view class="page-container" >
+<view class="page-container">
 
   <!-- 未登录时显示登录引导 -->
   <view wx:if="{{!isLoggedIn}}" class="login-guide-container">
@@ -43,26 +43,15 @@
   </view>
 
   <scroll-view scroll-y class="scroll-container">
-    <!-- 顶部标题区域 -->
-    <view class="header-section">
-      <text class="app-title gradient-text">灵犀绘梦</text>
-      <text class="app-subtitle">AI陪伴，绘出童年梦想</text>
-    </view>
-
-    <!-- 每日签到入口 -->
-    <view class="checkin-banner" bindtap="goToDailyCheckin">
-      <view class="checkin-banner-glow"></view>
-      <view class="checkin-banner-left">
-        <view class="checkin-banner-icon">
-          <image class="checkin-banner-emoji emoji-icon" src="/assets/icons/1f31f.png" mode="aspectFit" />
-        </view>
-        <view class="checkin-banner-text">
-          <text class="checkin-banner-title">每日签到</text>
-          <text class="checkin-banner-desc">{{checkin.checkedToday ? ('今日已签到 · 连续 ' + checkin.currentStreak + ' 天') : (checkin.currentStreak > 0 ? ('已连续签到 ' + checkin.currentStreak + ' 天，今天别断哦') : '每天签到，点亮成长小星星')}}</text>
-        </view>
+    <!-- 顶部：品牌 + 签到胶囊 -->
+    <view class="home-head">
+      <view class="home-head-left">
+        <text class="home-eyebrow">灵犀绘梦 · 亲子共读</text>
+        <text class="home-title">今天想读点什么？</text>
       </view>
-      <view class="checkin-banner-btn {{checkin.checkedToday ? 'checkin-banner-btn-done' : ''}}">
-        <text class="checkin-banner-btn-text">{{checkin.checkedToday ? '已签到 ✓' : '去签到'}}</text>
+      <view class="home-checkin-chip {{checkin.checkedToday ? 'home-checkin-chip-done' : ''}}" bindtap="goToDailyCheckin">
+        <image class="home-checkin-icon emoji-icon" src="/assets/icons/1f31f.png" mode="aspectFit" />
+        <text class="home-checkin-text">{{checkin.checkedToday ? ('已签到 ' + checkin.currentStreak + ' 天') : '签到'}}</text>
       </view>
     </view>
 
@@ -74,138 +63,80 @@
       </view>
     </view>
 
-    <!-- 场景推荐 -->
-    <view class="scene-card card-base" bindtap="handleSceneRecommend">
-      <view class="card-content-row">
-        <image class="card-icon emoji-icon" src="/assets/icons/1f305.png" mode="aspectFit" />
-        <view class="card-text-area">
-          <text class="card-title">{{recommendedScene}}时光</text>
-          <text class="card-desc">为您精选适合此刻的故事</text>
-        </view>
+    <!-- 主 CTA：场景推荐 -->
+    <view class="home-hero" bindtap="handleSceneRecommend" hover-class="home-hero-hover">
+      <view class="home-hero-top">
+        <image class="home-hero-icon emoji-icon" src="/assets/icons/1f305.png" mode="aspectFit" />
+        <text class="home-hero-kicker">{{recommendedScene}}时光</text>
       </view>
-      <text class="card-arrow">›</text>
+      <text class="home-hero-title">为孩子挑一个{{recommendedScene}}故事</text>
+      <text class="home-hero-desc">为您精选适合此刻的故事，点开就能听</text>
+      <view class="home-hero-btn">
+        <text class="home-hero-btn-text">去看看</text>
+        <text class="home-hero-arrow">›</text>
+      </view>
     </view>
 
-    <!-- AI故事生成入口 -->
-    <view class="ai-story-card card-base" bindtap="goToAiStoryGenerator">
-      <view class="card-content-row">
-        <image class="card-icon emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
-        <view class="card-text-area">
-          <text class="card-title card-title-white">AI故事生成</text>
-          <text class="card-desc card-desc-white">专属于孩子的独特故事</text>
-        </view>
+    <!-- 快捷入口：2×2 网格 -->
+    <view class="home-quick-grid">
+      <view class="home-quick home-quick-story" bindtap="goToAiStoryGenerator">
+        <image class="home-quick-icon emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
+        <text class="home-quick-title">AI 故事生成</text>
+        <text class="home-quick-desc">专属孩子的独特故事</text>
       </view>
-      <text class="card-arrow card-arrow-white">›</text>
+      <view class="home-quick home-quick-book" bindtap="goToPictureBookGenerator">
+        <view class="home-quick-badge"><text class="home-quick-badge-text">NEW</text></view>
+        <image class="home-quick-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
+        <text class="home-quick-title">Q版绘本生成</text>
+        <text class="home-quick-desc">上传照片，生成专属绘本</text>
+      </view>
+      <view class="home-quick home-quick-draw" bindtap="goToAiDrawing">
+        <image class="home-quick-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
+        <text class="home-quick-title">AI 创意画板</text>
+        <text class="home-quick-desc">文生图 · 图生图</text>
+      </view>
+      <view class="home-quick home-quick-video" bindtap="goToPictureBookVideo">
+        <view class="home-quick-badge"><text class="home-quick-badge-text">NEW</text></view>
+        <image class="home-quick-icon emoji-icon" src="/assets/icons/1f3ac.png" mode="aspectFit" />
+        <text class="home-quick-title">绘本动画视频</text>
+        <text class="home-quick-desc">选时长 · 图片引导 · 拼接动画</text>
+      </view>
     </view>
 
-    <!-- AI绘本生成入口 -->
-    <view class="picture-book-card card-base" bindtap="goToPictureBookGenerator">
-      <view class="card-content-row">
-        <image class="card-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
-        <view class="card-text-area">
-          <view class="title-with-badge">
-            <text class="card-title card-title-white">Q版绘本生成</text>
-            <view class="new-badge">
-              <text class="badge-text">NEW</text>
-            </view>
-          </view>
-          <text class="card-desc card-desc-white">上传照片，生成专属Q版绘本故事</text>
+    <!-- 宽卡入口：AI 语音聊天 -->
+    <view class="home-wide-entry" bindtap="goToAiChat" hover-class="home-wide-hover">
+      <image class="home-wide-icon emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
+      <view class="home-wide-body">
+        <view class="home-wide-title-row">
+          <text class="home-wide-title">AI 语音聊天</text>
+          <view class="home-wide-badge"><text class="home-wide-badge-text">HOT</text></view>
         </view>
+        <text class="home-wide-desc">和故事精灵聊聊天，支持语音</text>
       </view>
-      <text class="card-arrow card-arrow-white">›</text>
+      <text class="home-wide-arrow">›</text>
     </view>
 
-    <!-- AI 聊天入口 -->
-    <view class="ai-chat-card card-base" bindtap="goToAiChat">
-      <view class="card-content-row">
-        <image class="card-icon emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
-        <view class="card-text-area">
-          <view class="title-with-badge">
-            <text class="card-title card-title-white">AI 语音聊天</text>
-            <view class="new-badge">
-              <text class="badge-text">HOT</text>
-            </view>
-          </view>
-          <text class="card-desc card-desc-white">与 AI 对话，支持语音聊天</text>
-        </view>
+    <!-- 成长陪伴（家长区） -->
+    <view class="home-growth">
+      <view class="home-growth-head">
+        <text class="home-growth-title">成长陪伴</text>
+        <text class="home-growth-sub">家长看得到孩子的成长</text>
       </view>
-      <text class="card-arrow card-arrow-white">›</text>
-    </view>
-
-    <!-- AI 创意画板入口（文生图 / 图生图） -->
-    <view class="ai-drawing-card card-base" bindtap="goToAiDrawing">
-      <view class="card-content-row">
-        <image class="card-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
-        <view class="card-text-area">
-          <view class="title-with-badge">
-            <text class="card-title card-title-white">AI 创意画板</text>
-            <view class="new-badge">
-              <text class="badge-text">NEW</text>
-            </view>
-          </view>
-          <text class="card-desc card-desc-white">文生图 · 图生图，一句话画出绘本插画</text>
+      <view class="home-growth-grid">
+        <view class="home-growth-item" bindtap="goToAbilityReport">
+          <image class="home-growth-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" />
+          <text class="home-growth-name">能力汇报</text>
+          <text class="home-growth-desc">定期成长报告</text>
         </view>
-      </view>
-      <text class="card-arrow card-arrow-white">›</text>
-    </view>
-
-    <!-- 绘本动画视频入口 -->
-    <view class="picture-book-video-card card-base" bindtap="goToPictureBookVideo">
-      <view class="card-content-row">
-        <image class="card-icon emoji-icon" src="/assets/icons/1f3ac.png" mode="aspectFit" />
-        <view class="card-text-area">
-          <view class="title-with-badge">
-            <text class="card-title card-title-white">绘本动画视频</text>
-            <view class="new-badge">
-              <text class="badge-text">NEW</text>
-            </view>
-          </view>
-          <text class="card-desc card-desc-white">选时长 · 图片引导 · 多镜头拼接动画</text>
+        <view class="home-growth-item" bindtap="goToDataAnalytics">
+          <image class="home-growth-icon emoji-icon" src="/assets/icons/1f4c9.png" mode="aspectFit" />
+          <text class="home-growth-name">数据分析</text>
+          <text class="home-growth-desc">量化评估追踪</text>
         </view>
-      </view>
-      <text class="card-arrow card-arrow-white">›</text>
-    </view>
-
-    <!-- 成长数据中心 -->
-    <view class="growth-center-card">
-      <view class="growth-center-inner">
-        <!-- 主标题 -->
-        <view class="growth-header">
-          <image class="growth-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
-          <view class="growth-text-area">
-            <text class="growth-title">成长数据中心</text>
-            <text class="growth-desc">全方位追踪孩子成长轨迹</text>
-          </view>
-        </view>
-
-        <!-- 功能按钮组 -->
-        <view class="growth-buttons">
-          <!-- 能力汇报 -->
-          <view class="growth-btn" bindtap="goToAbilityReport">
-            <view class="growth-btn-content">
-              <image class="growth-btn-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" />
-              <text class="growth-btn-title">能力汇报</text>
-              <text class="growth-btn-desc">定期成长报告</text>
-            </view>
-          </view>
-
-          <!-- 数据分析 -->
-          <view class="growth-btn" bindtap="goToDataAnalytics">
-            <view class="growth-btn-content">
-              <image class="growth-btn-icon emoji-icon" src="/assets/icons/1f4c9.png" mode="aspectFit" />
-              <text class="growth-btn-title">数据分析</text>
-              <text class="growth-btn-desc">量化评估追踪</text>
-            </view>
-          </view>
-
-          <!-- 能力测试 -->
-          <view class="growth-btn" bindtap="goToAbilityTest">
-            <view class="growth-btn-content">
-              <image class="growth-btn-icon emoji-icon" src="/assets/icons/1f3af.png" mode="aspectFit" />
-              <text class="growth-btn-title">能力测试</text>
-              <text class="growth-btn-desc">前后测对比</text>
-            </view>
-          </view>
+        <view class="home-growth-item" bindtap="goToAbilityTest">
+          <image class="home-growth-icon emoji-icon" src="/assets/icons/1f3af.png" mode="aspectFit" />
+          <text class="home-growth-name">能力测试</text>
+          <text class="home-growth-desc">前后测对比</text>
         </view>
       </view>
     </view>
@@ -269,18 +200,18 @@
     <!-- 故事列表 -->
     <view class="stories-section">
       <text class="section-title">{{sectionTitle}}</text>
-      
+
       <!-- 加载状态 -->
       <view wx:if="{{loading}}" class="loading-state">
         <text class="loading-text">加载中...</text>
       </view>
-      
+
       <!-- 空状态 -->
       <view wx:elif="{{filteredStories.length === 0}}" class="empty-state">
         <image class="empty-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
         <text class="empty-text">暂无故事</text>
       </view>
-      
+
       <!-- 故事列表 -->
       <view wx:else class="stories-grid">
         <view wx:for="{{filteredStories}}" wx:key="id" class="story-card" bindtap="handleStoryClick" data-story="{{item}}" hover-class="story-card-hover">
@@ -298,13 +229,13 @@
           <view wx:elif="{{item.story_type === 'featured'}}" class="story-badge story-badge-featured">
             <view class="badge-label emoji-line"><image class="emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" /><text class="emoji-line-text">精选</text></view>
           </view>
-          
+
           <!-- 故事封面 -->
           <view class="story-cover">
             <image wx:if="{{item.cover_image && !item._imageError}}" class="story-cover-image" src="{{item.cover_image}}" mode="aspectFill" binderror="onImageError" data-index="{{index}}" />
             <image wx:if="{{!item.cover_image || item._imageError}}" class="story-cover-placeholder emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
           </view>
-          
+
           <!-- 故事信息 -->
           <view class="story-info">
             <text class="story-title">{{item.title}}</text>
