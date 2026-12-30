@@ -1,53 +1,48 @@
 <!-- 灵犀绘梦 - 登录页 -->
-
 <view class="login-page">
-  <!-- 背景渐变 -->
-  <view class="bg-gradient"></view>
+  <!-- 氛围光晕 -->
+  <view class="lg-glow lg-glow-a"></view>
+  <view class="lg-glow lg-glow-b"></view>
+  <view class="lg-glow lg-glow-c"></view>
 
-  <!-- 背景装饰元素 -->
-  <view class="bg-decoration">
-    <image class="deco-item deco-1 emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
-    <image class="deco-item deco-2 emoji-icon" src="/assets/icons/1f3b5.png" mode="aspectFit" />
-    <image class="deco-item deco-3 emoji-icon" src="/assets/icons/1f31f.png" mode="aspectFit" />
-    <image class="deco-item deco-4 emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
-    <image class="deco-item deco-5 emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
-    <image class="deco-item deco-6 emoji-icon" src="/assets/icons/1f3ad.png" mode="aspectFit" />
+  <!-- 顶部品牌 Hero -->
+  <view class="lg-hero">
+    <view class="lg-logo">
+      <image class="lg-logo-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
+    </view>
+    <text class="lg-title">灵犀绘梦</text>
+    <text class="lg-subtitle">AI 陪伴，绘出童年梦想</text>
   </view>
 
-  <!-- 主内容区 - 灯箱效果 -->
-  <view class="login-main">
-    <!-- 灯箱白板容器 -->
-    <view class="lightbox-card">
-      <!-- Logo 和标题区域 -->
-      <view class="logo-area">
-        <view class="logo-icon-wrap">
-          <image class="logo-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
-        </view>
-        <text class="page-title">灵犀绘梦</text>
-        <text class="page-subtitle">AI 儿童绘本小程序</text>
+  <!-- 底部毛玻璃面板 -->
+  <view class="lg-sheet">
+    <view class="lg-perks">
+      <view class="lg-perk">
+        <image class="lg-perk-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
+        <text class="lg-perk-text">AI 绘本</text>
       </view>
-
-      <!-- 分隔线 -->
-      <view class="divider-line"></view>
-
-      <!-- 登录按钮区域 -->
-      <view class="login-actions">
-        <!-- 微信登录按钮 -->
-        <button class="btn-wechat-login" loading="{{loginLoading}}" bindtap="handleWechatLogin">
-          <view class="btn-inner">
-            <image class="btn-emoji emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
-            <text class="btn-label">微信一键登录</text>
-          </view>
-        </button>
-
-        <!-- 用户协议提示 -->
-        <view class="agreement-hint">
-          <text>登录即表示同意</text>
-          <text class="link-text" bindtap="goToUserAgreement">《用户协议》</text>
-          <text>和</text>
-          <text class="link-text" bindtap="goToPrivacyPolicy">《隐私政策》</text>
-        </view>
+      <view class="lg-perk">
+        <image class="lg-perk-icon emoji-icon" src="/assets/icons/1f399.png" mode="aspectFit" />
+        <text class="lg-perk-text">语音陪读</text>
       </view>
+      <view class="lg-perk">
+        <image class="lg-perk-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
+        <text class="lg-perk-text">成长报告</text>
+      </view>
+    </view>
+
+    <button class="lg-wechat-btn" loading="{{loginLoading}}" bindtap="handleWechatLogin">
+      <view class="lg-wechat-inner">
+        <image class="lg-wechat-icon emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
+        <text class="lg-wechat-label">微信一键登录</text>
+      </view>
+    </button>
+
+    <view class="lg-agreement">
+      <text class="lg-agreement-text">登录即表示同意</text>
+      <text class="lg-link" bindtap="goToUserAgreement">《用户协议》</text>
+      <text class="lg-agreement-text">和</text>
+      <text class="lg-link" bindtap="goToPrivacyPolicy">《隐私政策》</text>
     </view>
   </view>
 </view>

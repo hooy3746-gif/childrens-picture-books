@@ -1,0 +1,72 @@
+<!-- 阅读数据与偏好 -->
+<view class="page-container">
+  <scroll-view scroll-y class="scroll-view">
+    <view class="page-content">
+
+      <!-- 页面标题 -->
+      <view class="page-header">
+        <text class="page-title">阅读数据与偏好</text>
+        <text class="page-subtitle">看看孩子的阅读足迹，调一调阅读偏好</text>
+      </view>
+
+      <!-- 阅读统计 -->
+      <view class="rd-stats">
+        <view class="rd-stat">
+          <text class="rd-stat-num">{{history.length}}</text>
+          <text class="rd-stat-label">已读故事</text>
+        </view>
+        <view class="rd-stat-divider"></view>
+        <view class="rd-stat">
+          <text class="rd-stat-num">{{completedCount}}</text>
+          <text class="rd-stat-label">完成故事</text>
+        </view>
+      </view>
+
+      <!-- 阅读偏好 -->
+      <view class="rd-card">
+        <text class="rd-card-title">阅读偏好</text>
+
+        <view class="rd-row">
+          <text class="rd-row-label">语言偏好</text>
+          <picker mode="selector" range="{{languages}}" value="{{selectedLanguage}}" bindchange="handleLanguageChange">
+            <view class="rd-picker">
+              <text class="rd-picker-text">{{languages[selectedLanguage]}}</text>
+              <text class="rd-picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="rd-row">
+          <text class="rd-row-label">播放速度</text>
+          <picker mode="selector" range="{{speeds}}" value="{{selectedSpeed}}" bindchange="handleSpeedChange">
+            <view class="rd-picker">
+              <text class="rd-picker-text">{{speeds[selectedSpeed]}}</text>
+              <text class="rd-picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="rd-row">
+          <text class="rd-row-label">系统类型</text>
+          <picker mode="selector" range="{{osOptions}}" value="{{selectedOS}}" bindchange="handleOSChange">
+            <view class="rd-picker">
+              <text class="rd-picker-text">{{osOptions[selectedOS]}}</text>
+              <text class="rd-picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="rd-row">
+          <text class="rd-row-label">语音风格</text>
+          <picker mode="selector" range="{{voiceStyles}}" value="{{selectedVoiceStyle}}" bindchange="handleVoiceStyleChange">
+            <view class="rd-picker">
+              <text class="rd-picker-text">{{voiceStyles[selectedVoiceStyle]}}</text>
+              <text class="rd-picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+    </view>
+  </scroll-view>
+</view>

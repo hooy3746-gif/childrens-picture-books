@@ -1,301 +1,173 @@
-/**
- * 灵犀绘梦 - 登录页样式
- */
+/* 灵犀绘梦 - 登录页 v2（Hero + 毛玻璃底部面板） */
 
 .login-page {
+  position: relative;
   min-height: 100vh;
-  position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48rpx;
+  box-sizing: border-box;
 }
 
-.bg-gradient {
+.lg-glow {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, hsl(45, 95%, 70%) 0%, hsl(50, 100%, 75%) 30%, hsl(48, 100%, 85%) 70%, hsl(42, 100%, 90%) 100%);
-  z-index: 0;
-}
-
-.bg-decoration {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  border-radius: 50%;
   pointer-events: none;
-  z-index: 1;
 }
 
-.deco-item {
-  position: absolute;
-  opacity: 0.25;
-  font-size: 48rpx;
-  animation: float 6s ease-in-out infinite;
+.lg-glow-a {
+  width: 620rpx;
+  height: 620rpx;
+  top: -200rpx;
+  right: -160rpx;
+  background: radial-gradient(circle at 35% 35%, rgba(236, 178, 120, 0.6) 0%, rgba(236, 178, 120, 0) 70%);
 }
 
-.deco-1 {
-  top: 80rpx;
-  left: 48rpx;
-  font-size: 64rpx;
-  animation-delay: 0s;
+.lg-glow-b {
+  width: 520rpx;
+  height: 520rpx;
+  top: 22%;
+  left: -220rpx;
+  background: radial-gradient(circle at 40% 40%, rgba(160, 148, 214, 0.35) 0%, rgba(160, 148, 214, 0) 70%);
 }
 
-.deco-2 {
-  top: 128rpx;
-  right: 64rpx;
-  font-size: 48rpx;
-  animation-delay: 1s;
+.lg-glow-c {
+  width: 480rpx;
+  height: 480rpx;
+  bottom: -160rpx;
+  right: -120rpx;
+  background: radial-gradient(circle at 50% 50%, rgba(120, 178, 150, 0.28) 0%, rgba(120, 178, 150, 0) 70%);
 }
 
-.deco-3 {
-  bottom: 192rpx;
-  left: 64rpx;
-  font-size: 48rpx;
-  animation-delay: 2s;
-}
-
-.deco-4 {
-  bottom: 320rpx;
-  right: 48rpx;
-  font-size: 40rpx;
-  animation-delay: 3s;
-}
-
-.deco-5 {
-  top: 40%;
-  left: 10%;
-  font-size: 36rpx;
-  animation-delay: 4s;
-}
-
-.deco-6 {
-  top: 20%;
-  right: 15%;
-  font-size: 42rpx;
-  animation-delay: 5s;
-}
-
-.login-main {
+/* 顶部品牌 Hero */
+.lg-hero {
   position: relative;
-  width: 100%;
-  max-width: 600px;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 60rpx 0;
 }
 
-.lightbox-card {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(24px);
-  border-radius: 40rpx;
-  box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.15), 0 12rpx 40rpx rgba(0, 0, 0, 0.1), 0 0 0 1rpx rgba(255, 255, 255, 0.4) inset;
-  padding: 96rpx 64rpx;
-  text-align: center;
-  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-}
-
-.logo-area {
-  margin-bottom: 72rpx;
-}
-
-.logo-icon-wrap {
-  width: 180rpx;
-  height: 180rpx;
-  margin: 0 auto 40rpx;
-  background: linear-gradient(135deg, hsl(45, 95%, 88%), hsl(50, 90%, 92%));
-  border-radius: 48rpx;
+.lg-logo {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 64rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 16rpx 40rpx rgba(255, 193, 7, 0.3), 0 6rpx 16rpx rgba(255, 193, 7, 0.2);
-  position: relative;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFF1DE 100%);
+  box-shadow: 0 30rpx 64rpx -20rpx rgba(201, 123, 75, 0.5), 0 0 0 12rpx rgba(255, 255, 255, 0.55);
 }
 
-.logo-icon-wrap::before {
-  content: '';
-  position: absolute;
-  top: -4rpx;
-  left: -4rpx;
-  right: -4rpx;
-  bottom: -4rpx;
-  background: linear-gradient(135deg, hsl(45, 95%, 88%), hsl(50, 90%, 92%));
-  border-radius: 48rpx;
-  z-index: -1;
-  opacity: 0.5;
-  filter: blur(8rpx);
+.lg-logo-icon {
+  width: 104rpx;
+  height: 104rpx;
 }
 
-.logo-icon {
-  font-size: 92rpx;
-  filter: drop-shadow(0 6rpx 12rpx rgba(0, 0, 0, 0.15));
-  animation: pulse 3s ease-in-out infinite;
-}
-
-.page-title {
-  display: block;
-  font-size: 56rpx;
-  font-weight: 700;
-  color: #2d3748;
-  margin-bottom: 20rpx;
-  letter-spacing: 3rpx;
-  text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.08);
-  background: linear-gradient(135deg, hsl(45, 90%, 45%), hsl(50, 85%, 40%));
+.lg-title {
+  margin-top: 40rpx;
+  font-size: 64rpx;
+  font-weight: 800;
+  letter-spacing: 8rpx;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #C97B4B 0%, #D9A05F 55%, #7DB79C 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent;
 }
 
-.page-subtitle {
-  display: block;
-  font-size: 30rpx;
-  color: #718096;
-  letter-spacing: 1.5rpx;
-  font-weight: 400;
+.lg-subtitle {
+  margin-top: 14rpx;
+  font-size: 28rpx;
+  letter-spacing: 2rpx;
+  color: #8A7A6B;
 }
 
-.divider-line {
-  width: 140rpx;
-  height: 8rpx;
-  background: linear-gradient(90deg, transparent, hsl(45, 95%, 75%), transparent);
-  margin: 56rpx auto;
-  border-radius: 4rpx;
-  box-shadow: 0 2rpx 8rpx rgba(255, 193, 7, 0.3);
+/* 底部毛玻璃面板 */
+.lg-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 40rpx 56rpx calc(env(safe-area-inset-bottom) + 44rpx);
+  border-radius: 56rpx 56rpx 0 0;
+  background: rgba(255, 253, 248, 0.86);
+  backdrop-filter: blur(30rpx);
+  -webkit-backdrop-filter: blur(30rpx);
+  border-top: 2rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 -20rpx 60rpx -20rpx rgba(140, 96, 56, 0.22);
 }
 
-.login-actions {
+.lg-perks {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  margin-bottom: 32rpx;
+}
+
+.lg-perk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lg-perk-icon {
+  width: 52rpx;
+  height: 52rpx;
+  margin-bottom: 8rpx;
+}
+
+.lg-perk-text {
+  font-size: 24rpx;
+  color: #7A6A5B;
+}
+
+.lg-wechat-btn {
   width: 100%;
-}
-
-.btn-wechat-login {
-  width: 100%;
-  height: 112rpx;
-  background: linear-gradient(135deg, hsl(160, 65%, 55%), hsl(160, 60%, 50%));
-  border-radius: 56rpx;
-  border: none;
-  color: #ffffff;
-  font-size: 36rpx;
-  font-weight: 600;
-  box-shadow: 0 12rpx 32rpx rgba(102, 204, 153, 0.4), 0 6rpx 16rpx rgba(102, 204, 153, 0.3);
-  margin-bottom: 40rpx;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
+  border-radius: 999rpx;
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(135deg, #4E9C7C 0%, #7DB79C 100%);
+  box-shadow: 0 18rpx 44rpx -8rpx rgba(78, 156, 124, 0.45);
   overflow: hidden;
 }
 
-.btn-wechat-login::after {
-  border: none;
-}
-
-.btn-wechat-login::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s;
-}
-
-.btn-wechat-login:active {
-  transform: scale(0.98);
-  box-shadow: 0 6rpx 20rpx rgba(102, 204, 153, 0.3), 0 3rpx 10rpx rgba(102, 204, 153, 0.2);
-  background: linear-gradient(135deg, hsl(160, 65%, 50%), hsl(160, 60%, 45%));
-}
-
-.btn-inner {
+.lg-wechat-inner {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 20rpx;
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  line-height: normal;
+  min-height: 100rpx;
 }
 
-.btn-emoji {
-  font-size: 48rpx;
-  filter: drop-shadow(0 4rpx 8rpx rgba(0, 0, 0, 0.15));
-  animation: bounce 2s infinite;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
+.lg-wechat-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 12rpx;
 }
 
-.btn-label {
-  font-size: 36rpx;
+.lg-wechat-label {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
   letter-spacing: 2rpx;
-  font-weight: 600;
+}
+
+.lg-agreement {
   display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  line-height: 1;
-  margin-top: 2rpx;
+  margin-top: 24rpx;
 }
 
-.agreement-hint {
-  text-align: center;
+.lg-agreement-text {
   font-size: 24rpx;
-  color: rgba(0, 0, 0, 0.45);
-  line-height: 2.2;
-  letter-spacing: 0.8rpx;
-  margin-top: 32rpx;
+  color: #A08B77;
 }
 
-.link-text {
-  color: hsl(160, 65%, 45%);
-  text-decoration: underline;
-  text-decoration-color: rgba(46, 160, 119, 0.4);
-  text-underline-offset: 6rpx;
-  font-weight: 500;
-}
-
-.link-text:active {
-  color: hsl(160, 65%, 35%);
-  text-decoration-color: rgba(38, 130, 96, 0.6);
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-30rpx) rotate(10deg);
-  }
-}
-
-@keyframes slideUp {
-  0% {
-    opacity: 0;
-    transform: translateY(60rpx);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6rpx);
-  }
+.lg-link {
+  font-size: 24rpx;
+  color: #C97B4B;
 }

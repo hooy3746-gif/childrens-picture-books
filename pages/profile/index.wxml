@@ -65,114 +65,77 @@
 
     <!-- 登录用户视图 -->
     <view wx:if="{{!loading && !isGuest}}" class="user-container">
-      <!-- 顶部：头像横条（点击进入编辑个人信息） -->
-      <view class="profile-avatar-strip" bindtap="handleEditProfile" hover-class="ds-tap-active">
-        <image wx:if="{{avatarUrl}}" class="strip-avatar" src="{{avatarUrl}}" mode="aspectFill" />
-        <view wx:else class="strip-avatar strip-avatar-empty">
-          <image class="strip-avatar-icon emoji-icon" src="/assets/icons/1f464.png" mode="aspectFit" />
-        </view>
-        <view class="strip-body">
-          <text class="strip-name">{{nickname || '点击设置昵称'}}</text>
-          <text class="strip-sub">{{phone ? phone : '点击编辑个人信息'}}</text>
-        </view>
-        <text class="strip-arrow">›</text>
-      </view>
+      <!-- 顶部 Hero：头像横条（点击进入编辑个人信息） -->
+      <view class="profile-hero">
+        <view class="profile-hero-glow"></view>
+        <view class="profile-hero-deco profile-hero-deco-1"></view>
+        <view class="profile-hero-deco profile-hero-deco-2"></view>
 
-      <!-- 金刚区：常用功能 4×2 -->
-      <view class="profile-kk">
-        <view class="kk-item" bindtap="handleMyPictureBooks" hover-class="ds-tap-active">
-          <image class="kk-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
-          <text class="kk-name">我的绘本</text>
-        </view>
-        <view class="kk-item" bindtap="handleViewReport" hover-class="ds-tap-active">
-          <image class="kk-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
-          <text class="kk-name">阅读报告</text>
-        </view>
-        <view class="kk-item" bindtap="handleViewAchievements" hover-class="ds-tap-active">
-          <image class="kk-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
-          <text class="kk-name">成就勋章</text>
-        </view>
-        <view class="kk-item" bindtap="handleEcoAchievements" hover-class="ds-tap-active">
-          <image class="kk-icon emoji-icon" src="/assets/icons/1f333.png" mode="aspectFit" />
-          <text class="kk-name">环保成就</text>
-        </view>
-        <view class="kk-item" bindtap="handleDailyCheckin" hover-class="ds-tap-active">
-          <image class="kk-icon emoji-icon" src="/assets/icons/1f4c5.png" mode="aspectFit" />
-          <text class="kk-name">每日签到</text>
-        </view>
-        <view class="kk-item" bindtap="handleFavorites" hover-class="ds-tap-active">
-          <image class="kk-icon emoji-icon" src="/assets/icons/2764.png" mode="aspectFit" />
-          <text class="kk-name">我的收藏</text>
-        </view>
-        <view class="kk-item" bindtap="handleParentCenter" hover-class="ds-tap-active">
-          <image class="kk-icon emoji-icon" src="/assets/icons/1f469-200d-1f3eb.png" mode="aspectFit" />
-          <text class="kk-name">家长中心</text>
-        </view>
-        <view class="kk-item" bindtap="handleFeedback" hover-class="ds-tap-active">
-          <image class="kk-icon emoji-icon" src="/assets/icons/1f4dd.png" mode="aspectFit" />
-          <text class="kk-name">意见反馈</text>
-        </view>
-      </view>
-
-      <!-- 阅读统计 -->
-      <view class="stats-card">
-        <text class="card-title">阅读统计</text>
-        <view class="stats-row">
-          <view class="stat-item">
-            <text class="stat-number">{{history.length}}</text>
-            <text class="stat-label">已读故事</text>
+        <view class="profile-avatar-strip" bindtap="handleEditProfile" hover-class="ds-tap-active">
+          <image wx:if="{{avatarUrl}}" class="strip-avatar" src="{{avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="strip-avatar strip-avatar-empty">
+            <image class="strip-avatar-icon emoji-icon" src="/assets/icons/1f464.png" mode="aspectFit" />
           </view>
-          <view class="stat-divider"></view>
-          <view class="stat-item">
-            <text class="stat-number">{{completedCount}}</text>
-            <text class="stat-label">完成故事</text>
+          <view class="strip-body">
+            <text class="strip-name">{{nickname || '点击设置昵称'}}</text>
+            <text class="strip-sub">{{phone ? phone : '点击编辑个人信息'}}</text>
+          </view>
+          <text class="strip-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 金刚区：常用功能 -->
+      <view class="profile-kk-card">
+        <view class="profile-kk-head">
+          <text class="profile-kk-title">常用功能</text>
+          <text class="profile-kk-sub">常用入口都在这里</text>
+        </view>
+        <view class="profile-kk-grid">
+          <view class="kk-item" bindtap="handleMyPictureBooks" hover-class="ds-tap-active">
+            <view class="kk-bubble kk-bubble-1"><image class="kk-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" /></view>
+            <text class="kk-name">我的绘本</text>
+          </view>
+          <view class="kk-item" bindtap="handleViewReport" hover-class="ds-tap-active">
+            <view class="kk-bubble kk-bubble-2"><image class="kk-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" /></view>
+            <text class="kk-name">阅读报告</text>
+          </view>
+          <view class="kk-item" bindtap="handleViewAchievements" hover-class="ds-tap-active">
+            <view class="kk-bubble kk-bubble-3"><image class="kk-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" /></view>
+            <text class="kk-name">成就勋章</text>
+          </view>
+          <view class="kk-item" bindtap="handleEcoAchievements" hover-class="ds-tap-active">
+            <view class="kk-bubble kk-bubble-4"><image class="kk-icon emoji-icon" src="/assets/icons/1f333.png" mode="aspectFit" /></view>
+            <text class="kk-name">环保成就</text>
+          </view>
+          <view class="kk-item" bindtap="handleDailyCheckin" hover-class="ds-tap-active">
+            <view class="kk-bubble kk-bubble-5"><image class="kk-icon emoji-icon" src="/assets/icons/1f4c5.png" mode="aspectFit" /></view>
+            <text class="kk-name">每日签到</text>
+          </view>
+          <view class="kk-item" bindtap="handleFavorites" hover-class="ds-tap-active">
+            <view class="kk-bubble kk-bubble-6"><image class="kk-icon emoji-icon" src="/assets/icons/2764.png" mode="aspectFit" /></view>
+            <text class="kk-name">我的收藏</text>
+          </view>
+          <view class="kk-item" bindtap="handleParentCenter" hover-class="ds-tap-active">
+            <view class="kk-bubble kk-bubble-7"><image class="kk-icon emoji-icon" src="/assets/icons/1f469-200d-1f3eb.png" mode="aspectFit" /></view>
+            <text class="kk-name">家长中心</text>
+          </view>
+          <view class="kk-item" bindtap="handleFeedback" hover-class="ds-tap-active">
+            <view class="kk-bubble kk-bubble-8"><image class="kk-icon emoji-icon" src="/assets/icons/1f4dd.png" mode="aspectFit" /></view>
+            <text class="kk-name">意见反馈</text>
           </view>
         </view>
       </view>
 
-      <!-- 阅读偏好 -->
-      <view class="prefs-card">
-        <text class="card-title">阅读偏好</text>
-
-        <view class="pref-item">
-          <text class="pref-label">语言偏好</text>
-          <picker mode="selector" range="{{languages}}" value="{{selectedLanguage}}" bindchange="handleLanguageChange">
-            <view class="picker-box">
-              <text class="picker-text">{{languages[selectedLanguage]}}</text>
-              <text class="picker-arrow">▼</text>
-            </view>
-          </picker>
+      <!-- 阅读数据与偏好 入口 -->
+      <view class="profile-link-row" bindtap="handleReadingData" hover-class="ds-tap-active">
+        <view class="profile-link-left">
+          <image class="profile-link-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
+          <view class="profile-link-text">
+            <text class="profile-link-title">阅读数据与偏好</text>
+            <text class="profile-link-desc">阅读统计 · 语言 / 语速 / 语音风格</text>
+          </view>
         </view>
-
-        <view class="pref-item">
-          <text class="pref-label">播放速度</text>
-          <picker mode="selector" range="{{speeds}}" value="{{selectedSpeed}}" bindchange="handleSpeedChange">
-            <view class="picker-box">
-              <text class="picker-text">{{speeds[selectedSpeed]}}</text>
-              <text class="picker-arrow">▼</text>
-            </view>
-          </picker>
-        </view>
-
-        <view class="pref-item">
-          <text class="pref-label">系统类型</text>
-          <picker mode="selector" range="{{osOptions}}" value="{{selectedOS}}" bindchange="handleOSChange">
-            <view class="picker-box">
-              <text class="picker-text">{{osOptions[selectedOS]}}</text>
-              <text class="picker-arrow">▼</text>
-            </view>
-          </picker>
-        </view>
-
-        <view class="pref-item">
-          <text class="pref-label">语音风格</text>
-          <picker mode="selector" range="{{voiceStyles}}" value="{{selectedVoiceStyle}}" bindchange="handleVoiceStyleChange">
-            <view class="picker-box">
-              <text class="picker-text">{{voiceStyles[selectedVoiceStyle]}}</text>
-              <text class="picker-arrow">▼</text>
-            </view>
-          </picker>
-        </view>
+        <text class="profile-link-arrow">›</text>
       </view>
 
       <!-- 退出登录 -->

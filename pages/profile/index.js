@@ -394,5 +394,6 @@ Page({
   handleDailyCheckin: function() { wx.navigateTo({ url: '/pages/daily-checkin/index' }); },
   handleFavorites: function() { wx.navigateTo({ url: '/pages/favorites/index' }); },
   handleParentCenter: function() { wx.switchTab({ url: '/pages/parent-center/index' }); },
-  handleFeedback: function() { wx.navigateTo({ url: '/pages/feedback/index' }); }
+  handleFeedback: function() { wx.navigateTo({ url: '/pages/feedback/index' }); },
+  handleReadingData: function() { wx.navigateTo({ url: '/pages/reading-data/index' }); }
 });
