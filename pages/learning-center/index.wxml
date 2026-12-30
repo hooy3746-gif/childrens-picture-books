@@ -3,74 +3,48 @@
   <scroll-view scroll-y class="scroll-view">
     <view class="page-content">
 
-
-
-      <!-- 轮播推荐：3 张推荐大卡自动播放 -->
-      <swiper class="lc-slider" autoplay="{{true}}" circular="{{true}}" interval="4200" duration="420" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,.45)" indicator-active-color="#ffffff">
-        <swiper-item>
-          <view class="lc-slide lc-slide-1" bindtap="goToAbilityTest" hover-class="lc-slide-hover">
-            <view class="lc-slide-body">
-              <text class="lc-slide-kicker">推荐测评</text>
-              <text class="lc-slide-title">阅读能力测试</text>
-              <text class="lc-slide-desc">多维度评估阅读理解能力</text>
-              <view class="lc-slide-btn">
-                <text class="lc-slide-btn-text">去测试</text>
-                <text class="lc-slide-btn-arrow">›</text>
-              </view>
+      <!-- 推荐测评 Hero（与家长中心同一标准） -->
+      <view class="pc-hero" bindtap="goToAbilityTest" hover-class="ds-tap-active">
+        <view class="pc-hero-glow"></view>
+        <view class="pc-hero-body">
+          <text class="pc-hero-kicker">推荐测评</text>
+          <text class="pc-hero-title">阅读能力测试</text>
+          <text class="pc-hero-desc">多维度评估阅读理解能力</text>
+          <view class="pc-hero-actions">
+            <view class="pc-hero-btn">
+              <image class="pc-hero-btn-icon emoji-icon" src="/assets/icons/1f3af.png" mode="aspectFit" />
+              <text class="pc-hero-btn-text">去测试</text>
             </view>
-            <image class="lc-slide-icon emoji-icon" src="/assets/icons/1f3af.png" mode="aspectFit" />
           </view>
-        </swiper-item>
-
-        <swiper-item>
-          <view class="lc-slide lc-slide-2" bindtap="goToAbilityReport" hover-class="lc-slide-hover">
-            <view class="lc-slide-body">
-              <text class="lc-slide-kicker">能力雷达</text>
-              <text class="lc-slide-title">能力分析报告</text>
-              <text class="lc-slide-desc">查看详细能力雷达与建议</text>
-              <view class="lc-slide-btn">
-                <text class="lc-slide-btn-text">去看看</text>
-                <text class="lc-slide-btn-arrow">›</text>
-              </view>
-            </view>
-            <image class="lc-slide-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" />
-          </view>
-        </swiper-item>
-
-        <swiper-item>
-          <view class="lc-slide lc-slide-3" bindtap="goToReadingReport" hover-class="lc-slide-hover">
-            <view class="lc-slide-body">
-              <text class="lc-slide-kicker">阅读记录</text>
-              <text class="lc-slide-title">阅读报告</text>
-              <text class="lc-slide-desc">阅读习惯与偏好分析</text>
-              <view class="lc-slide-btn">
-                <text class="lc-slide-btn-text">去看看</text>
-                <text class="lc-slide-btn-arrow">›</text>
-              </view>
-            </view>
-            <image class="lc-slide-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
-          </view>
-        </swiper-item>
-      </swiper>
-
-      <!-- 便当盒 Bento：左大卡 + 右两小卡 -->
-      <view class="lc-section-head">
-        <text class="lc-section-title">更多功能</text>
-      </view>
-      <view class="lc-bento">
-        <view class="lc-bento-big lc-tint-sky" bindtap="goToDataAnalytics" hover-class="ds-tap-active">
-          <image class="lc-bento-icon emoji-icon" src="/assets/icons/1f4c9.png" mode="aspectFit" />
-          <text class="lc-bento-title">数据分析</text>
-          <text class="lc-bento-desc">量化评估与成长追踪</text>
         </view>
-        <view class="lc-bento-col">
-          <view class="lc-bento-small lc-tint-amber" bindtap="goToAchievements" hover-class="ds-tap-active">
-            <image class="lc-bento-icon-sm emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
-            <text class="lc-bento-title-sm">成就中心</text>
+      </view>
+
+      <!-- 功能金刚区：4 列圆角气球 -->
+      <view class="pc-tools-card">
+        <view class="pc-tools-grid">
+          <view class="pc-tool" bindtap="goToAbilityReport" hover-class="ds-tap-active">
+            <view class="pc-tool-bubble pc-tool-bubble-1"><image class="pc-tool-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" /></view>
+            <text class="pc-tool-name">能力分析报告</text>
           </view>
-          <view class="lc-bento-small lc-tint-rose" bindtap="goToFavorites" hover-class="ds-tap-active">
-            <image class="lc-bento-icon-sm emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
-            <text class="lc-bento-title-sm">我的收藏</text>
+          <view class="pc-tool" bindtap="goToDataAnalytics" hover-class="ds-tap-active">
+            <view class="pc-tool-bubble pc-tool-bubble-2"><image class="pc-tool-icon emoji-icon" src="/assets/icons/1f4c9.png" mode="aspectFit" /></view>
+            <text class="pc-tool-name">数据分析</text>
+          </view>
+          <view class="pc-tool" bindtap="goToReadingReport" hover-class="ds-tap-active">
+            <view class="pc-tool-bubble pc-tool-bubble-3"><image class="pc-tool-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" /></view>
+            <text class="pc-tool-name">阅读报告</text>
+          </view>
+          <view class="pc-tool" bindtap="goToAchievements" hover-class="ds-tap-active">
+            <view class="pc-tool-bubble pc-tool-bubble-4"><image class="pc-tool-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" /></view>
+            <text class="pc-tool-name">成就中心</text>
+          </view>
+          <view class="pc-tool" bindtap="goToFavorites" hover-class="ds-tap-active">
+            <view class="pc-tool-bubble pc-tool-bubble-1"><image class="pc-tool-icon emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" /></view>
+            <text class="pc-tool-name">我的收藏</text>
+          </view>
+          <view class="pc-tool" bindtap="goToDailyCheckin" hover-class="ds-tap-active">
+            <view class="pc-tool-bubble pc-tool-bubble-3"><image class="pc-tool-icon emoji-icon" src="/assets/icons/1f4c5.png" mode="aspectFit" /></view>
+            <text class="pc-tool-name">每日签到</text>
           </view>
         </view>
       </view>

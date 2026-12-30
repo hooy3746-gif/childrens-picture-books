@@ -73,5 +73,9 @@ Page({
 
   goToFavorites: function () {
     wx.navigateTo({ url: '/pages/favorites/index' });
+  },
+
+  goToDailyCheckin: function () {
+    wx.navigateTo({ url: '/pages/daily-checkin/index' });
   }
 });

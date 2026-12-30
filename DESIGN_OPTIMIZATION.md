@@ -318,3 +318,14 @@ page {
 - 仅删标题块（6）：ai-story-generator / learning-center / parent-center / reading-data / voice-clone / voice-design
 
 保留：home（按要求不动）；story-detail 的「第 N 页」是页码；my-picture-books 的「添加绘本 +」是添加操作行。
+
+---
+
+## 二十、统一卡片标准（仿照家长中心）
+
+以家长中心 v2 为标准：**单个 Hero 大卡 + 4 列圆角气球金刚区（pc-tool*）**，把不符合标准的页面统一：
+
+- **学习中心**：去掉轮播大卡 + 便当盒（大小不一）；改为 Hero「阅读能力测试」+ 4 列金刚区（能力分析报告 / 数据分析 / 阅读报告 / 成就中心 / 我的收藏 / 每日签到）+ 成长时间轴
+- **首页**：2×2 大卡快捷入口 → 同款 4 列金刚区（AI 故事生成 / Q版绘本生成 / AI 创意画板 / 绘本动画视频）
+- `pc-hero` / `pc-tools-*` 标准样式从 parent-center 复用到 learning-center、home 的 wxss
+- 其余：家长中心 / 个人中心 / 声音克隆 / AI 音色设计的金刚区已是同一标准

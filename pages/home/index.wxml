@@ -77,32 +77,27 @@
       </view>
     </view>
 
-    <!-- 快捷入口：2×2 网格 -->
-    <view class="home-quick-grid">
-      <view class="home-quick home-quick-story" bindtap="goToAiStoryGenerator">
-        <image class="home-quick-icon emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
-        <text class="home-quick-title">AI 故事生成</text>
-        <text class="home-quick-desc">专属孩子的独特故事</text>
-      </view>
-      <view class="home-quick home-quick-book" bindtap="goToPictureBookGenerator">
-        <view class="home-quick-badge"><text class="home-quick-badge-text">NEW</text></view>
-        <image class="home-quick-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
-        <text class="home-quick-title">Q版绘本生成</text>
-        <text class="home-quick-desc">上传照片，生成专属绘本</text>
-      </view>
-      <view class="home-quick home-quick-draw" bindtap="goToAiDrawing">
-        <image class="home-quick-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
-        <text class="home-quick-title">AI 创意画板</text>
-        <text class="home-quick-desc">文生图 · 图生图</text>
-      </view>
-      <view class="home-quick home-quick-video" bindtap="goToPictureBookVideo">
-        <view class="home-quick-badge"><text class="home-quick-badge-text">NEW</text></view>
-        <image class="home-quick-icon emoji-icon" src="/assets/icons/1f3ac.png" mode="aspectFit" />
-        <text class="home-quick-title">绘本动画视频</text>
-        <text class="home-quick-desc">选时长 · 图片引导 · 拼接动画</text>
+    <!-- 快捷入口：4 列金刚区（与家长中心同一标准） -->
+    <view class="pc-tools-card">
+      <view class="pc-tools-grid">
+        <view class="pc-tool" bindtap="goToAiStoryGenerator" hover-class="ds-tap-active">
+          <view class="pc-tool-bubble pc-tool-bubble-1"><image class="pc-tool-icon emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" /></view>
+          <text class="pc-tool-name">AI 故事生成</text>
+        </view>
+        <view class="pc-tool" bindtap="goToPictureBookGenerator" hover-class="ds-tap-active">
+          <view class="pc-tool-bubble pc-tool-bubble-2"><image class="pc-tool-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" /></view>
+          <text class="pc-tool-name">Q版绘本生成</text>
+        </view>
+        <view class="pc-tool" bindtap="goToAiDrawing" hover-class="ds-tap-active">
+          <view class="pc-tool-bubble pc-tool-bubble-3"><image class="pc-tool-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" /></view>
+          <text class="pc-tool-name">AI 创意画板</text>
+        </view>
+        <view class="pc-tool" bindtap="goToPictureBookVideo" hover-class="ds-tap-active">
+          <view class="pc-tool-bubble pc-tool-bubble-4"><image class="pc-tool-icon emoji-icon" src="/assets/icons/1f3ac.png" mode="aspectFit" /></view>
+          <text class="pc-tool-name">绘本动画视频</text>
+        </view>
       </view>
     </view>
-
     <!-- 宽卡入口：AI 语音聊天 -->
     <view class="home-wide-entry" bindtap="goToAiChat" hover-class="home-wide-hover">
       <image class="home-wide-icon emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
