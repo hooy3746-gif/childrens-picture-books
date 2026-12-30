@@ -674,6 +674,8 @@ Page({
     wx.navigateTo({ url: '/pages/analytics-config/index' });
   },
 
+  handleGoVoiceClone: function() { wx.navigateTo({ url: '/pages/voice-clone/index' }); },
+  handleGoVoiceDesign: function() { wx.navigateTo({ url: '/pages/voice-design/index' }); },
   handleParentControl: function() {
     wx.navigateTo({ url: '/pages/parent-control/index' });
   },

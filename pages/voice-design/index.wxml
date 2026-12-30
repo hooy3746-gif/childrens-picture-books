@@ -1,0 +1,97 @@
+<!-- AI 音色设计 -->
+<view class="parent-center-container">
+  <scroll-view scroll-y class="scroll-view">
+    <!-- 页面标题 -->
+    <view class="page-header">
+      <text class="page-title">AI 音色设计</text>
+      <text class="page-subtitle">一句话描述，AI 就能创造全新音色</text>
+    </view>
+
+<!-- 游客提示 -->
+    <view class="guest-alert" wx:if="{{isGuest}}">
+      <view class="alert-header">
+        <image class="alert-icon emoji-icon" src="/assets/icons/26a0.png" mode="aspectFit" />
+        <text class="alert-title">需要登录</text>
+      </view>
+      <text class="alert-desc">家长中心功能需要登录后才能使用。登录后您可以：</text>
+      <view class="alert-list">
+        <text class="alert-list-item">• 录制您的声音</text>
+        <text class="alert-list-item">• 管理声音配置</text>
+        <text class="alert-list-item">• 使用AI声音克隆朗读故事</text>
+        <text class="alert-list-item">• 查看孩子的阅读数据分析</text>
+      </view>
+      <button class="btn-login" bindtap="handleGoLogin">立即登录</button>
+    </view>
+
+    
+    <block wx:if="{{!isGuest}}">
+<!-- AI 音色设计（MiMo VoiceDesign：一句话生成全新音色） -->
+      <view class="card voice-design-card">
+        <view class="card-header-row">
+          <image class="card-icon emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
+          <text class="card-title">AI 音色设计</text>
+          <text class="design-new-badge">NEW</text>
+        </view>
+        <text class="voice-design-desc">不用录音！一句话描述想要的声音，AI 就能创造全新音色（小米 MiMo VoiceDesign）</text>
+
+        <!-- 预设音色 -->
+        <view class="design-presets">
+          <view
+            wx:for="{{voiceDesignPresets}}"
+            wx:key="id"
+            class="design-preset {{voiceDesignPresetIndex === index ? 'design-preset-active' : ''}}"
+            data-index="{{index}}"
+            bindtap="handleSelectDesignPreset"
+          >
+            <image class="design-preset-emoji emoji-icon" src="{{item.emoji}}" mode="aspectFit" />
+            <text class="design-preset-name">{{item.name}}</text>
+          </view>
+        </view>
+
+        <!-- 音色描述 -->
+        <text class="design-label">音色描述</text>
+        <textarea
+          class="design-textarea"
+          value="{{voiceDesignDesc}}"
+          bindinput="onVoiceDesignDescInput"
+          placeholder="例如：温柔甜美的年轻女声，像幼儿园老师一样亲切，普通话标准，语速适中，声音清澈明亮"
+          maxlength="200"
+          auto-height
+        />
+
+        <!-- 试听文本 -->
+        <text class="design-label">试听文本</text>
+        <textarea
+          class="design-textarea design-textarea-sm"
+          value="{{voiceDesignText}}"
+          bindinput="onVoiceDesignTextInput"
+          placeholder="输入要试听的文字"
+          maxlength="200"
+          auto-height
+        />
+
+        <view class="design-actions">
+          <button class="btn-design {{voiceDesignLoading ? 'btn-disabled' : ''}}" bindtap="{{voiceDesignLoading ? 'noop' : 'handleGenerateVoiceDesign'}}">
+            <text class="btn-design-text">{{voiceDesignLoading ? '正在生成音色...' : '生成试听'}}</text>
+          </button>
+          <button wx:if="{{voiceDesignAudioUrl}}" class="btn-design btn-design-save {{voiceDesignSaving ? 'btn-disabled' : ''}}" bindtap="{{voiceDesignSaving ? 'noop' : 'handleSaveDesignedVoice'}}">
+            <view class="btn-design-text emoji-line"><image class="emoji-icon" src="/assets/icons/1f4be.png" mode="aspectFit" /><text class="emoji-line-text">保存为我的声音</text></view>
+          </button>
+        </view>
+
+        <!-- 试听结果 -->
+        <view wx:if="{{voiceDesignAudioUrl}}" class="design-result">
+          <view class="design-result-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f3a7.png" mode="aspectFit" /><text class="emoji-line-text">试听效果</text></view>
+          <view class="design-result-audio" bindtap="handlePlayDesignAudio">
+            <image class="design-result-play emoji-icon" src="{{isDesignAudioPlaying ? '/assets/icons/23f8.png' : '/assets/icons/25b6.png'}}" mode="aspectFit" />
+            <text class="design-result-text">{{isDesignAudioPlaying ? '正在播放...' : '点击播放试听'}}</text>
+          </view>
+          <text class="design-result-desc">{{voiceDesignDesc}}</text>
+        </view>
+      </view>
+
+      
+      <view class="bottom-spacer"></view>
+    </block>
+  </scroll-view>
+</view>

@@ -6,6 +6,8 @@
     "pages/login/index",
     "pages/story-detail/index",
     "pages/parent-center/index",
+    "pages/voice-clone/index",
+    "pages/voice-design/index",
     "pages/profile/index",
     "pages/profile-edit/index",
     "pages/reading-data/index",

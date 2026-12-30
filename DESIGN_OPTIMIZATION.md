@@ -297,3 +297,13 @@ page {
 - **声音克隆 Hero**：暖色渐变主卡「用您的声音，陪孩子读故事」+ 描述「录一段 10-30 秒的朗读，AI 就能学会您的声音」+ 白色胶囊「开始录音」按钮（PC 端不支持时显示提示条）
 - 保留：AI 音色设计卡、我的声音配置列表、使用提示与各弹窗
 - 验证：view 100/100、text 71/71、button 9/9 配平；wxss 254/254；class 全覆盖
+
+---
+
+## 十八、家长中心拆分：独立页面 voice-clone / voice-design（家长中心 = Hub）
+
+- 新页面 `pages/voice-clone`：**声音克隆**（录音 Hero + 我的声音配置列表 + 使用提示 + 全部弹窗：保存/朗读/编辑/克隆测试等）
+- 新页面 `pages/voice-design`：**AI 音色设计**（预设 + 描述 + 试听文本 + 生成试听 + 保存）
+- `pages/parent-center` 精简化：页头 + 声音克隆 Hero（点击进 voice-clone）+ 家长工具金刚区（AI 音色设计 / 我的声音配置 / 家长控制 / 数据分析 / 分析配置 / 邀请码录音）+ 使用提示 + 邀请码弹窗
+- `app.json` 新增 2 页（共 43 页）；`voice-clone` / `voice-design` 复用 parent-center 的 js / wxss
+- 验证：三个页面 class 全覆盖、view 35/35 · 81/81 · 15/15 配平、`node --check` 通过
