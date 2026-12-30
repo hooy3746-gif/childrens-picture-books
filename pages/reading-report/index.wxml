@@ -1,0 +1,104 @@
+<view class="reading-report-container">
+  <scroll-view scroll-y class="scroll-view">
+    <view class="page-content">
+      <!-- 页面标题卡片 -->
+      <view class="card">
+        <view class="page-header">
+          <view class="header-row">
+            <text class="header-icon">📊</text>
+            <text class="page-title">阅读成长报告</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载中 -->
+      <view class="loading-container" wx:if="{{loading}}">
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <block wx:if="{{!loading}}">
+        <!-- 统计卡片 -->
+        <view class="card">
+          <text class="section-title">阅读统计</text>
+          <view class="stats-grid">
+            <view class="stat-item">
+              <view class="stat-icon">⏰</view>
+              <text class="stat-label">总阅读时长</text>
+              <text class="stat-value">{{formatDuration}}</text>
+            </view>
+            <view class="stat-item">
+              <view class="stat-icon">✅</view>
+              <text class="stat-label">完成故事</text>
+              <text class="stat-value">{{stats.completedCount}}个</text>
+            </view>
+            <view class="stat-item">
+              <view class="stat-icon">❤️</view>
+              <text class="stat-label">收藏故事</text>
+              <text class="stat-value">{{stats.favoriteCount}}个</text>
+            </view>
+            <view class="stat-item">
+              <view class="stat-icon">⭐</view>
+              <text class="stat-label">答题正确率</text>
+              <text class="stat-value">{{stats.correctAnswerRate}}%</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 阅读进度 -->
+        <view class="card">
+          <view class="progress-header">
+            <text class="section-title">阅读进度</text>
+            <text class="progress-percent">{{progressPercent}}%</text>
+          </view>
+          <view class="progress-bg">
+            <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+          </view>
+          <text class="progress-desc">已完成 {{stats.completedCount}} / {{stats.totalCount}} 个故事</text>
+        </view>
+
+        <!-- 最近阅读 -->
+        <view class="card">
+          <text class="section-title">最近阅读</text>
+          <block wx:if="{{recentStories.length === 0}}">
+            <view class="empty-state">
+              <text class="empty-icon">📖</text>
+              <text class="empty-text">还没有阅读记录</text>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="recent-list">
+              <block wx:for="{{recentStories}}" wx:key="id">
+                <view class="recent-item" bindtap="handleStoryClick" data-id="{{item.id}}">
+                  <view class="recent-icon">📖</view>
+                  <view class="recent-info">
+                    <text class="recent-title">{{item.title}}</text>
+                    <view class="recent-tags">
+                      <view class="tag">
+                        <text class="tag-text">{{item.age_group}}</text>
+                      </view>
+                      <view class="tag tag-purple">
+                        <text class="tag-text">{{item.language}}</text>
+                      </view>
+                    </view>
+                  </view>
+                  <text class="arrow">›</text>
+                </view>
+              </block>
+            </view>
+          </block>
+        </view>
+
+        <!-- 鼓励语 -->
+        <view class="card card-gradient">
+          <view class="encouragement-header">
+            <text class="encouragement-icon">🏆</text>
+            <text class="encouragement-title">继续加油！</text>
+          </view>
+          <text class="encouragement-text">{{encouragementText}}</text>
+        </view>
+
+        <view class="bottom-spacer"></view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,127 @@
+<!--pages/learning-center/index.wxml-->
+<view class="page-container">
+  <scroll-view scroll-y class="scroll-view">
+    <view class="page-content">
+
+      <!-- 页面标题 -->
+      <view class="header-card">
+        <view class="header-icon-row">
+          <text class="header-icon">🎓</text>
+          <text class="page-title">学习中心</text>
+        </view>
+        <text class="page-subtitle">记录成长每一步，发现更多可能</text>
+      </view>
+
+      <!-- 能力测试 -->
+      <view class="section-card" bindtap="goToAbilityTest">
+        <view class="card-inner">
+          <view class="card-left">
+            <text class="card-icon">🎯</text>
+            <view class="card-text-area">
+              <text class="card-title">阅读能力测试</text>
+              <text class="card-desc">多维度评估阅读理解能力</text>
+            </view>
+          </view>
+          <text class="card-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 能力报告 -->
+      <view class="section-card" bindtap="goToAbilityReport">
+        <view class="card-inner">
+          <view class="card-left">
+            <text class="card-icon">📈</text>
+            <view class="card-text-area">
+              <text class="card-title">能力分析报告</text>
+              <text class="card-desc">查看详细能力雷达与建议</text>
+            </view>
+          </view>
+          <text class="card-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 数据分析 -->
+      <view class="section-card" bindtap="goToDataAnalytics">
+        <view class="card-inner">
+          <view class="card-left">
+            <text class="card-icon">📉</text>
+            <view class="card-text-area">
+              <text class="card-title">数据分析</text>
+              <text class="card-desc">量化评估与成长追踪</text>
+            </view>
+          </view>
+          <text class="card-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 阅读报告 -->
+      <view class="section-card" bindtap="goToReadingReport">
+        <view class="card-inner">
+          <view class="card-left">
+            <text class="card-icon">📚</text>
+            <view class="card-text-area">
+              <text class="card-title">阅读报告</text>
+              <text class="card-desc">阅读习惯与偏好分析</text>
+            </view>
+          </view>
+          <text class="card-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 成就中心 -->
+      <view class="section-card" bindtap="goToAchievements">
+        <view class="card-inner">
+          <view class="card-left">
+            <text class="card-icon">🏆</text>
+            <view class="card-text-area">
+              <text class="card-title">成就中心</text>
+              <text class="card-desc">查看学习成就与徽章</text>
+            </view>
+          </view>
+          <text class="card-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 收藏夹 -->
+      <view class="section-card" bindtap="goToFavorites">
+        <view class="card-inner">
+          <view class="card-left">
+            <text class="card-icon">⭐</text>
+            <view class="card-text-area">
+              <text class="card-title">我的收藏</text>
+              <text class="card-desc">收藏的故事与绘本</text>
+            </view>
+          </view>
+          <text class="card-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 成长记录时间轴 -->
+      <view class="section-card">
+        <view class="card-inner">
+          <view class="timeline-header">
+            <text class="card-icon">📅</text>
+            <text class="card-title">成长时间轴</text>
+          </view>
+          <view class="timeline-content" wx:if="{{timelineEvents.length > 0}}">
+            <block wx:for="{{timelineEvents}}" wx:key="id">
+              <view class="timeline-item">
+                <view class="timeline-dot"></view>
+                <view class="timeline-body">
+                  <text class="timeline-title">{{item.title}}</text>
+                  <text class="timeline-time">{{item.time}}</text>
+                </view>
+              </view>
+            </block>
+          </view>
+          <view class="timeline-empty" wx:else>
+            <text class="empty-text">暂无成长记录</text>
+            <text class="empty-hint">完成测试或阅读后会自动记录哦~</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

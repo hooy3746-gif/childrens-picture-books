@@ -1,0 +1,540 @@
+/* AI故事生成页面样式 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, hsl(260 30% 98%), hsl(260 20% 95%));
+}
+
+.scroll-view {
+  height: 100vh;
+}
+
+/* ==================== 页面标题 ==================== */
+
+.page-header {
+  padding: 48rpx 32rpx 32rpx;
+}
+
+.page-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  background: linear-gradient(135deg, hsl(260 60% 65%), hsl(280 70% 70%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.page-subtitle {
+  font-size: 28rpx;
+  color: hsla(30, 20%, 20%, 0.6);
+  display: block;
+}
+
+/* ==================== 区块通用 ==================== */
+
+.section {
+  padding: 0 32rpx;
+  margin-bottom: 48rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: hsl(30, 20%, 20%);
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+/* ==================== 主题选择 ==================== */
+
+.section {
+  padding: 0 32rpx;
+  margin-bottom: 48rpx;
+}
+
+.theme-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  box-sizing: border-box;
+  padding: 0;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.theme-item {
+  width: calc((100% - 32rpx) / 3);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 32rpx 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+  border: 3rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.theme-item.theme-selected {
+  border-color: hsl(260 60% 65%);
+  background: rgba(260, 60%, 95%, 0.3);
+  box-shadow: 0 8rpx 24rpx rgba(260, 60%, 65%, 0.15);
+}
+
+.theme-icon {
+  font-size: 56rpx;
+  margin-bottom: 16rpx;
+}
+
+.theme-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: hsl(30, 20%, 20%);
+}
+
+.theme-check {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: hsl(260 60% 65%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+/* ==================== 题目模式切换 ==================== */
+
+.title-mode-toggle {
+  display: flex;
+  flex-direction: row;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.mode-option {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 3rpx solid hsla(45, 40%, 85%, 0.5);
+}
+
+.mode-option.mode-active {
+  border-color: hsl(260 60% 65%);
+  background: rgba(260, 60%, 95%, 0.1);
+}
+
+.mode-label {
+  font-size: 28rpx;
+  color: hsl(30, 20%, 20%);
+  font-weight: 500;
+}
+
+.mode-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: hsl(260 60% 65%);
+}
+
+/* ==================== 自动生成题目 ==================== */
+
+.auto-title-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.auto-title-label {
+  font-size: 24rpx;
+  color: hsla(30, 20%, 20%, 0.6);
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.auto-title-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: hsl(260 60% 65%);
+  display: block;
+}
+
+/* ==================== 自定义题目输入 ==================== */
+
+.custom-title-input {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 24rpx 32rpx 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.title-input {
+  width: 100%;
+  font-size: 28rpx;
+  color: #333;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 2;
+  min-height: 88rpx;
+}
+
+.title-input::placeholder {
+  color: #999;
+  font-size: 28rpx;
+  line-height: 2;
+}
+
+.input-hint {
+  font-size: 24rpx;
+  color: hsla(30, 20%, 20%, 0.5);
+  display: block;
+  margin-top: 4rpx;
+  text-align: right;
+}
+
+.hint-text {
+  font-size: 24rpx;
+  color: hsla(30, 20%, 20%, 0.5);
+  display: block;
+  text-align: center;
+  padding: 16rpx 0;
+}
+
+/* ==================== 故事配置 ==================== */
+
+.config-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.config-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid hsla(45, 40%, 85%, 0.3);
+}
+
+.config-row:last-child {
+  border-bottom: none;
+}
+
+.config-label {
+  font-size: 28rpx;
+  color: hsl(30, 20%, 20%);
+  font-weight: 500;
+}
+
+.config-value {
+  font-size: 28rpx;
+  color: hsl(260 60% 65%);
+  font-weight: 500;
+}
+
+.config-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: hsl(30, 20%, 20%);
+  background: transparent;
+  border-radius: 12rpx;
+  padding: 8rpx 16rpx;
+  text-align: right;
+  box-sizing: border-box;
+  min-width: 0;
+  line-height: 1.5;
+  height: auto;
+}
+
+.config-input::placeholder {
+  color: hsla(30, 20%, 60%, 0.6);
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.config-hint {
+  font-size: 24rpx;
+  color: hsla(30, 20%, 20%, 0.5);
+  display: block;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid hsla(45, 40%, 85%, 0.3);
+}
+
+/* ==================== 按钮 ==================== */
+
+.btn-generate {
+  width: 100%;
+  background: linear-gradient(135deg, hsl(260 60% 65%), hsl(280 70% 70%));
+  color: white;
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 28rpx 0;
+  margin-bottom: 24rpx;
+  border: none;
+}
+
+.btn-generate::after {
+  border: none;
+}
+
+.btn-generate:disabled {
+  opacity: 0.6;
+}
+
+.btn-reset {
+  width: 100%;
+  background: hsl(48 50% 96%);
+  color: hsl(30, 20%, 20%);
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  padding: 24rpx 0;
+  border: 2rpx solid hsla(45, 40%, 85%, 0.5);
+}
+
+.btn-reset::after {
+  border: none;
+}
+
+/* ==================== 生成进度 ==================== */
+
+.progress-section {
+  padding: 0 32rpx;
+  margin-bottom: 48rpx;
+}
+
+.progress-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.progress-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.progress-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: hsl(30, 20%, 20%);
+}
+
+.progress-percent {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: hsl(260 60% 65%);
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 16rpx;
+  background: hsl(48 50% 96%);
+  border-radius: 999rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, hsl(260 60% 65%), hsl(280 70% 70%));
+  border-radius: 999rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-segments {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.segment-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: hsla(30, 20%, 20%, 0.15);
+}
+
+.segment-dot.segment-done {
+  background: hsl(260 60% 65%);
+}
+
+/* ==================== 故事结果展示 ==================== */
+
+.story-result {
+  padding: 0 32rpx;
+  margin-bottom: 48rpx;
+}
+
+.result-header {
+  background: linear-gradient(135deg, hsl(260 60% 65%), hsl(280 70% 70%));
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx;
+}
+
+.result-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: white;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.result-subtitle {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+}
+
+.segment-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 32rpx;
+  border-bottom: 2rpx solid hsla(45, 40%, 85%, 0.3);
+}
+
+.segment-card:last-of-type {
+  border-radius: 0 0 24rpx 24rpx;
+  border-bottom: none;
+}
+
+.segment-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.segment-index {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: hsl(260 60% 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.segment-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: hsl(30, 20%, 20%);
+}
+
+.segment-text {
+  font-size: 28rpx;
+  color: hsl(30, 20%, 20%);
+  line-height: 1.8;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+/* 配图描述 */
+.segment-image-hint {
+  background: hsla(260, 60%, 95%, 0.3);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.image-hint-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.image-hint-content {
+  flex: 1;
+}
+
+.image-hint-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: hsl(260 60% 65%);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.image-hint-text {
+  font-size: 24rpx;
+  color: hsla(30, 20%, 20%, 0.6);
+  line-height: 1.6;
+  display: block;
+}
+
+/* ==================== 底部占位 ==================== */
+
+.bottom-spacer {
+  height: 160rpx;
+}
+
+/* ==================== iPad 适配 ==================== */
+
+@media (min-width: 768px) {
+  .theme-grid {
+    max-width: 100%;
+    margin: 0;
+  }
+  
+  .theme-item {
+    width: calc((100% - 32rpx) / 3);
+  }
+}
+
+/* ==================== Android 小屏适配 ==================== */
+
+@media (max-width: 375px) {
+  .section {
+    padding: 0 24rpx;
+  }
+  
+  .theme-grid {
+    gap: 12rpx;
+    width: 100%;
+  }
+  
+  .theme-item {
+    width: calc((100% - 24rpx) / 3);
+    padding: 24rpx 4rpx;
+  }
+  
+  .theme-icon {
+    font-size: 48rpx;
+  }
+  
+  .theme-name {
+    font-size: 24rpx;
+  }
+}

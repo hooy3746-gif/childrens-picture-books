@@ -1,0 +1,466 @@
+/* 环保成就页面样式 - 与Taro版本100%一致 */
+
+.eco-achievements-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, hsl(142 76% 97%), hsl(142 76% 94%));
+}
+
+.scroll-container {
+  height: 100vh;
+}
+
+.page-content {
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+}
+
+/* 顶部装饰 */
+.top-decoration {
+  height: 16rpx;
+  background: linear-gradient(to right, hsl(142 65% 60%), hsl(150 70% 50%), hsl(142 65% 60%));
+  border-radius: 9999rpx;
+  margin-bottom: 48rpx;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: hsl(0 0% 60%);
+}
+
+/* 卡片通用样式 */
+.card {
+  background-color: #ffffff;
+  border-radius: 48rpx;
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.08);
+  padding: 48rpx;
+  margin-bottom: 48rpx;
+}
+
+/* 主统计卡片 */
+.card-header-center {
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.main-icon {
+  font-size: 48rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.main-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: hsl(142 65% 30%);
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.main-subtitle {
+  font-size: 24rpx;
+  color: hsl(0 0% 60%);
+  display: block;
+  margin-top: 16rpx;
+}
+
+/* 统计网格 */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 48rpx;
+  margin-left: -16rpx;
+  margin-right: -16rpx;
+}
+
+.stat-card {
+  width: calc(50% - 32rpx);
+  margin: 16rpx;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.stat-card-green {
+  background: linear-gradient(to bottom right, hsl(142 76% 92%), hsl(150 70% 88%));
+}
+
+.stat-card-blue {
+  background: linear-gradient(to bottom right, hsl(210 80% 92%), hsl(190 70% 88%));
+}
+
+.stat-card-emerald {
+  background: linear-gradient(to bottom right, hsl(150 70% 92%), hsl(170 65% 88%));
+}
+
+.stat-card-amber {
+  background: linear-gradient(to bottom right, hsl(35 80% 92%), hsl(25 75% 88%));
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  display: block;
+}
+
+.stat-value-green {
+  color: hsl(142 65% 35%);
+}
+
+.stat-value-blue {
+  color: hsl(210 70% 40%);
+}
+
+.stat-value-emerald {
+  color: hsl(150 65% 35%);
+}
+
+.stat-value-amber {
+  color: hsl(35 75% 40%);
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: hsl(0 0% 50%);
+  display: block;
+  margin-top: 16rpx;
+}
+
+/* 连续阅读卡片 */
+.streak-card {
+  background: linear-gradient(to right, hsl(270 70% 92%), hsl(330 70% 92%));
+  border-radius: 32rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.streak-left,
+.streak-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.streak-label {
+  font-size: 24rpx;
+  color: hsl(0 0% 50%);
+  display: block;
+}
+
+.streak-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.streak-value-purple {
+  color: hsl(270 65% 45%);
+}
+
+.streak-value-pink {
+  color: hsl(330 65% 45%);
+}
+
+.streak-right {
+  text-align: right;
+}
+
+/* 卡片头部 */
+.card-header-left {
+  margin-bottom: 32rpx;
+}
+
+.card-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: hsl(0 0% 20%);
+  display: block;
+}
+
+.tips-title {
+  color: hsl(142 65% 35%);
+}
+
+/* 本周数据 */
+.weekly-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.weekly-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weekly-label {
+  font-size: 28rpx;
+  color: hsl(0 0% 50%);
+}
+
+.weekly-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: hsl(142 65% 45%);
+}
+
+.weekly-divider {
+  height: 2rpx;
+  background-color: hsl(0 0% 88%);
+}
+
+/* 进度条 */
+.progress-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.progress-percent {
+  font-size: 28rpx;
+  color: hsl(142 65% 45%);
+  font-weight: 600;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 32rpx;
+  background-color: hsl(0 0% 88%);
+  border-radius: 9999rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, hsl(142 65% 60%), hsl(150 70% 55%));
+  border-radius: 9999rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-tip {
+  font-size: 24rpx;
+  color: hsl(0 0% 50%);
+  text-align: center;
+  display: block;
+}
+
+/* 成就徽章 */
+.achievement-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -16rpx;
+  margin-right: -16rpx;
+}
+
+.achievement-item {
+  width: calc(33.333% - 32rpx);
+  margin: 16rpx;
+  background: linear-gradient(to bottom right, hsl(45 80% 92%), hsl(35 75% 88%));
+  border-radius: 32rpx;
+  padding: 32rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.achievement-icon {
+  font-size: 48rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.achievement-name {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: hsl(0 0% 30%);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.achievement-date {
+  font-size: 20rpx;
+  color: hsl(0 0% 50%);
+  display: block;
+}
+
+/* 排行榜 */
+.leaderboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.leaderboard-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.leaderboard-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.leaderboard-rank {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.rank-gold {
+  background-color: hsl(45 85% 55%);
+}
+
+.rank-silver {
+  background-color: hsl(0 0% 75%);
+}
+
+.rank-bronze {
+  background-color: hsl(30 75% 50%);
+}
+
+.rank-normal {
+  background-color: hsl(0 0% 88%);
+}
+
+.rank-text {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.leaderboard-name {
+  font-size: 28rpx;
+  color: hsl(0 0% 30%);
+  font-weight: 500;
+}
+
+.leaderboard-score {
+  font-size: 28rpx;
+  color: hsl(142 65% 45%);
+  font-weight: 600;
+}
+
+.leaderboard-divider {
+  height: 2rpx;
+  background-color: hsl(0 0% 88%);
+  margin-top: 24rpx;
+}
+
+/* 环保小贴士 */
+.tips-card {
+  background: linear-gradient(to bottom right, hsl(142 76% 92%), hsl(150 70% 88%));
+}
+
+.tips-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.tip-item {
+  font-size: 24rpx;
+  color: hsl(0 0% 35%);
+  display: block;
+}
+
+/* 底部提示 */
+.bottom-hint {
+  text-align: center;
+  margin-top: 48rpx;
+}
+
+.bottom-text {
+  font-size: 22rpx;
+  color: hsl(0 0% 60%);
+}
+
+.bottom-spacer {
+  height: 40rpx;
+}
+
+/* iPad 适配 */
+@media (min-width: 768px) {
+  .page-content {
+    max-width: 1200rpx;
+    margin: 0 auto;
+  }
+  
+  .stats-grid {
+    margin-left: -24rpx;
+    margin-right: -24rpx;
+  }
+  
+  .stat-card {
+    width: calc(50% - 48rpx);
+    margin: 24rpx;
+  }
+  
+  .achievement-grid {
+    margin-left: -24rpx;
+    margin-right: -24rpx;
+  }
+  
+  .achievement-item {
+    width: calc(33.333% - 48rpx);
+    margin: 24rpx;
+  }
+}
+
+/* Android 小屏适配 */
+@media (max-width: 375px) {
+  .page-content {
+    padding: 24rpx;
+  }
+  
+  .card {
+    padding: 32rpx;
+  }
+  
+  .stats-grid {
+    margin-left: -12rpx;
+    margin-right: -12rpx;
+  }
+  
+  .stat-card {
+    width: calc(50% - 24rpx);
+    margin: 12rpx;
+    padding: 24rpx;
+  }
+  
+  .stat-value {
+    font-size: 40rpx;
+  }
+  
+  .achievement-grid {
+    margin-left: -12rpx;
+    margin-right: -12rpx;
+  }
+  
+  .achievement-item {
+    width: calc(33.333% - 24rpx);
+    margin: 12rpx;
+  }
+}

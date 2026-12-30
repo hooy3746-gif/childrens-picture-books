@@ -1,0 +1,61 @@
+<view style="background: linear-gradient(135deg, hsl(39 100% 95%) 0%, hsl(39 100% 90%) 100%); min-height: 100vh;">
+  <scroll-view scroll-y class="h-full" style="background: transparent;">
+    <view class="px-5 py-6">
+      <!-- 通话状态 -->
+      <view class="bg-card rounded-3xl p-6 mb-6 text-center" style="box-shadow: var(--shadow-card);">
+        <view class="w-24 h-24 rounded-full bg-primary-10 flex items-center justify-center mx-auto mb-4">
+          <view class="i-mdi-phone text-4xl text-primary"></view>
+        </view>
+        <text class="text-2xl font-bold text-foreground block mb-2">{{callStatus}}</text>
+        <block wx:if="{{callDuration}}">
+          <text class="text-lg text-foreground-70">{{callDuration}}</text>
+        </block>
+      </view>
+
+      <!-- 呼叫设置 -->
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-2xl font-bold text-foreground mb-4 block">呼叫设置</text>
+        <view class="mb-4">
+          <text class="text-lg font-medium text-foreground mb-2 block">呼叫类型</text>
+          <view class="flex gap-3">
+            <view class="flex-1 py-4 rounded-2xl text-center font-medium {{callType === 'story' ? 'bg-primary-10 text-primary' : 'bg-muted text-foreground-70'}}" bindtap="setCallType" data-type="story">
+              故事通话
+            </view>
+            <view class="flex-1 py-4 rounded-2xl text-center font-medium {{callType === 'chat' ? 'bg-primary-10 text-primary' : 'bg-muted text-foreground-70'}}" bindtap="setCallType" data-type="chat">
+              聊天通话
+            </view>
+            <view class="flex-1 py-4 rounded-2xl text-center font-medium {{callType === 'bedtime' ? 'bg-primary-10 text-primary' : 'bg-muted text-foreground-70'}}" bindtap="setCallType" data-type="bedtime">
+              睡前通话
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 呼叫按钮 -->
+      <view class="flex gap-3 mb-6">
+        <view class="flex-1 bg-primary text-white py-5 rounded-2xl text-center" bindtap="startCall">
+          <view class="i-mdi-phone text-2xl mb-2"></view>
+          <text class="text-xl font-bold">{{isCalling ? '结束通话' : '开始通话'}}</text>
+        </view>
+      </view>
+
+      <!-- 通话记录 -->
+      <block wx:if="{{callHistory.length > 0}}">
+        <text class="text-2xl font-bold text-foreground mb-4 block">通话记录</text>
+        <view class="flex flex-col gap-4 pb-20">
+          <block wx:for="{{callHistory}}" wx:key="id">
+            <view class="bg-card rounded-2xl p-5" style="box-shadow: var(--shadow-card);">
+              <view class="flex items-center justify-between">
+                <view>
+                  <text class="text-lg font-bold text-primary">{{item.type}}</text>
+                  <text class="text-base text-foreground-70 block mt-1">{{item.duration}}</text>
+                </view>
+                <text class="text-base text-foreground-60">{{item.date}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

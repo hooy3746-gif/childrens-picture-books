@@ -1,0 +1,767 @@
+/**
+ * 灵犀绘梦 - 全局样式文件
+ * AI陪伴，绘出童年梦想
+ */
+
+page {
+  --background-h: 48;
+  --background-s: 100%;
+  --background-l: 98%;
+  --background: hsl(48, 100%, 98%);
+  
+  --foreground-h: 30;
+  --foreground-s: 20%;
+  --foreground-l: 20%;
+  --foreground: hsl(30, 20%, 20%);
+  
+  --card-h: 0;
+  --card-s: 0%;
+  --card-l: 100%;
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(30, 20%, 20%);
+  
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(30, 20%, 20%);
+  
+  --primary-h: 45;
+  --primary-s: 95%;
+  --primary-l: 65%;
+  --primary: hsl(45, 95%, 65%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --primary-glow: hsl(50, 100%, 75%);
+  
+  --secondary-h: 160;
+  --secondary-s: 50%;
+  --secondary-l: 70%;
+  --secondary: hsl(160, 50%, 70%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  
+  --muted: hsl(48, 50%, 96%);
+  --muted-foreground: hsl(30, 10%, 55%);
+  
+  --accent: hsl(160, 50%, 70%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  
+  --border: hsl(48, 30%, 90%);
+  --input: hsl(0, 0%, 100%);
+  --input-border: hsl(45, 40%, 85%);
+  --input-focus: hsl(45, 95%, 65%);
+  --ring: hsl(45, 95%, 65%);
+  
+  --radius: 16rpx;
+  --gradient-warm: linear-gradient(135deg, hsl(48, 100%, 95%), hsl(45, 100%, 88%));
+  --gradient-primary: linear-gradient(135deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%));
+  --gradient-bg: linear-gradient(180deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%), hsl(48, 100%, 88%));
+  --shadow-soft: 0 8rpx 40rpx -8rpx rgba(245, 158, 11, 0.2);
+  --shadow-card: 0 8rpx 32rpx -4rpx rgba(217, 175, 113, 0.12);
+  --shadow-button: 0 4rpx 16rpx -2rpx rgba(245, 158, 11, 0.3);
+
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+view, text, image {
+  box-sizing: border-box;
+}
+
+button {
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+}
+
+button::after {
+  border: none;
+}
+
+/* 渐变文字效果 */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 通用容器 */
+.container {
+  padding: 24rpx;
+  background-color: var(--background);
+  min-height: 100vh;
+}
+
+.container-padding {
+  padding: 32rpx;
+}
+
+/* Flex 布局 */
+.flex {
+  display: flex;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.gap-1 {
+  gap: 8rpx;
+}
+
+.gap-2 {
+  gap: 16rpx;
+}
+
+.gap-3 {
+  gap: 24rpx;
+}
+
+.gap-4 {
+  gap: 32rpx;
+}
+
+/* 文本样式 */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.text-xs {
+  font-size: 20rpx;
+}
+
+.text-sm {
+  font-size: 24rpx;
+}
+
+.text-base {
+  font-size: 28rpx;
+}
+
+.text-lg {
+  font-size: 32rpx;
+}
+
+.text-xl {
+  font-size: 36rpx;
+}
+
+.text-2xl {
+  font-size: 40rpx;
+}
+
+.text-3xl {
+  font-size: 48rpx;
+}
+
+.text-4xl {
+  font-size: 56rpx;
+}
+
+.text-5xl {
+  font-size: 64rpx;
+}
+
+/* 颜色工具类 */
+.text-foreground {
+  color: var(--foreground);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-secondary {
+  color: var(--secondary);
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.bg-card {
+  background-color: var(--card);
+}
+
+.bg-muted {
+  background-color: var(--muted);
+}
+
+.bg-primary {
+  background-color: var(--primary);
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+/* 间距 */
+.m-0 { margin: 0; }
+.m-1 { margin: 8rpx; }
+.m-2 { margin: 16rpx; }
+.m-3 { margin: 24rpx; }
+.m-4 { margin: 32rpx; }
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.p-0 { padding: 0; }
+.p-1 { padding: 8rpx; }
+.p-2 { padding: 16rpx; }
+.p-3 { padding: 24rpx; }
+.p-4 { padding: 32rpx; }
+.p-5 { padding: 40rpx; }
+.p-6 { padding: 48rpx; }
+
+.px-2 { padding-left: 16rpx; padding-right: 16rpx; }
+.px-3 { padding-left: 24rpx; padding-right: 24rpx; }
+.px-4 { padding-left: 32rpx; padding-right: 32rpx; }
+.px-6 { padding-left: 48rpx; padding-right: 48rpx; }
+
+.py-1 { padding-top: 8rpx; padding-bottom: 8rpx; }
+.py-2 { padding-top: 16rpx; padding-bottom: 16rpx; }
+.py-3 { padding-top: 24rpx; padding-bottom: 24rpx; }
+.py-4 { padding-top: 32rpx; padding-bottom: 32rpx; }
+
+.mb-1 { margin-bottom: 8rpx; }
+.mb-2 { margin-bottom: 16rpx; }
+.mb-3 { margin-bottom: 24rpx; }
+.mb-4 { margin-bottom: 32rpx; }
+.mb-5 { margin-bottom: 40rpx; }
+.mb-6 { margin-bottom: 48rpx; }
+
+.mt-1 { margin-top: 8rpx; }
+.mt-2 { margin-top: 16rpx; }
+.mt-3 { margin-top: 24rpx; }
+.mt-4 { margin-top: 32rpx; }
+
+.mr-1 { margin-right: 8rpx; }
+.mr-2 { margin-right: 16rpx; }
+.mr-3 { margin-right: 24rpx; }
+.mr-4 { margin-right: 32rpx; }
+
+.ml-1 { margin-left: 8rpx; }
+.ml-2 { margin-left: 16rpx; }
+.ml-3 { margin-left: 24rpx; }
+.ml-4 { margin-left: 32rpx; }
+
+/* 圆角 */
+.rounded {
+  border-radius: 8rpx;
+}
+
+.rounded-sm {
+  border-radius: 4rpx;
+}
+
+.rounded-md {
+  border-radius: 12rpx;
+}
+
+.rounded-lg {
+  border-radius: 16rpx;
+}
+
+.rounded-xl {
+  border-radius: 24rpx;
+}
+
+.rounded-2xl {
+  border-radius: 32rpx;
+}
+
+.rounded-full {
+  border-radius: 9999rpx;
+}
+
+/* 阴影 */
+.shadow-sm {
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.shadow {
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.shadow-lg {
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+}
+
+.shadow-xl {
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.16);
+}
+
+/* 宽度 */
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+/* 定位 */
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.fixed {
+  position: fixed;
+}
+
+/* 溢出 */
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+/* 显示 */
+.block {
+  display: block;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+/* 透明度 */
+.opacity-50 {
+  opacity: 0.5;
+}
+
+.opacity-70 {
+  opacity: 0.7;
+}
+
+.opacity-90 {
+  opacity: 0.9;
+}
+
+/* 边框 */
+.border {
+  border-width: 2rpx;
+  border-style: solid;
+  border-color: var(--border);
+}
+
+.border-primary {
+  border-color: var(--primary);
+}
+
+/* 指针 */
+.cursor-pointer {
+  /* 微信小程序中无 cursor 概念 */
+}
+
+/* 行截断 */
+.line-clamp-1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* 安全区域适配 */
+.safe-area-top {
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 主按钮样式 */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--primary-foreground);
+  border-radius: 16rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow-button);
+}
+
+.btn-secondary {
+  background: var(--muted);
+  color: var(--foreground);
+  border-radius: 16rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 32rpx;
+}
+
+/* 输入框样式 */
+.input {
+  background-color: var(--input);
+  border: 2rpx solid var(--input-border);
+  border-radius: var(--radius);
+  padding: 24rpx 32rpx;
+  font-size: 28rpx;
+  color: var(--foreground);
+}
+
+.input:focus {
+  border-color: var(--input-focus);
+}
+
+/* 渐变背景 */
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.bg-gradient-warm {
+  background: var(--gradient-warm);
+}
+
+.bg-gradient-bg {
+  background: var(--gradient-bg);
+}
+
+/* 隐私协议弹窗样式 */
+.privacy-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64rpx;
+}
+
+.privacy-modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.privacy-modal-content {
+  position: relative;
+  background: #ffffff;
+  border-radius: 48rpx;
+  width: 100%;
+  max-width: 600rpx;
+  box-shadow: 0 40rpx 120rpx rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.privacy-modal-header {
+  padding: 64rpx 64rpx 48rpx;
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+}
+
+.privacy-modal-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  display: block;
+}
+
+.privacy-modal-body {
+  padding: 64rpx;
+  max-height: 800rpx;
+  overflow-y: auto;
+}
+
+.privacy-modal-text {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #374151;
+  display: block;
+  margin-bottom: 32rpx;
+}
+
+.privacy-modal-highlight {
+  background: #FEF3C7;
+  border-left: 8rpx solid #F59E0B;
+  border-radius: 24rpx;
+  padding: 48rpx;
+  margin: 48rpx 0;
+}
+
+.privacy-modal-highlight-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #F59E0B;
+  display: block;
+  margin-bottom: 32rpx;
+}
+
+.privacy-modal-highlight-text {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #92400E;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.privacy-modal-link {
+  text-align: center;
+  padding: 32rpx;
+  margin-top: 48rpx;
+  background: #F3F4F6;
+  border-radius: 24rpx;
+}
+
+.privacy-modal-link-text {
+  font-size: 28rpx;
+  color: #F59E0B;
+  font-weight: 600;
+}
+
+.privacy-modal-footer {
+  display: flex;
+  gap: 32rpx;
+  padding: 48rpx 64rpx 64rpx;
+  background: #F9FAFB;
+}
+
+.privacy-modal-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 32rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border: none;
+  text-align: center;
+  line-height: 88rpx;
+}
+
+.privacy-modal-btn-disagree {
+  background: #E5E7EB;
+  color: #6B7280;
+}
+
+.privacy-modal-btn-agree {
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  color: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(245, 158, 11, 0.4);
+}
+
+/* ============================================
+   平板设备响应式适配框架
+   ============================================ */
+
+/* 平板竖屏 (iPad Mini, iPad 10.2", iPad Air) */
+@media (min-width: 768px) {
+  page {
+    font-size: 30rpx;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 1400rpx;
+    margin: 0 auto;
+    padding: 40rpx;
+  }
+
+  .container-padding {
+    padding: 48rpx;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 96rpx;
+    padding: 28rpx 64rpx;
+    font-size: 34rpx;
+  }
+
+  .card {
+    padding: 48rpx;
+    border-radius: 24rpx;
+  }
+
+  .input {
+    min-height: 96rpx;
+    padding: 28rpx 40rpx;
+    font-size: 30rpx;
+  }
+
+  .text-xs { font-size: 24rpx; }
+  .text-sm { font-size: 26rpx; }
+  .text-base { font-size: 30rpx; }
+  .text-lg { font-size: 34rpx; }
+  .text-xl { font-size: 38rpx; }
+  .text-2xl { font-size: 44rpx; }
+  .text-3xl { font-size: 52rpx; }
+  .text-4xl { font-size: 60rpx; }
+
+  .privacy-modal-content {
+    max-width: 800rpx;
+  }
+
+  .privacy-modal-header {
+    padding: 80rpx 80rpx 56rpx;
+  }
+
+  .privacy-modal-title {
+    font-size: 56rpx;
+  }
+
+  .privacy-modal-body {
+    padding: 80rpx;
+    max-height: 1000rpx;
+  }
+
+  .privacy-modal-text {
+    font-size: 30rpx;
+    line-height: 1.8;
+  }
+
+  .privacy-modal-footer {
+    padding: 56rpx 80rpx 80rpx;
+  }
+
+  .privacy-modal-btn {
+    height: 100rpx;
+    font-size: 34rpx;
+    line-height: 100rpx;
+  }
+}
+
+/* 平板横屏 (iPad Pro 11", iPad Air 横屏, iPad Pro 12.9") */
+@media (min-width: 1024px) {
+  page {
+    font-size: 32rpx;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 1800rpx;
+    padding: 48rpx 64rpx;
+  }
+
+  .container-padding {
+    padding: 64rpx;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 100rpx;
+    padding: 32rpx 80rpx;
+    font-size: 36rpx;
+  }
+
+  .card {
+    padding: 56rpx;
+    border-radius: 28rpx;
+  }
+
+  .input {
+    min-height: 100rpx;
+    padding: 32rpx 48rpx;
+    font-size: 32rpx;
+  }
+
+  .text-xs { font-size: 26rpx; }
+  .text-sm { font-size: 28rpx; }
+  .text-base { font-size: 32rpx; }
+  .text-lg { font-size: 36rpx; }
+  .text-xl { font-size: 40rpx; }
+  .text-2xl { font-size: 48rpx; }
+  .text-3xl { font-size: 56rpx; }
+  .text-4xl { font-size: 64rpx; }
+  .text-5xl { font-size: 72rpx; }
+
+  .privacy-modal-content {
+    max-width: 900rpx;
+  }
+
+  .privacy-modal-body {
+    max-height: 1200rpx;
+  }
+}

@@ -1,0 +1,83 @@
+/* 隐私政策页面样式 - 符合UI设计规范 */
+
+.privacy-page {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));
+}
+
+.privacy-container {
+  padding: 40rpx 48rpx;
+  padding-bottom: 160rpx;
+}
+
+.privacy-header {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px);
+  border-radius: 40rpx;
+  padding: 48rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.15), 
+              0 12rpx 40rpx rgba(0, 0, 0, 0.1),
+              0 0 0 1rpx rgba(255, 255, 255, 0.4) inset;
+}
+
+.privacy-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, hsl(45, 90%, 45%), hsl(50, 85%, 40%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.privacy-update-time,
+.privacy-effective-time {
+  display: block;
+  font-size: 28rpx;
+  color: hsl(30, 10%, 55%);
+  margin-bottom: 12rpx;
+}
+
+.privacy-section {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px);
+  border-radius: 40rpx;
+  padding: 48rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.15), 
+              0 12rpx 40rpx rgba(0, 0, 0, 0.1),
+              0 0 0 1rpx rgba(255, 255, 255, 0.4) inset;
+}
+
+.privacy-section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: hsl(30, 20%, 20%);
+  margin-bottom: 32rpx;
+}
+
+.privacy-content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.privacy-content-subtitle {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: hsl(45, 95%, 65%);
+  margin-top: 16rpx;
+}
+
+.privacy-content-text {
+  display: block;
+  font-size: 28rpx;
+  color: hsl(30, 20%, 20%);
+  line-height: 1.8;
+}

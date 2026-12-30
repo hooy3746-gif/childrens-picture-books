@@ -1,0 +1,89 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/learning-center/index",
+    "pages/login/index",
+    "pages/story-detail/index",
+    "pages/parent-center/index",
+    "pages/profile/index",
+    "pages/reading-report/index",
+    "pages/favorites/index",
+    "pages/achievements/index",
+    "pages/ai-story-generator/index",
+    "pages/story-progress/index",
+    "pages/story-preview/index",
+    "pages/picture-book-generator/index",
+    "pages/picture-book-detail/index",
+    "pages/my-picture-books/index",
+    "pages/voice-call/index",
+    "pages/privacy-policy/index",
+    "pages/user-agreement/index",
+    "pages/family-voice-invite/index",
+    "pages/family-voice-record/index",
+    "pages/branch-story/index",
+    "pages/ability-report/index",
+    "pages/data-analytics/index",
+    "pages/ability-test/index",
+    "pages/feedback/index",
+    "pages/analytics-config/index",
+    "pages/analytics-reports/index",
+    "pages/report-detail/index",
+    "pages/eco-achievements/index",
+    "pages/parent-control/index",
+    "pages/tts-demo/index",
+    "pages/register/index",
+    "pages/forgot-password/index",
+    "pages/ai-chat/index",
+    "pages/data-migration/index",
+    "pages/ai-drawing/index",
+    "pages/picture-book-video/index",
+    "pages/daily-checkin/index"
+  ],
+  "subPackages": [],
+  "__usePrivacyCheck__": false,
+  "requiredPrivateInfos": [
+    "getLocation",
+    "onLocationChange"
+  ],
+  "tabBar": {
+    "color": "#A8A29E",
+    "selectedColor": "#F59E0B",
+    "backgroundColor": "#FFF9F0",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/images/unselected/home.png",
+        "selectedIconPath": "assets/images/selected/home.png"
+      },
+      {
+        "pagePath": "pages/learning-center/index",
+        "text": "学习中心",
+        "iconPath": "assets/images/unselected/learning.png",
+        "selectedIconPath": "assets/images/selected/learning.png"
+      },
+      {
+        "pagePath": "pages/parent-center/index",
+        "text": "家长中心",
+        "iconPath": "assets/images/unselected/parent.png",
+        "selectedIconPath": "assets/images/selected/parent.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "assets/images/unselected/profile.png",
+        "selectedIconPath": "assets/images/selected/profile.png"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFF9F0",
+    "navigationBarTitleText": "灵犀绘梦",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

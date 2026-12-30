@@ -1,0 +1,44 @@
+<view style="background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%)); min-height: 100vh;">
+  <scroll-view scroll-y class="container">
+    <view class="px-5 py-6">
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <view class="flex items-center gap-3 mb-4">
+          <view class="i-mdi-source-branch text-3xl text-primary"></view>
+          <text class="text-2xl font-bold text-foreground">故事分支</text>
+        </view>
+        <text class="text-lg text-foreground-70">为故事选择不同的发展方向</text>
+      </view>
+
+      <!-- 当前故事节点 -->
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">当前节点</text>
+        <view class="mb-4">
+          <text class="text-lg text-foreground-70 leading-relaxed">{{currentNode.content}}</text>
+        </view>
+      </view>
+
+      <!-- 分支选择 -->
+      <view class="mb-6">
+        <text class="text-xl font-bold text-foreground mb-4 block">选择故事方向</text>
+        <view class="flex flex-col gap-4">
+          <block wx:for="{{branches}}" wx:key="id">
+            <view class="bg-card rounded-2xl p-5 {{item.selected ? 'border-2 border-primary' : ''}}" style="box-shadow: var(--shadow-card);" bindtap="selectBranch" data-id="{{item.id}}">
+              <view class="flex items-center justify-between mb-2">
+                <text class="text-lg font-bold text-primary">{{item.title}}</text>
+                <view class="i-mdi-{{item.selected ? 'check-circle' : 'circle-outline'}} text-2xl {{item.selected ? 'text-primary' : 'text-foreground-40'}}"></view>
+              </view>
+              <text class="text-base text-foreground-70 leading-relaxed">{{item.description}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- 继续按钮 -->
+      <view class="flex gap-3 mb-20">
+        <view class="flex-1 bg-primary text-white py-4 rounded-2xl text-center" bindtap="continueStory">
+          <text class="text-xl font-bold">继续故事</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

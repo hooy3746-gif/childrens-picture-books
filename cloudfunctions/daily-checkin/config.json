@@ -1,0 +1,14 @@
+{
+  "name": "daily-checkin",
+  "version": "1.0.0",
+  "description": "每日签到云函数：记录签到、计算连续天数与本周签到日历",
+  "timeout": 60,
+  "runtime": "Nodejs16.13",
+  "handler": "index.main",
+  "memorySize": 256,
+  "envVariables": {},
+  "triggers": [],
+  "permissions": {
+    "openapi": []
+  }
+}

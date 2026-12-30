@@ -1,0 +1,58 @@
+<view style="background: linear-gradient(135deg, hsl(39 100% 95%) 0%, hsl(39 100% 90%) 100%); min-height: 100vh;">
+  <scroll-view scroll-y class="container">
+    <view class="px-5 py-6">
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <view class="flex items-center gap-3 mb-4">
+          <view class="i-mdi-volume-high text-3xl text-primary"></view>
+          <text class="text-2xl font-bold text-foreground">TTS语音演示</text>
+        </view>
+        <text class="text-lg text-foreground-70">体验AI语音朗读效果</text>
+      </view>
+
+      <!-- 文本输入 -->
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">输入文本</text>
+        <textarea class="textarea-field w-full" placeholder="输入要朗读的文本..." maxlength="500" value="{{inputText}}" bindinput="onInputText" />
+      </view>
+
+      <!-- 声音选择 -->
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">声音选择</text>
+        <scroll-view scroll-x class="whitespace-nowrap">
+          <view class="flex gap-3 pb-2">
+            <block wx:for="{{voices}}" wx:key="id">
+              <view class="px-4 py-3 rounded-xl flex-shrink-0 {{item.id === selectedVoice ? 'bg-primary text-white' : 'bg-muted text-foreground-70'}}" bindtap="selectVoice" data-id="{{item.id}}">
+                <text class="font-medium text-lg">{{item.name}}</text>
+              </view>
+            </block>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 播放控制 -->
+      <view class="flex gap-3 mb-6">
+        <view class="flex-1 bg-primary text-white py-4 rounded-2xl text-center" bindtap="playTTS">
+          <view class="i-mdi-play-circle text-2xl mb-2"></view>
+          <text class="text-xl font-bold">播放</text>
+        </view>
+        <view class="flex-1 bg-muted text-foreground py-4 rounded-2xl text-center" bindtap="stopTTS">
+          <view class="i-mdi-stop-circle text-2xl mb-2"></view>
+          <text class="text-xl font-bold">停止</text>
+        </view>
+      </view>
+
+      <!-- 播放状态 -->
+      <block wx:if="{{isPlaying}}">
+        <view class="bg-card rounded-3xl p-6 mb-20 text-center" style="box-shadow: var(--shadow-card);">
+          <view class="i-mdi-speaker text-4xl text-primary mb-4"></view>
+          <text class="text-xl font-bold text-primary block">正在朗读...</text>
+          <view class="flex items-center justify-center gap-1 mt-4">
+            <view class="wave-dot"></view>
+            <view class="wave-dot"></view>
+            <view class="wave-dot"></view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

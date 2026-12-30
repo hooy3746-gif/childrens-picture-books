@@ -1,0 +1,14 @@
+{
+  "name": "get-achievements-with-progress",
+  "version": "1.0.0",
+  "description": "微信云开发云函数: 获取带进度的成就列表",
+  "timeout": 30,
+  "runtime": "Nodejs16.13",
+  "handler": "index.main",
+  "memorySize": 512,
+  "envVariables": {},
+  "triggers": [],
+  "permissions": {
+    "openapi": []
+  }
+}

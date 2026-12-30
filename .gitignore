@@ -1,0 +1,13 @@
+# 依赖
+node_modules/
+
+# 本地运行 / IDE 私有数据
+.memsearch/
+project.private.config.json
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地环境文件
+.env
+.env.local

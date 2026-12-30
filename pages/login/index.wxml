@@ -1,0 +1,53 @@
+<!-- 灵犀绘梦 - 登录页 -->
+
+<view class="login-page">
+  <!-- 背景渐变 -->
+  <view class="bg-gradient"></view>
+
+  <!-- 背景装饰元素 -->
+  <view class="bg-decoration">
+    <text class="deco-item deco-1">📚</text>
+    <text class="deco-item deco-2">🎵</text>
+    <text class="deco-item deco-3">🌟</text>
+    <text class="deco-item deco-4">🎨</text>
+    <text class="deco-item deco-5">✨</text>
+    <text class="deco-item deco-6">🎭</text>
+  </view>
+
+  <!-- 主内容区 - 灯箱效果 -->
+  <view class="login-main">
+    <!-- 灯箱白板容器 -->
+    <view class="lightbox-card">
+      <!-- Logo 和标题区域 -->
+      <view class="logo-area">
+        <view class="logo-icon-wrap">
+          <text class="logo-icon">📖</text>
+        </view>
+        <text class="page-title">灵犀绘梦</text>
+        <text class="page-subtitle">AI 儿童绘本小程序</text>
+      </view>
+
+      <!-- 分隔线 -->
+      <view class="divider-line"></view>
+
+      <!-- 登录按钮区域 -->
+      <view class="login-actions">
+        <!-- 微信登录按钮 -->
+        <button class="btn-wechat-login" loading="{{loginLoading}}" bindtap="handleWechatLogin">
+          <view class="btn-inner">
+            <text class="btn-emoji">💬</text>
+            <text class="btn-label">微信一键登录</text>
+          </view>
+        </button>
+
+        <!-- 用户协议提示 -->
+        <view class="agreement-hint">
+          <text>登录即表示同意</text>
+          <text class="link-text" bindtap="goToUserAgreement">《用户协议》</text>
+          <text>和</text>
+          <text class="link-text" bindtap="goToPrivacyPolicy">《隐私政策》</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

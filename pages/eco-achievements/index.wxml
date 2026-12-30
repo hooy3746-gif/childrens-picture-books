@@ -1,0 +1,146 @@
+<view class="eco-achievements-container">
+  <scroll-view scroll-y class="scroll-container">
+    <view class="page-content">
+      <!-- 顶部装饰 -->
+      <view class="top-decoration"></view>
+
+      <!-- 加载状态 -->
+      <view wx:if="{{loading}}" class="loading-container">
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <!-- 主要内容 -->
+      <view wx:else>
+        <!-- 主要统计卡片 -->
+        <view class="card main-stats-card">
+          <view class="card-header-center">
+            <text class="main-icon">🌳</text>
+            <text class="main-title">我的环保成就</text>
+            <text class="main-subtitle">每一次阅读，都是为地球做贡献</text>
+          </view>
+
+          <!-- 统计数据网格 -->
+          <view class="stats-grid">
+            <view class="stat-card stat-card-green">
+              <text class="stat-value stat-value-green">{{stats.totalBooksCompleted}}</text>
+              <text class="stat-label">完成书籍</text>
+            </view>
+            <view class="stat-card stat-card-blue">
+              <text class="stat-value stat-value-blue">{{stats.totalPaperSaved}}</text>
+              <text class="stat-label">节约纸张</text>
+            </view>
+            <view class="stat-card stat-card-emerald">
+              <text class="stat-value stat-value-emerald">{{stats.totalLeaves}}</text>
+              <text class="stat-label">绿叶数量</text>
+            </view>
+            <view class="stat-card stat-card-amber">
+              <text class="stat-value stat-value-amber">{{stats.totalTrees}}</text>
+              <text class="stat-label">种植树木</text>
+            </view>
+          </view>
+
+          <!-- 连续阅读天数 -->
+          <view class="streak-card">
+            <view class="streak-left">
+              <text class="streak-label">连续阅读</text>
+              <text class="streak-value streak-value-purple">{{stats.currentStreak}} 天</text>
+            </view>
+            <view class="streak-right">
+              <text class="streak-label">最长记录</text>
+              <text class="streak-value streak-value-pink">{{stats.longestStreak}} 天</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 本周数据 -->
+        <view class="card weekly-card">
+          <view class="card-header-left">
+            <text class="card-title">📊 本周数据</text>
+          </view>
+          <view class="weekly-content">
+            <view class="weekly-row">
+              <text class="weekly-label">今日节约纸张</text>
+              <text class="weekly-value">{{stats.todayPaperSaved}} 张</text>
+            </view>
+            <view class="weekly-divider"></view>
+            <view class="weekly-row">
+              <text class="weekly-label">本周节约纸张</text>
+              <text class="weekly-value">{{stats.weeklyPaperSaved}} 张</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 绿叶成长进度 -->
+        <view class="card progress-card">
+          <view class="progress-header">
+            <text class="card-title">🌿 绿叶成长</text>
+            <text class="progress-percent">{{stats.totalLeaves >= 100 ? 100 : stats.totalLeaves}}%</text>
+          </view>
+          <view class="progress-bar-bg">
+            <view class="progress-bar-fill" style="width: {{stats.totalLeaves >= 100 ? 100 : stats.totalLeaves}}%"></view>
+          </view>
+          <text class="progress-tip" wx:if="{{stats.totalLeaves >= 100}}">🎊 恭喜！你已经种下一棵小树！</text>
+          <text class="progress-tip" wx:else>还差 {{100 - stats.totalLeaves}} 片绿叶就能种下一棵小树</text>
+        </view>
+
+        <!-- 成就徽章 -->
+        <view wx:if="{{achievements.length > 0}}" class="card achievement-card">
+          <view class="card-header-left">
+            <text class="card-title">🏆 成就徽章</text>
+          </view>
+          <view class="achievement-grid">
+            <block wx:for="{{achievements}}" wx:key="id" wx:for-index="index">
+              <view class="achievement-item">
+                <text class="achievement-icon">{{item.icon || '🏅'}}</text>
+                <text class="achievement-name">{{item.achievement_name}}</text>
+                <text class="achievement-date">{{item.unlocked_at}}</text>
+              </view>
+            </block>
+          </view>
+        </view>
+
+        <!-- 环保排行榜 -->
+        <view wx:if="{{leaderboard.length > 0}}" class="card leaderboard-card">
+          <view class="card-header-left">
+            <text class="card-title">🌟 本周排行榜</text>
+          </view>
+          <view class="leaderboard-content">
+            <block wx:for="{{leaderboard}}" wx:key="user_id" wx:for-index="index">
+              <view class="leaderboard-item">
+                <view class="leaderboard-left">
+                  <view class="leaderboard-rank {{index === 0 ? 'rank-gold' : index === 1 ? 'rank-silver' : index === 2 ? 'rank-bronze' : 'rank-normal'}}">
+                    <text class="rank-text">{{index + 1}}</text>
+                  </view>
+                  <text class="leaderboard-name">{{item.profiles.nickname || '匿名用户'}}</text>
+                </view>
+                <text class="leaderboard-score">{{item.paper_saved}} 张</text>
+              </view>
+              <view wx:if="{{index < leaderboard.length - 1}}" class="leaderboard-divider"></view>
+            </block>
+          </view>
+        </view>
+
+        <!-- 环保小贴士 -->
+        <view class="card tips-card">
+          <view class="card-header-left">
+            <text class="card-title tips-title">💡 环保小贴士</text>
+          </view>
+          <view class="tips-content">
+            <text class="tip-item">• 每阅读一本电子绘本，相当于节约1张纸</text>
+            <text class="tip-item">• 每100片绿叶可以种下一棵虚拟树</text>
+            <text class="tip-item">• 连续阅读可以获得更多成就徽章</text>
+            <text class="tip-item">• 分享你的环保成就，鼓励更多人加入</text>
+          </view>
+        </view>
+
+        <!-- 底部提示 -->
+        <view class="bottom-hint">
+          <text class="bottom-text">💚 感谢你为地球环保做出的贡献</text>
+        </view>
+      </view>
+
+      <!-- 底部占位 -->
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,212 @@
+<view class="page-container">
+  <scroll-view scroll-y class="scroll-container" scroll-top="{{scrollTop}}" bindscroll="onScroll">
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-container">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 游客视图 -->
+    <view wx:if="{{!loading && isGuest}}" class="guest-container">
+      <view class="guest-card">
+        <text class="guest-icon">👤</text>
+        <text class="guest-title">游客模式</text>
+        <text class="guest-desc">您当前以游客身份浏览，可以查看所有公共故事</text>
+        <button class="login-btn" bindtap="handleGoLogin">登录账号</button>
+      </view>
+
+      <view class="info-card">
+        <text class="card-title">游客可以做什么？</text>
+        <view class="feature-list">
+          <view class="feature-item">
+            <text class="feature-icon success">✅</text>
+            <text class="feature-text">浏览所有公共故事</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon success">✅</text>
+            <text class="feature-text">收听故事朗读</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon disabled">❌</text>
+            <text class="feature-text disabled">创建和管理个人故事</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon disabled">❌</text>
+            <text class="feature-text disabled">保存阅读历史和偏好</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon disabled">❌</text>
+            <text class="feature-text disabled">使用AI故事生成功能</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="info-card">
+        <text class="card-title">注册账号的优势</text>
+        <view class="feature-list">
+          <view class="feature-item">
+            <text class="feature-icon star">⭐</text>
+            <text class="feature-text">创建专属于孩子的个性化故事</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon star">⭐</text>
+            <text class="feature-text">使用AI生成独特的故事内容</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon star">⭐</text>
+            <text class="feature-text">保存阅读历史和个人偏好</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon star">⭐</text>
+            <text class="feature-text">录制家长声音进行AI模拟朗读</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 登录用户视图 -->
+    <view wx:if="{{!loading && !isGuest}}" class="user-container">
+      <!-- 用户信息卡片 -->
+      <view class="user-card">
+        <!-- 头像 -->
+        <view class="avatar-section">
+          <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+            <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="avatar-placeholder">
+              <text class="placeholder-text">👤</text>
+            </view>
+          </button>
+          <text class="avatar-hint">点击更换头像</text>
+        </view>
+
+        <!-- 昵称 -->
+        <view class="nickname-section">
+          <text class="section-label">昵称</text>
+          <input class="nickname-input" type="nickname" placeholder="请选择您的昵称" value="{{nickname}}" bindchange="onChooseNickname" />
+        </view>
+
+        <!-- 性别 -->
+        <view class="info-section">
+          <text class="section-label">性别</text>
+          <picker mode="selector" range="{{genders}}" value="{{selectedGender}}" bindchange="handleGenderChange">
+            <view class="picker-box">
+              <text class="picker-text">{{genders[selectedGender]}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 联系方式 -->
+        <view class="info-section">
+          <text class="section-label">联系方式</text>
+          <text class="info-text">{{phone || '未设置'}}</text>
+        </view>
+      </view>
+
+      <!-- 阅读统计 -->
+      <view class="stats-card">
+        <text class="card-title">阅读统计</text>
+        <view class="stats-row">
+          <view class="stat-item">
+            <text class="stat-number">{{history.length}}</text>
+            <text class="stat-label">已读故事</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-number">{{completedCount}}</text>
+            <text class="stat-label">完成故事</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 阅读偏好 -->
+      <view class="prefs-card">
+        <text class="card-title">阅读偏好</text>
+
+        <view class="pref-item">
+          <text class="pref-label">语言偏好</text>
+          <picker mode="selector" range="{{languages}}" value="{{selectedLanguage}}" bindchange="handleLanguageChange">
+            <view class="picker-box">
+              <text class="picker-text">{{languages[selectedLanguage]}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="pref-item">
+          <text class="pref-label">播放速度</text>
+          <picker mode="selector" range="{{speeds}}" value="{{selectedSpeed}}" bindchange="handleSpeedChange">
+            <view class="picker-box">
+              <text class="picker-text">{{speeds[selectedSpeed]}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="pref-item">
+          <text class="pref-label">系统类型</text>
+          <picker mode="selector" range="{{osOptions}}" value="{{selectedOS}}" bindchange="handleOSChange">
+            <view class="picker-box">
+              <text class="picker-text">{{osOptions[selectedOS]}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="pref-item">
+          <text class="pref-label">语音风格</text>
+          <picker mode="selector" range="{{voiceStyles}}" value="{{selectedVoiceStyle}}" bindchange="handleVoiceStyleChange">
+            <view class="picker-box">
+              <text class="picker-text">{{voiceStyles[selectedVoiceStyle]}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 快捷入口 -->
+      <view class="menu-card">
+        <text class="card-title">快捷入口</text>
+        <view class="menu-item" bindtap="handleMyPictureBooks">
+          <text class="menu-icon">📚</text>
+          <text class="menu-text">我的绘本</text>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="handleViewReport">
+          <text class="menu-icon">📊</text>
+          <text class="menu-text">查看阅读报告</text>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="handleViewAchievements">
+          <text class="menu-icon">🏆</text>
+          <text class="menu-text">查看成就勋章</text>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="handleEcoAchievements">
+          <text class="menu-icon">🌳</text>
+          <text class="menu-text">环保成就</text>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="handlePrivacyPolicy">
+          <text class="menu-icon">🔒</text>
+          <text class="menu-text">隐私保护指引</text>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="handleUserAgreement">
+          <text class="menu-icon">📄</text>
+          <text class="menu-text">用户服务协议</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 退出登录 -->
+      <view class="logout-section">
+        <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

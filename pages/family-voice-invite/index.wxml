@@ -1,0 +1,82 @@
+<view style="background: linear-gradient(135deg, hsl(39 100% 95%) 0%, hsl(39 100% 90%) 100%); min-height: 100vh;">
+  <scroll-view scroll-y class="container">
+    <view class="px-5 py-6">
+      <view class="bg-card rounded-3xl p-6 mb-6 text-center" style="box-shadow: var(--shadow-card);">
+        <view class="w-20 h-20 rounded-full bg-primary-10 flex items-center justify-center mx-auto mb-4">
+          <view class="i-mdi-account-plus text-4xl text-primary"></view>
+        </view>
+        <text class="text-2xl font-bold text-foreground block mb-2">邀请家人录制声音</text>
+        <text class="text-lg text-foreground-70">让家人的声音陪伴孩子入眠</text>
+      </view>
+
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">邀请方式</text>
+        <view class="flex gap-3">
+          <view class="flex-1 bg-primary-10 py-4 rounded-2xl text-center" bindtap="shareInvite">
+            <view class="i-mdi-share-variant text-2xl text-primary mb-2"></view>
+            <text class="text-lg font-medium text-primary">分享邀请</text>
+          </view>
+          <view class="flex-1 bg-accent-10 py-4 rounded-2xl text-center" bindtap="copyLink">
+            <view class="i-mdi-content-copy text-2xl text-accent mb-2"></view>
+            <text class="text-lg font-medium text-accent">复制链接</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">录音指南</text>
+        <view class="flex flex-col gap-4">
+          <view class="flex items-start gap-3">
+            <view class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+              <text class="text-base font-bold text-white">1</text>
+            </view>
+            <view>
+              <text class="text-lg font-medium text-foreground block">选择安静的环境</text>
+              <text class="text-base text-foreground-70">确保背景噪音最小</text>
+            </view>
+          </view>
+          <view class="flex items-start gap-3">
+            <view class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+              <text class="text-base font-bold text-white">2</text>
+            </view>
+            <view>
+              <text class="text-lg font-medium text-foreground block">用温柔的声音朗读</text>
+              <text class="text-base text-foreground-70">像给孩子讲故事一样</text>
+            </view>
+          </view>
+          <view class="flex items-start gap-3">
+            <view class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+              <text class="text-base font-bold text-white">3</text>
+            </view>
+            <view>
+              <text class="text-lg font-medium text-foreground block">录制3-5分钟内容</text>
+              <text class="text-base text-foreground-70">一个简短的睡前故事即可</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="bg-card rounded-3xl p-6 mb-20" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">已邀请的家人</text>
+        <block wx:if="{{invitedMembers.length === 0}}">
+          <text class="text-lg text-foreground-60">暂无邀请记录</text>
+        </block>
+        <block wx:else>
+          <view class="flex flex-col gap-4">
+            <block wx:for="{{invitedMembers}}" wx:key="id">
+              <view class="flex items-center justify-between py-3 border-b border-border-20">
+                <view class="flex items-center gap-3">
+                  <view class="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+                    <view class="i-mdi-account text-xl text-foreground-60"></view>
+                  </view>
+                  <text class="text-lg font-medium text-foreground">{{item.name}}</text>
+                </view>
+                <text class="text-base {{item.status === 'completed' ? 'text-accent' : 'text-foreground-60'}}">{{item.status_text}}</text>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+</view>

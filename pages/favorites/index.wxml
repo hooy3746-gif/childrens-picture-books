@@ -1,0 +1,53 @@
+<view style="background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%)); min-height: 100vh;">
+  <scroll-view scroll-y style="height: 100vh; background: transparent;">
+    <view style="padding: 24rpx;">
+      <view style="display: flex; flex-direction: row; align-items: center; margin-bottom: 48rpx;">
+        <text style="font-size: 48rpx; color: hsl(160, 50%, 65%); margin-right: 12rpx;">❤️</text>
+        <text style="font-size: 40rpx; font-weight: bold; color: #333;">我的收藏</text>
+      </view>
+
+      <!-- 加载中 -->
+      <view style="display: flex; align-items: center; justify-content: center; min-height: 300px;" wx:if="{{loading}}">
+        <text style="color: rgba(51,51,51,0.6); font-weight: 500;">加载中...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 320rpx 0;" wx:if="{{!loading && favorites.length === 0}}">
+        <view style="width: 192rpx; height: 192rpx; border-radius: 50%; background: hsl(160, 50%, 65%, 0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 32rpx;">
+          <text style="font-size: 96rpx; color: hsl(160, 50%, 65%);">♡</text>
+        </view>
+        <text style="font-size: 32rpx; font-weight: 600; color: #333; margin-bottom: 16rpx;">还没有收藏的故事</text>
+        <text style="font-size: 28rpx; color: rgba(51,51,51,0.7);">快去发现喜欢的故事吧！</text>
+      </view>
+
+      <!-- 收藏列表 -->
+      <view style="display: flex; flex-wrap: wrap; gap: 32rpx; margin-bottom: 160rpx;" wx:if="{{!loading && favorites.length > 0}}">
+        <block wx:for="{{favorites}}" wx:key="id">
+          <view style="width: calc(50% - 16rpx); background: white; border-radius: 32rpx; overflow: hidden; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.08);" bindtap="handleStoryClick" data-id="{{item.id}}">
+            <view style="position: relative; width: 100%; height: 256rpx; background: hsl(var(--muted)); display: flex; align-items: center; justify-content: center;">
+              <text style="font-size: 80rpx; color: hsl(45, 95%, 65%, 0.4);">📖</text>
+              <view style="position: absolute; top: 8rpx; right: 8rpx; width: 64rpx; height: 64rpx; background: hsl(160, 50%, 65%); border-radius: 50%; display: flex; align-items: center; justify-content: center;" catchtap="handleRemoveFavorite" data-id="{{item.id}}">
+                <text style="font-size: 28rpx; color: white;">❤️</text>
+              </view>
+            </view>
+            <view style="padding: 24rpx;">
+              <text style="font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 16rpx; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{item.title}}</text>
+              <view style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8rpx; margin-bottom: 16rpx;">
+                <view style="padding: 4rpx 12rpx; border-radius: 8rpx; background: hsl(45, 95%, 65%, 0.15);">
+                  <text style="font-size: 24rpx; font-weight: 500; color: hsl(45, 95%, 65%);">{{item.age_group}}</text>
+                </view>
+                <view style="padding: 4rpx 12rpx; border-radius: 8rpx; background: hsl(260, 60%, 65%, 0.15);">
+                  <text style="font-size: 24rpx; font-weight: 500; color: hsl(260, 60%, 65%);">{{item.language}}</text>
+                </view>
+              </view>
+              <view style="display: flex; flex-direction: row; align-items: center;">
+                <text style="font-size: 28rpx; color: rgba(51,51,51,0.6); margin-right: 4rpx;">⏰</text>
+                <text style="font-size: 24rpx; color: rgba(51,51,51,0.6);">{{item.duration_minutes || 5}}分钟</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+</view>

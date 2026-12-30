@@ -1,0 +1,49 @@
+<view class="preview-container">
+  <scroll-view scroll-y class="scroll-content">
+    <view class="header">
+      <text class="title">{{title}}</text>
+      <view class="tags">
+        <view class="tag tag-theme">
+          <text>{{theme}}</text>
+        </view>
+        <view class="tag tag-age">
+          <text>{{ageGroup}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="segments-container">
+      <block wx:for="{{segments}}" wx:key="index">
+        <view class="segment-card">
+          <view class="segment-header">
+            <text class="segment-name">第{{item.index}}段：{{item.name}}</text>
+          </view>
+          <text class="segment-text">{{item.text}}</text>
+          
+          <view class="image-hint" wx:if="{{images[index]}}">
+            <text class="hint-label">🎨 配图描述：</text>
+            <text class="hint-text">{{images[index].description}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="tips-section">
+      <text class="tips-title">💡 温馨提示</text>
+      <text class="tips-text">• 点击保存按钮可将故事保存到云端</text>
+      <text class="tips-text">• 保存后可在故事详情页查看完整内容</text>
+      <text class="tips-text">• 如需重新生成可返回修改</text>
+    </view>
+
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+  <view class="action-bar">
+    <button class="btn-regenerate" bindtap="onRegenerate" disabled="{{isSaving}}">
+      <text>返回修改</text>
+    </button>
+    <button class="btn-save" bindtap="onSaveStory" loading="{{isSaving}}" disabled="{{isSaving}}">
+      <text>{{isSaving ? '保存中...' : '保存故事'}}</text>
+    </button>
+  </view>
+</view>

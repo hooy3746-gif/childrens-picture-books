@@ -1,0 +1,331 @@
+<!-- 灵犀绘梦 - 首页 -->
+<!-- AI陪伴，绘出童年梦想 -->
+
+<view class="page-container" style="background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));">
+
+  <!-- 未登录时显示登录引导 -->
+  <view wx:if="{{!isLoggedIn}}" class="login-guide-container">
+    <!-- 半透明遮罩 -->
+    <view class="login-guide-mask" bindtap="goToLogin"></view>
+    <!-- 登录引导内容 -->
+    <view class="login-guide-content">
+      <view class="login-guide-icon">🎭</view>
+      <text class="login-guide-title">欢迎来到灵犀绘梦</text>
+      <text class="login-guide-desc">登录后即可体验 AI 语音通话、绘本生成、成长记录等精彩功能</text>
+
+      <!-- 功能展示 -->
+      <view class="login-guide-features">
+        <view class="login-guide-feature">
+          <text class="login-guide-feature-icon">🎙️</text>
+          <text class="login-guide-feature-text">AI 语音通话</text>
+        </view>
+        <view class="login-guide-feature">
+          <text class="login-guide-feature-icon">🎨</text>
+          <text class="login-guide-feature-text">AI 绘本生成</text>
+        </view>
+        <view class="login-guide-feature">
+          <text class="login-guide-feature-icon">📚</text>
+          <text class="login-guide-feature-text">海量绘本故事</text>
+        </view>
+        <view class="login-guide-feature">
+          <text class="login-guide-feature-icon">📊</text>
+          <text class="login-guide-feature-text">成长记录报告</text>
+        </view>
+      </view>
+
+      <!-- 登录按钮 -->
+      <view class="login-guide-buttons">
+        <button class="login-guide-btn-primary" bindtap="goToLogin">微信一键登录</button>
+      </view>
+
+      <text class="login-guide-tip">微信一键登录，安全便捷</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="scroll-container">
+    <!-- 顶部标题区域 -->
+    <view class="header-section">
+      <text class="app-title gradient-text">灵犀绘梦</text>
+      <text class="app-subtitle">AI陪伴，绘出童年梦想</text>
+    </view>
+
+    <!-- 每日签到入口 -->
+    <view class="checkin-banner" bindtap="goToDailyCheckin">
+      <view class="checkin-banner-glow"></view>
+      <view class="checkin-banner-left">
+        <view class="checkin-banner-icon">
+          <text class="checkin-banner-emoji">🌟</text>
+        </view>
+        <view class="checkin-banner-text">
+          <text class="checkin-banner-title">每日签到</text>
+          <text class="checkin-banner-desc">{{checkin.checkedToday ? ('今日已签到 · 连续 ' + checkin.currentStreak + ' 天') : (checkin.currentStreak > 0 ? ('已连续签到 ' + checkin.currentStreak + ' 天，今天别断哦') : '每天签到，点亮成长小星星')}}</text>
+        </view>
+      </view>
+      <view class="checkin-banner-btn {{checkin.checkedToday ? 'checkin-banner-btn-done' : ''}}">
+        <text class="checkin-banner-btn-text">{{checkin.checkedToday ? '已签到 ✓' : '去签到'}}</text>
+      </view>
+    </view>
+
+    <!-- 离线状态提示 -->
+    <view wx:if="{{!isOnline}}" class="offline-notice">
+      <view class="offline-content">
+        <text class="offline-icon">📡</text>
+        <text class="offline-text">网络未连接，请先在联网时缓存喜欢的故事哦~</text>
+      </view>
+    </view>
+
+    <!-- 场景推荐 -->
+    <view class="scene-card card-base" bindtap="handleSceneRecommend">
+      <view class="card-content-row">
+        <text class="card-icon">🌅</text>
+        <view class="card-text-area">
+          <text class="card-title">{{recommendedScene}}时光</text>
+          <text class="card-desc">为您精选适合此刻的故事</text>
+        </view>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+
+    <!-- AI故事生成入口 -->
+    <view class="ai-story-card card-base" bindtap="goToAiStoryGenerator">
+      <view class="card-content-row">
+        <text class="card-icon">✨</text>
+        <view class="card-text-area">
+          <text class="card-title card-title-white">AI故事生成</text>
+          <text class="card-desc card-desc-white">专属于孩子的独特故事</text>
+        </view>
+      </view>
+      <text class="card-arrow card-arrow-white">›</text>
+    </view>
+
+    <!-- AI绘本生成入口 -->
+    <view class="picture-book-card card-base" bindtap="goToPictureBookGenerator">
+      <view class="card-content-row">
+        <text class="card-icon">📚</text>
+        <view class="card-text-area">
+          <view class="title-with-badge">
+            <text class="card-title card-title-white">Q版绘本生成</text>
+            <view class="new-badge">
+              <text class="badge-text">NEW</text>
+            </view>
+          </view>
+          <text class="card-desc card-desc-white">上传照片，生成专属Q版绘本故事</text>
+        </view>
+      </view>
+      <text class="card-arrow card-arrow-white">›</text>
+    </view>
+
+    <!-- AI 聊天入口 -->
+    <view class="ai-chat-card card-base" bindtap="goToAiChat">
+      <view class="card-content-row">
+        <text class="card-icon">💬</text>
+        <view class="card-text-area">
+          <view class="title-with-badge">
+            <text class="card-title card-title-white">AI 语音聊天</text>
+            <view class="new-badge">
+              <text class="badge-text">HOT</text>
+            </view>
+          </view>
+          <text class="card-desc card-desc-white">与 AI 对话，支持语音聊天</text>
+        </view>
+      </view>
+      <text class="card-arrow card-arrow-white">›</text>
+    </view>
+
+    <!-- AI 创意画板入口（文生图 / 图生图） -->
+    <view class="ai-drawing-card card-base" bindtap="goToAiDrawing">
+      <view class="card-content-row">
+        <text class="card-icon">🎨</text>
+        <view class="card-text-area">
+          <view class="title-with-badge">
+            <text class="card-title card-title-white">AI 创意画板</text>
+            <view class="new-badge">
+              <text class="badge-text">NEW</text>
+            </view>
+          </view>
+          <text class="card-desc card-desc-white">文生图 · 图生图，一句话画出绘本插画</text>
+        </view>
+      </view>
+      <text class="card-arrow card-arrow-white">›</text>
+    </view>
+
+    <!-- 绘本动画视频入口 -->
+    <view class="picture-book-video-card card-base" bindtap="goToPictureBookVideo">
+      <view class="card-content-row">
+        <text class="card-icon">🎬</text>
+        <view class="card-text-area">
+          <view class="title-with-badge">
+            <text class="card-title card-title-white">绘本动画视频</text>
+            <view class="new-badge">
+              <text class="badge-text">NEW</text>
+            </view>
+          </view>
+          <text class="card-desc card-desc-white">选时长 · 图片引导 · 多镜头拼接动画</text>
+        </view>
+      </view>
+      <text class="card-arrow card-arrow-white">›</text>
+    </view>
+
+    <!-- 成长数据中心 -->
+    <view class="growth-center-card">
+      <view class="growth-center-inner">
+        <!-- 主标题 -->
+        <view class="growth-header">
+          <text class="growth-icon">📊</text>
+          <view class="growth-text-area">
+            <text class="growth-title">成长数据中心</text>
+            <text class="growth-desc">全方位追踪孩子成长轨迹</text>
+          </view>
+        </view>
+
+        <!-- 功能按钮组 -->
+        <view class="growth-buttons">
+          <!-- 能力汇报 -->
+          <view class="growth-btn" bindtap="goToAbilityReport">
+            <view class="growth-btn-content">
+              <text class="growth-btn-icon">📈</text>
+              <text class="growth-btn-title">能力汇报</text>
+              <text class="growth-btn-desc">定期成长报告</text>
+            </view>
+          </view>
+
+          <!-- 数据分析 -->
+          <view class="growth-btn" bindtap="goToDataAnalytics">
+            <view class="growth-btn-content">
+              <text class="growth-btn-icon">📉</text>
+              <text class="growth-btn-title">数据分析</text>
+              <text class="growth-btn-desc">量化评估追踪</text>
+            </view>
+          </view>
+
+          <!-- 能力测试 -->
+          <view class="growth-btn" bindtap="goToAbilityTest">
+            <view class="growth-btn-content">
+              <text class="growth-btn-icon">🎯</text>
+              <text class="growth-btn-title">能力测试</text>
+              <text class="growth-btn-desc">前后测对比</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- "查看全部我的绘本"入口（始终显示，如果有绘本的话） -->
+    <view wx:if="{{isLoggedIn && userPictureBooks.length > 0}}" class="go-to-my-books-card card-base" bindtap="goToMyPictureBooks">
+      <view class="card-content-row">
+        <text class="card-icon">📚</text>
+        <view class="card-text-area">
+          <text class="card-title">我的全部绘本 ({{userPictureBooks.length}})</text>
+          <text class="card-desc">查看和管理所有保存的绘本</text>
+        </view>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+
+    <!-- 搜索框 -->
+    <view class="search-section">
+      <view class="search-input-wrapper">
+        <input class="search-input" placeholder="搜索故事..." value="{{searchText}}" bindinput="onSearchInput" />
+      </view>
+    </view>
+
+    <!-- 筛选器 -->
+    <view class="filter-section">
+      <!-- 年龄段 -->
+      <text class="filter-label">年龄段</text>
+      <view class="filter-tags">
+        <view class="filter-tag {{!selectedAgeGroup ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectAgeGroup" data-value="">
+          <text class="{{!selectedAgeGroup ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">全部</text>
+        </view>
+        <view wx:for="{{ageGroups}}" wx:key="*this" class="filter-tag {{selectedAgeGroup === item ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectAgeGroup" data-value="{{item}}">
+          <text class="{{selectedAgeGroup === item ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 语言 -->
+      <text class="filter-label">语言</text>
+      <view class="filter-tags">
+        <view class="filter-tag {{!selectedLanguage ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectLanguage" data-value="">
+          <text class="{{!selectedLanguage ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">全部</text>
+        </view>
+        <view wx:for="{{languages}}" wx:key="*this" class="filter-tag {{selectedLanguage === item ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectLanguage" data-value="{{item}}">
+          <text class="{{selectedLanguage === item ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 故事类型 -->
+      <text class="filter-label">故事类型</text>
+      <view class="filter-tags">
+        <view class="filter-tag {{!selectedStoryType ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectStoryType" data-value="">
+          <text class="{{!selectedStoryType ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">全部</text>
+        </view>
+        <view wx:for="{{storyTypes}}" wx:key="value" class="filter-tag {{selectedStoryType === item.value ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectStoryType" data-value="{{item.value}}">
+          <text class="filter-tag-icon">{{item.icon}}</text>
+          <text class="{{selectedStoryType === item.value ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 故事列表 -->
+    <view class="stories-section">
+      <text class="section-title">{{sectionTitle}}</text>
+      
+      <!-- 加载状态 -->
+      <view wx:if="{{loading}}" class="loading-state">
+        <text class="loading-text">加载中...</text>
+      </view>
+      
+      <!-- 空状态 -->
+      <view wx:elif="{{filteredStories.length === 0}}" class="empty-state">
+        <text class="empty-icon">📖</text>
+        <text class="empty-text">暂无故事</text>
+      </view>
+      
+      <!-- 故事列表 -->
+      <view wx:else class="stories-grid">
+        <view wx:for="{{filteredStories}}" wx:key="id" class="story-card" bindtap="handleStoryClick" data-story="{{item}}" hover-class="story-card-hover">
+          <!-- 绘本特殊标识 -->
+          <view wx:if="{{item.is_picture_book}}" class="story-badge story-badge-picture-book">
+            <text class="badge-icon">🎨</text>
+            <text class="badge-label">Q版绘本</text>
+          </view>
+          <!-- 互动故事标识 -->
+          <view wx:elif="{{item.story_type === 'interactive'}}" class="story-badge story-badge-interactive">
+            <text class="badge-icon">🎮</text>
+            <text class="badge-label">互动</text>
+          </view>
+          <!-- 精选故事标识 -->
+          <view wx:elif="{{item.story_type === 'featured'}}" class="story-badge story-badge-featured">
+            <text class="badge-label">⭐ 精选</text>
+          </view>
+          
+          <!-- 故事封面 -->
+          <view class="story-cover">
+            <image wx:if="{{item.cover_image && !item._imageError}}" class="story-cover-image" src="{{item.cover_image}}" mode="aspectFill" binderror="onImageError" data-index="{{index}}" />
+            <text wx:if="{{!item.cover_image || item._imageError}}" class="story-cover-placeholder">📖</text>
+          </view>
+          
+          <!-- 故事信息 -->
+          <view class="story-info">
+            <text class="story-title">{{item.title}}</text>
+            <view class="story-tags">
+              <view class="story-tag story-tag-primary">
+                <text class="story-tag-text">{{item.age_group}}</text>
+              </view>
+              <view class="story-tag story-tag-secondary">
+                <text class="story-tag-text">{{item.language}}</text>
+              </view>
+            </view>
+            <view class="story-meta">
+              <text class="meta-icon">🕐</text>
+              <text class="meta-text">{{item.duration_minutes || 5}}分钟</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区域 -->
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+</view>

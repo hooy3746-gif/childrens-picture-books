@@ -1,0 +1,14 @@
+{
+  "name": "db-adapter",
+  "version": "1.0.0",
+  "description": "微信云开发数据库适配云函数配置",
+  "timeout": 300,
+  "runtime": "Nodejs16.13",
+  "handler": "index.main",
+  "memorySize": 512,
+  "envVariables": {},
+  "triggers": [],
+  "permissions": {
+    "openapi": []
+  }
+}

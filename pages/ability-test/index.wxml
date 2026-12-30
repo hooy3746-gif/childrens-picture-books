@@ -1,0 +1,93 @@
+<view class="ability-test-container">
+  <scroll-view scroll-y class="scroll-view">
+    <view class="page-content">
+      <!-- 页面标题卡片 -->
+      <view class="card">
+        <view class="page-header">
+          <view class="header-row">
+            <text class="header-icon">✅</text>
+            <text class="page-title">阅读能力测试</text>
+          </view>
+          <text class="page-subtitle">了解孩子的阅读水平</text>
+        </view>
+      </view>
+
+      <!-- 未开始测试 -->
+      <block wx:if="{{!isTesting && !testCompleted}}">
+        <view class="card">
+          <text class="section-title">测试说明</text>
+          <view class="test-info-list">
+            <view class="test-info-item">
+              <text class="test-info-dot">📝</text>
+              <text class="test-info-text">测试共 {{totalQuestions}} 道题</text>
+            </view>
+            <view class="test-info-item">
+              <text class="test-info-dot">🧠</text>
+              <text class="test-info-text">包含理解、记忆、推理等多个维度</text>
+            </view>
+            <view class="test-info-item">
+              <text class="test-info-dot">⏱️</text>
+              <text class="test-info-text">预计用时 5-10 分钟</text>
+            </view>
+            <view class="test-info-item">
+              <text class="test-info-dot">📊</text>
+              <text class="test-info-text">完成后将生成能力报告</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="btn-container">
+          <button class="btn-start" bindtap="startTest">开始测试</button>
+        </view>
+      </block>
+
+      <!-- 正在测试 -->
+      <block wx:if="{{isTesting}}">
+        <view class="card">
+          <view class="test-progress-header">
+            <text class="section-title">测试进度</text>
+            <text class="progress-text">{{currentQuestion}}/{{totalQuestions}}</text>
+          </view>
+          <view class="progress-bg">
+            <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+          </view>
+        </view>
+
+        <view class="card">
+          <text class="question-text">{{currentQuestionData.question}}</text>
+          <view class="options-list">
+            <block wx:for="{{currentQuestionData.options}}" wx:key="index">
+              <view class="option-btn {{selectedAnswer === item ? 'option-btn-active' : ''}}" bindtap="selectAnswer" data-answer="{{item}}">
+                <text class="option-text">{{item}}</text>
+              </view>
+            </block>
+          </view>
+        </view>
+
+        <view class="btn-container">
+          <button class="btn-next" bindtap="nextQuestion">
+            {{currentQuestion === totalQuestions ? '完成测试' : '下一题'}}
+          </button>
+        </view>
+      </block>
+
+      <!-- 测试完成 -->
+      <block wx:if="{{testCompleted}}">
+        <view class="card">
+          <view class="test-completed-content">
+            <text class="completed-icon">🎉</text>
+            <text class="completed-title">测试完成！</text>
+            <text class="completed-score">您的综合得分：{{score}}分</text>
+          </view>
+        </view>
+
+        <view class="btn-container">
+          <button class="btn-view-report" bindtap="viewReport">查看报告</button>
+          <button class="btn-retake" bindtap="retakeTest">重新测试</button>
+        </view>
+      </block>
+
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

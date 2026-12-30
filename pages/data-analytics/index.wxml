@@ -1,0 +1,76 @@
+<view class="data-analytics-container">
+  <scroll-view scroll-y class="scroll-view">
+    <view class="page-content">
+      <!-- 页面标题卡片 -->
+      <view class="card">
+        <view class="page-header">
+          <view class="header-row">
+            <text class="header-icon">📈</text>
+            <text class="page-title">数据分析</text>
+          </view>
+          <text class="page-subtitle">全面的阅读数据统计</text>
+        </view>
+      </view>
+
+      <!-- 统计概览 -->
+      <view class="card">
+        <text class="section-title">统计概览</text>
+        <view class="metrics-grid">
+          <view class="metric-item">
+            <text class="metric-icon">📚</text>
+            <text class="metric-value">{{totalStories}}</text>
+            <text class="metric-label">阅读故事数</text>
+          </view>
+          <view class="metric-item">
+            <text class="metric-icon">⏱️</text>
+            <text class="metric-value">{{totalMinutes}}</text>
+            <text class="metric-label">阅读分钟</text>
+          </view>
+          <view class="metric-item">
+            <text class="metric-icon">📅</text>
+            <text class="metric-value">{{activeDays}}</text>
+            <text class="metric-label">活跃天数</text>
+          </view>
+          <view class="metric-item">
+            <text class="metric-icon">🏆</text>
+            <text class="metric-value">{{badges}}</text>
+            <text class="metric-label">获得徽章</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 每周趋势 -->
+      <view class="card">
+        <text class="section-title">每周阅读趋势</text>
+        <view class="trend-chart">
+          <block wx:for="{{weeklyData}}" wx:key="day">
+            <view class="trend-bar">
+              <view class="trend-bar-fill" style="height: {{item.percent}}%;"></view>
+              <text class="trend-label">{{item.day}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- 主题偏好 -->
+      <view class="card">
+        <text class="section-title">主题偏好</text>
+        <view class="theme-list">
+          <block wx:for="{{themePreferences}}" wx:key="name">
+            <view class="theme-item">
+              <view class="theme-header">
+                <text class="theme-name">{{item.name}}</text>
+                <text class="theme-count">{{item.count}}次</text>
+              </view>
+              <view class="theme-progress">
+                <view class="theme-progress-fill" style="width: {{item.percent}}%;"></view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

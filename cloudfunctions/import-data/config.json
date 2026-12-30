@@ -1,0 +1,14 @@
+{
+  "name": "import-data",
+  "version": "1.0.0",
+  "description": "数据导入云函数配置",
+  "timeout": 300,
+  "runtime": "Nodejs16.13",
+  "handler": "index.main",
+  "memorySize": 512,
+  "envVariables": {},
+  "triggers": [],
+  "permissions": {
+    "openapi": []
+  }
+}

@@ -1,0 +1,176 @@
+/* 能力报告页面样式 - 参考家长中心 */
+
+.ability-report-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%));
+}
+
+.scroll-view {
+  height: 100vh;
+  background: transparent;
+}
+
+.page-content {
+  padding: 40rpx 32rpx;
+  padding-bottom: 160rpx;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px);
+  border-radius: 40rpx;
+  padding: 48rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.15),
+              0 12rpx 40rpx rgba(0, 0, 0, 0.1),
+              0 0 0 1rpx rgba(255, 255, 255, 0.4) inset;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.page-header {
+  padding: 0 0 32rpx;
+}
+
+.header-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.header-icon {
+  font-size: 56rpx;
+  margin-right: 16rpx;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, hsl(45 90% 45%), hsl(50 85% 40%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  letter-spacing: 2rpx;
+}
+
+.page-subtitle {
+  font-size: 28rpx;
+  color: hsla(30, 20%, 20%, 0.6);
+  display: block;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: hsl(30, 20%, 20%);
+  margin-bottom: 32rpx;
+  display: block;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+}
+
+.module-list {
+  margin-bottom: 0;
+}
+
+.module-item {
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-sizing: border-box;
+  background: hsl(48 50% 96%);
+}
+
+.module-item:last-child {
+  margin-bottom: 0;
+}
+
+.module-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.module-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.module-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  display: block;
+}
+
+.module-score {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: hsl(45 95% 65%);
+}
+
+.progress-bg {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 9999rpx;
+  height: 20rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999rpx;
+  background: linear-gradient(135deg, hsl(45 95% 65%), hsl(50 100% 75%));
+}
+
+.module-badge {
+  padding: 8rpx 24rpx;
+  background: hsla(45 95% 65%, 0.1);
+  border-radius: 16rpx;
+}
+
+.badge-text {
+  font-size: 24rpx;
+  color: hsl(45 95% 65%);
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.suggestion-item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.suggestion-dot {
+  font-size: 32rpx;
+  margin-right: 20rpx;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.suggestion-text {
+  font-size: 30rpx;
+  color: hsl(30, 20%, 20%);
+  flex: 1;
+  line-height: 1.6;
+}
+
+.bottom-spacer {
+  height: 160rpx;
+}

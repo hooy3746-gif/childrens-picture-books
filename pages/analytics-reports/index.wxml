@@ -1,0 +1,59 @@
+<view class="analytics-container">
+  <scroll-view scroll-y class="scroll-container">
+    <view class="page-content">
+      <!-- 页面标题卡片 -->
+      <view class="card">
+        <view class="page-header">
+          <view class="header-row">
+            <view class="header-icon">📊</view>
+            <text class="page-title">分析报告</text>
+          </view>
+          <text class="page-subtitle">阅读成长记录</text>
+        </view>
+      </view>
+
+      <!-- 加载状态 -->
+      <block wx:if="{{loading}}">
+        <view class="loading-container">
+          <text class="loading-text">加载中...</text>
+        </view>
+      </block>
+
+      <!-- 空状态 -->
+      <block wx:elif="{{reports.length === 0}}">
+        <view class="loading-container">
+          <text class="loading-text">暂无报告</text>
+        </view>
+      </block>
+
+      <!-- 报告列表 -->
+      <block wx:else>
+        <view class="reports-list">
+          <block wx:for="{{reports}}" wx:key="id">
+            <view class="card report-card" bindtap="viewReport" data-id="{{item.id}}">
+              <view class="report-header">
+                <text class="report-title">{{item.title}}</text>
+                <view class="report-period">
+                  <text class="period-text">{{item.period}}</text>
+                </view>
+              </view>
+              <text class="report-summary">{{item.summary}}</text>
+              <view class="report-footer">
+                <view class="footer-item">
+                  <text class="footer-icon">⏰</text>
+                  <text class="footer-text">{{item.date}}</text>
+                </view>
+                <view class="footer-item">
+                  <text class="footer-icon">→</text>
+                  <text class="footer-text footer-link">查看详情</text>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

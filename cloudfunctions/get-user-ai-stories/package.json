@@ -1,0 +1,13 @@
+{
+  "name": "get-user-ai-stories",
+  "version": "1.0.0",
+  "description": "微信云开发云函数: getUserAIStories",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests\""
+  },
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

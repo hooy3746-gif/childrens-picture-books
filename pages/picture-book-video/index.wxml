@@ -1,0 +1,229 @@
+<!-- 绘本动画视频：拼接模式（多个镜头自动拼接连播）+ 可选时长 + 图片引导 -->
+<view class="video-page">
+  <view class="bg-blob vblob-a"></view>
+  <view class="bg-blob vblob-b"></view>
+  <view class="bg-blob vblob-c"></view>
+
+  <scroll-view scroll-y class="page-scroll">
+    <!-- 顶部 -->
+    <view class="hero">
+      <text class="hero-kicker">PICTURE BOOK VIDEO</text>
+      <text class="hero-title">绘本动画视频</text>
+      <text class="hero-sub">多个镜头自动拼接，让绘本里的故事动起来</text>
+    </view>
+
+    <!-- 选择绘本 -->
+    <view wx:if="{{!bookId && books.length > 0}}" class="panel">
+      <view class="panel-head">
+        <text class="panel-title">📚 选择一本绘本</text>
+        <text class="panel-hint">共 {{books.length}} 本</text>
+      </view>
+      <scroll-view scroll-x class="book-scroll">
+        <view
+          wx:for="{{books}}"
+          wx:key="id"
+          class="book-option {{selectedBook && selectedBook.id === item.id ? 'book-option-active' : ''}}"
+          data-index="{{index}}"
+          bindtap="handleSelectBook"
+        >
+          <image class="book-option-cover" src="{{item.cover_image}}" mode="aspectFill" />
+          <text class="book-option-title">{{item.title}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 画面引导 -->
+    <view wx:if="{{selectedBook}}" class="panel">
+      <view class="panel-head">
+        <text class="panel-title">🖼️ 画面引导</text>
+        <text class="panel-hint">用图片引导 AI 生成视频</text>
+      </view>
+
+      <view class="source-tabs">
+        <view class="source-tab {{guideSource === 'book' ? 'source-tab-active' : ''}}" data-source="book" bindtap="onSwitchGuideSource">📖 绘本插画</view>
+        <view class="source-tab {{guideSource === 'custom' ? 'source-tab-active' : ''}}" data-source="custom" bindtap="onSwitchGuideSource">🖼️ 我的图片</view>
+      </view>
+
+      <!-- 绘本插画 -->
+      <block wx:if="{{guideSource === 'book'}}">
+        <scroll-view scroll-x class="page-strip">
+          <view
+            wx:for="{{pages}}"
+            wx:key="index"
+            class="page-thumb-wrap {{pageIndex === index ? 'page-thumb-active' : ''}}"
+            data-index="{{index}}"
+            bindtap="handleSelectPage"
+          >
+            <image class="page-thumb" src="{{item.imageUrl}}" mode="aspectFill" />
+          </view>
+        </scroll-view>
+        <text class="page-text-preview" wx:if="{{pages[pageIndex]}}">「{{pages[pageIndex].text}}」</text>
+        <text class="page-hint">AI 会参考选中的绘本插画来生成动画，每个镜头会自动选取对应页的画面</text>
+      </block>
+
+      <!-- 我的图片 -->
+      <block wx:else>
+        <view wx:if="{{customImagePath}}" class="custom-preview">
+          <image class="custom-preview-image" src="{{customImagePath}}" mode="aspectFill" />
+          <view class="custom-preview-actions">
+            <view class="mini-btn" bindtap="handleChooseCustomImage">换一张</view>
+            <view class="mini-btn mini-btn-danger" bindtap="handleRemoveCustomImage">移除</view>
+          </view>
+          <text wx:if="{{uploading}}" class="uploading-text">正在上传图片...</text>
+        </view>
+        <view wx:else class="custom-upload" bindtap="handleChooseCustomImage">
+          <text class="custom-upload-plus">＋</text>
+          <text class="custom-upload-text">上传一张图片引导视频生成</text>
+          <text class="custom-upload-hint">例如孩子画的画、喜欢的照片、绘本里的角色</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 时长选择 -->
+    <view class="panel">
+      <view class="panel-head">
+        <text class="panel-title">⏱️ 想生成多少秒？</text>
+        <text class="panel-hint">{{totalSeconds}} 秒 · {{segmentPlan.length}} 个镜头</text>
+      </view>
+
+      <view class="duration-chips">
+        <view
+          wx:for="{{durationOptions}}"
+          wx:key="*this"
+          class="duration-chip {{totalSeconds === item ? 'duration-chip-active' : ''}}"
+          data-seconds="{{item}}"
+          bindtap="handleSelectDuration"
+        >{{item}} 秒</view>
+      </view>
+
+      <slider
+        class="duration-slider"
+        min="4"
+        max="60"
+        step="2"
+        value="{{totalSeconds}}"
+        activeColor="#FF8A65"
+        backgroundColor="#FFE3CC"
+        block-size="24"
+        block-color="#FF8A65"
+        bindchange="onDurationChange"
+      />
+      <text class="slider-tip">拖动滑块可自由选择 4-60 秒</text>
+
+      <view class="plan-box">
+        <text class="plan-title">🎬 拼接模式</text>
+        <text class="plan-text">{{planText}}</text>
+      </view>
+    </view>
+
+    <!-- 画面比例 -->
+    <view class="panel">
+      <view class="panel-head">
+        <text class="panel-title">📐 画面比例</text>
+        <text class="panel-hint">{{aspectRatioOptions[aspectRatioIndex]}}</text>
+      </view>
+      <view class="ratio-row">
+        <view
+          wx:for="{{aspectRatioOptions}}"
+          wx:key="*this"
+          class="ratio-chip {{aspectRatioIndex === index ? 'ratio-chip-active' : ''}}"
+          data-index="{{index}}"
+          bindtap="handleSelectAspectRatio"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 补充描述 -->
+    <view class="panel">
+      <view class="panel-head">
+        <text class="panel-title">✏️ 补充描述（可选）</text>
+        <text class="panel-hint">告诉 AI 想要的动作或氛围</text>
+      </view>
+      <textarea
+        class="extra-input"
+        value="{{extraPrompt}}"
+        bindinput="onInputExtraPrompt"
+        placeholder="例如：角色轻轻挥手，微风吹动树叶，阳光慢慢变暖"
+        maxlength="120"
+        auto-height
+        placeholder-class="extra-placeholder"
+      />
+    </view>
+
+    <!-- 生成按钮 -->
+    <view class="generate-btn {{generating ? 'generate-btn-loading' : ''}}" bindtap="handleGenerate">
+      <text class="generate-btn-icon">{{generating ? '🎬' : '🎥'}}</text>
+      <text class="generate-btn-text">{{generating ? '视频生成中，请耐心等待...' : '开始生成绘本动画'}}</text>
+    </view>
+    <text class="generate-tip">视频生成需要几分钟，可以先把页面放在后台，回来就能看啦</text>
+
+    <!-- 错误 -->
+    <view wx:if="{{errorMessage}}" class="error-box">
+      <text class="error-icon">⚠️</text>
+      <text class="error-text">{{errorMessage}}</text>
+    </view>
+
+    <!-- 生成进度 -->
+    <view wx:if="{{segments.length > 0}}" class="panel progress-panel">
+      <view class="panel-head">
+        <text class="panel-title">🎬 生成进度</text>
+        <text class="panel-hint">{{doneCount}} / {{segments.length}} 个镜头完成</text>
+      </view>
+
+      <view wx:for="{{segments}}" wx:key="index" class="seg-row">
+        <view class="seg-index {{item.status === 'done' ? 'seg-index-done' : ''}}">{{index + 1}}</view>
+        <view class="seg-body">
+          <view class="seg-row-head">
+            <text class="seg-label">镜头 {{index + 1}} · {{item.seconds}} 秒</text>
+            <text class="seg-status {{item.status === 'failed' ? 'seg-status-failed' : ''}}">{{item.statusText}}</text>
+          </view>
+          <view class="seg-bar">
+            <view class="seg-bar-fill" style="width: {{item.progress}}%;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 结果播放器（拼接播放） -->
+    <view wx:if="{{clips.length > 0}}" class="player-card">
+      <view class="player-head">
+        <text class="player-title">🎉 绘本动画来啦</text>
+        <text class="player-badge">拼接播放</text>
+      </view>
+
+      <view class="player-frame">
+        <video
+          id="bookVideo"
+          class="player-video"
+          src="{{clips[currentClip].url}}"
+          autoplay="{{true}}"
+          controls="{{true}}"
+          show-center-play-btn="{{true}}"
+          object-fit="contain"
+          bindended="onClipEnded"
+        ></video>
+      </view>
+
+      <view class="clip-dots">
+        <view
+          wx:for="{{clips}}"
+          wx:key="index"
+          class="clip-dot {{currentClip === index ? 'clip-dot-active' : ''}}"
+          data-index="{{index}}"
+          bindtap="handleSelectClip"
+        >
+          <text class="clip-dot-text">镜头 {{index + 1}} · {{item.seconds}}s</text>
+        </view>
+      </view>
+
+      <view class="player-actions">
+        <view class="player-btn player-btn-ghost" bindtap="handleReplay">🔁 从头播放</view>
+        <view class="player-btn player-btn-primary" bindtap="handleSaveVideo">💾 保存到绘本</view>
+      </view>
+
+      <text wx:if="{{savedTip}}" class="saved-tip">{{savedTip}}</text>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

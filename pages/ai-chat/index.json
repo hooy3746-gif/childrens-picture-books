@@ -1,0 +1,8 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "故事精灵 - 绘本创作",
+  "navigationBarBackgroundColor": "#FFD54F",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": false,
+  "backgroundColor": "#FFF8E1"
+}

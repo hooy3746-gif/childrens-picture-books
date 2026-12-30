@@ -1,0 +1,256 @@
+<view style="background: linear-gradient(to bottom, hsl(280, 100%, 98%), hsl(280, 100%, 95%)); min-height: 100vh;">
+  <!-- 标题 -->
+  <view class="px-4 pt-6 pb-4">
+    <text class="text-3xl font-bold gradient-text block mb-2">Q版绘本生成</text>
+    <text class="text-base text-foreground-70">上传照片，生成专属绘本故事</text>
+  </view>
+
+  <!-- 步骤指示器 -->
+  <view class="mx-4 mb-6">
+    <view class="flex flex-row items-center justify-between">
+      <!-- 步骤1 -->
+      <view class="flex-1 flex flex-col items-center">
+        <view class="w-10 h-10 rounded-full flex items-center justify-center mb-2 {{currentStep === 'upload' ? 'bg-primary' : 'bg-primary-30'}}">
+          <text class="text-white font-bold">1</text>
+        </view>
+        <text class="text-base text-foreground-70">上传照片</text>
+      </view>
+
+      <view class="flex-1 h-05 bg-border mx-2 mt-negative-20"></view>
+
+      <!-- 步骤2 -->
+      <view class="flex-1 flex flex-col items-center">
+        <view class="w-10 h-10 rounded-full flex items-center justify-center mb-2 {{currentStep === 'generate-q' || currentStep === 'generate-story' || currentStep === 'preview' ? 'bg-primary' : 'bg-primary-30'}}">
+          <text class="text-white font-bold">2</text>
+        </view>
+        <text class="text-base text-foreground-70">Q版形象</text>
+      </view>
+
+      <view class="flex-1 h-05 bg-border mx-2 mt-negative-20"></view>
+
+      <!-- 步骤3 -->
+      <view class="flex-1 flex flex-col items-center">
+        <view class="w-10 h-10 rounded-full flex items-center justify-center mb-2 {{currentStep === 'generate-story' || currentStep === 'preview' ? 'bg-primary' : 'bg-primary-30'}}">
+          <text class="text-white font-bold">3</text>
+        </view>
+        <text class="text-base text-foreground-70">生成绘本</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 步骤1: 上传照片 -->
+  <block wx:if="{{currentStep === 'upload'}}">
+    <view class="mx-4 mb-4">
+      <view class="bg-card rounded-2xl p-6 border-2 border-dashed border-border" style="box-shadow: var(--shadow-card);">
+        <block wx:if="{{childPhoto}}">
+          <view class="flex flex-col items-center">
+            <view class="w-full rounded-3xl overflow-hidden mb-4">
+              <image src="{{childPhoto}}" mode="aspectFit" class="w-full" style="height: 300px;" />
+            </view>
+            <view class="bg-primary text-white px-6 py-3 rounded-full" bindtap="handleUploadPhoto">
+              <text class="font-semibold">重新上传</text>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="flex flex-col items-center py-8" bindtap="handleUploadPhoto">
+            <view class="upload-icon-wrapper">
+              <text class="upload-icon-emoji">☁️</text>
+            </view>
+            <text class="text-lg font-semibold text-foreground mb-2">点击上传孩子的照片</text>
+            <text class="text-lg text-foreground-70 text-center">支持JPG、PNG格式\n建议上传清晰的正面照片</text>
+          </view>
+        </block>
+      </view>
+
+      <block wx:if="{{childPhoto}}">
+        <view class="mt-4">
+          <view class="bg-card rounded-2xl p-4 mb-4" style="box-shadow: var(--shadow-card);">
+            <text class="text-lg font-medium mb-2 text-foreground-70">孩子姓名（必填）</text>
+            <input class="w-full bg-background px-4 py-3 rounded-xl border border-border text-foreground" placeholder="例如：小明" value="{{childName}}" bindinput="onInputChildName" />
+          </view>
+
+          <view class="bg-card rounded-2xl p-4 mb-4" style="box-shadow: var(--shadow-card);">
+            <text class="text-lg font-medium mb-2 text-foreground-70">适合年龄（必填）</text>
+            <picker mode="selector" range="{{ageGroups}}" value="{{childAgeIndex}}" bindchange="onChangeAgeGroup">
+              <view class="w-full bg-background px-4 py-3 rounded-xl border border-border text-foreground flex flex-row items-center justify-between">
+                <text class="{{childAgeIndex >= 0 ? 'text-foreground' : 'text-foreground-40'}}">{{ageGroups[childAgeIndex]}}</text>
+                <text class="text-foreground-40">▼</text>
+              </view>
+            </picker>
+          </view>
+
+          <view class="bg-primary text-white px-6 py-4 rounded-2xl text-center" bindtap="handleGenerateQVersion">
+            <text class="font-bold text-size-15">生成Q版形象</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <!-- 步骤2: Q版形象 -->
+  <block wx:if="{{(currentStep === 'generate-q' || currentStep === 'generate-story' || currentStep === 'preview') && qVersionImage}}">
+    <view class="mx-4 mb-4">
+      <view class="bg-card rounded-2xl p-6" style="box-shadow: var(--shadow-card);">
+        <text class="font-bold mb-4 text-foreground text-size-18">Q版形象</text>
+        <view class="w-full rounded-3xl overflow-hidden bg-muted" style="aspect-ratio: 1/1; position: relative;">
+          <block wx:if="{{!qVersionImageLoadError}}">
+            <image src="{{qVersionImage}}" mode="aspectFill" class="w-full h-full" style="object-fit: cover;" bindload="onQVersionImageLoad" binderror="onQVersionImageError" />
+          </block>
+          <block wx:else>
+            <view class="w-full h-full flex flex-col items-center justify-center">
+              <view class="i-mdi-image-off text-5xl text-foreground-40 mb-4"></view>
+              <text class="text-lg text-foreground-60 text-center px-4">图片加载失败</text>
+              <text class="text-base text-foreground-50 text-center px-4 mt-2">请尝试重新生成</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- 故事主题输入框 - 在Q版形象下方显示 -->
+      <block wx:if="{{currentStep === 'generate-story' && !loading && storyPages.length === 0}}">
+        <view class="mt-4 mb-8">
+          <!-- 输入模式切换 -->
+          <view class="bg-card rounded-2xl p-4 mb-4" style="box-shadow: var(--shadow-card);">
+            <text class="text-lg font-medium mb-3 text-foreground-70">选择输入方式</text>
+            <view class="flex flex-row gap-2">
+              <view class="flex-1 px-4 py-3 rounded-xl text-center border-2 transition-all {{inputMode === 'theme' ? 'bg-primary border-primary' : 'bg-background border-border'}}" bindtap="setInputMode" data-mode="theme">
+                <text class="font-semibold {{inputMode === 'theme' ? 'text-white' : 'text-foreground-70'}}">主题关键词</text>
+              </view>
+              <view class="flex-1 px-4 py-3 rounded-xl text-center border-2 transition-all {{inputMode === 'custom' ? 'bg-primary border-primary' : 'bg-background border-border'}}" bindtap="setInputMode" data-mode="custom">
+                <text class="font-semibold {{inputMode === 'custom' ? 'text-white' : 'text-foreground-70'}}">自拟题目</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 主题关键词输入 -->
+          <block wx:if="{{inputMode === 'theme'}}">
+            <view class="bg-card rounded-2xl p-4 mb-4" style="box-shadow: var(--shadow-card);">
+              <text class="text-lg font-medium mb-2 text-foreground-70">故事主题</text>
+              <input class="w-full bg-background px-4 py-3 rounded-xl border border-border text-foreground" placeholder="例如：冒险、友谊、勇气" value="{{storyTheme}}" bindinput="onInputStoryTheme" />
+              <text class="text-base text-foreground-50 mt-2">💡 输入简短的主题关键词，AI会自动创作完整故事</text>
+            </view>
+          </block>
+
+          <!-- 自拟题目输入 -->
+          <block wx:if="{{inputMode === 'custom'}}">
+            <view class="bg-card rounded-2xl p-4 mb-4" style="box-shadow: var(--shadow-card);">
+              <text class="text-lg font-medium mb-2 text-foreground-70">完整故事题目</text>
+              <view style="overflow: hidden;">
+                <input class="w-full bg-background px-4 py-3 rounded-xl border border-border text-foreground" placeholder="例如：小明在森林里遇到了一只会说话的小兔子" value="{{customPrompt}}" bindinput="onInputCustomPrompt" />
+              </view>
+              <text class="text-base text-foreground-50 mt-2">💡 输入完整的故事题目或情节描述，AI会根据您的描述生成故事</text>
+            </view>
+          </block>
+
+          <!-- 生成按钮 -->
+          <view class="bg-primary text-white px-6 py-4 rounded-2xl text-center" bindtap="handleGenerateStory">
+            <text class="text-lg font-bold">生成绘本故事</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <!-- 步骤3: 绘本预览 - 轮播翻页效果 -->
+  <block wx:if="{{currentStep === 'preview' && storyPages.length > 0}}">
+    <view class="mx-4 mb-4">
+      <text class="text-lg font-bold mb-4 text-foreground">绘本预览</text>
+
+      <!-- 轮播容器 -->
+      <view class="relative">
+        <swiper class="rounded-2xl" style="height: 500px;" indicator-dots="{{false}}" autoplay="{{false}}" current="{{currentPageIndex}}" bindchange="onChangePage">
+          <block wx:for="{{storyPages}}" wx:key="index">
+            <swiper-item>
+              <view class="bg-card rounded-2xl p-4 h-full" style="box-shadow: var(--shadow-card);">
+                <view class="relative h-full flex flex-col">
+                  <!-- 图片区域 - 1:1比例 -->
+                  <view class="w-full rounded-xl overflow-hidden bg-muted" style="aspect-ratio: 1/1; position: relative;">
+                    <image src="{{item.imageUrl}}" mode="aspectFill" class="w-full h-full" style="object-fit: cover;" />
+                  </view>
+
+                  <!-- 文字区域 -->
+                  <view class="mt-4 bg-black-70 p-4 rounded-xl" style="backdrop-filter: blur(10px); min-height: 100px;">
+                    <text class="text-white text-base leading-relaxed" style="font-size: 16px; line-height: 1.8;">{{item.text}}</text>
+                  </view>
+                </view>
+              </view>
+            </swiper-item>
+          </block>
+        </swiper>
+
+        <!-- 页码指示器 -->
+        <view class="absolute bottom-4 left-0 right-0 flex flex-row justify-center items-center gap-2">
+          <block wx:for="{{storyPages}}" wx:key="index">
+            <view class="rounded-full transition-all {{index === currentPageIndex ? 'bg-primary w-8 h-2' : 'bg-white-50 w-2 h-2'}}"></view>
+          </block>
+        </view>
+
+        <!-- 左右翻页按钮 -->
+        <block wx:if="{{currentPageIndex > 0}}">
+          <view class="absolute left-2 top-half translate-y-negative-half bg-black-50 rounded-full p-3" style="backdrop-filter: blur(10px);" bindtap="prevPage">
+            <view class="i-mdi-chevron-left text-2xl text-white"></view>
+          </view>
+        </block>
+        <block wx:if="{{currentPageIndex < storyPages.length - 1}}">
+          <view class="absolute right-2 top-half translate-y-negative-half bg-black-50 rounded-full p-3" style="backdrop-filter: blur(10px);" bindtap="nextPage">
+            <view class="i-mdi-chevron-right text-2xl text-white"></view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 页码显示 -->
+      <view class="mt-4 text-center">
+        <text class="text-lg text-foreground-70">第 {{currentPageIndex + 1}} 页 / 共 {{storyPages.length}} 页</text>
+        <text class="text-base text-foreground-50 mt-1">左右滑动翻页</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="flex flex-row gap-2 mt-4">
+        <view class="flex-1 bg-border px-6 py-4 rounded-2xl text-center" bindtap="handleReset">
+          <text class="text-lg font-bold text-foreground">重新生成</text>
+        </view>
+        <view class="flex-1 bg-primary text-white px-6 py-4 rounded-2xl text-center" bindtap="handleSaveStory">
+          <text class="text-lg font-bold">保存绘本</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 加载状态 -->
+  <block wx:if="{{loading}}">
+    <view class="mx-4 mb-4">
+      <view class="bg-card rounded-2xl p-6 text-center" style="box-shadow: var(--shadow-card);">
+        <view class="i-mdi-loading animate-spin text-4xl text-primary mb-4"></view>
+        <text class="text-lg font-semibold text-foreground mb-2">
+          <block wx:if="{{currentStep === 'generate-q'}}">AI正在生成Q版形象...</block>
+          <block wx:if="{{currentStep === 'generate-story'}}">AI正在创作绘本故事...</block>
+        </text>
+        <text class="text-lg text-foreground-70">这可能需要1-2分钟，请耐心等待</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 说明 - 移到加载状态下方，避免遮挡按钮 -->
+  <block wx:if="{{!loading && currentStep === 'upload'}}">
+    <view class="mx-4 mb-6">
+      <view class="bg-accent-10 border border-accent-30 rounded-2xl p-4">
+        <view class="flex flex-row items-start">
+          <view class="i-mdi-information text-xl text-accent mr-2 mt-05"></view>
+          <view class="flex-1">
+            <text class="text-lg text-accent font-semibold mb-1">温馨提示</text>
+            <text class="text-base text-accent-80 leading-relaxed">
+              • 请上传孩子清晰的正面照片，效果更好
+              \n• AI生成需要1-2分钟，请耐心等待
+              \n• 生成的绘本可以保存和分享
+              \n• 每个绘本包含6-8页精美配图
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 底部占位，避免内容被遮挡 -->
+  <view style="height: 100px;"></view>
+</view>

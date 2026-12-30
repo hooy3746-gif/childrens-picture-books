@@ -1,0 +1,16 @@
+{
+  "mimo": {
+    "apiBase": "https://api.xiaomimimo.com/v1",
+    "apiKey": "",
+    "defaultModel": "mimo-v2.5-tts",
+    "defaultVoice": "冰糖",
+    "timeout": 120000,
+    "maxRetries": 3,
+    "textChunkSize": 2000,
+    "maxConcurrentRequests": 5,
+    "queueTimeout": 300000
+  },
+  "wcode": {
+    "apiKey": ""
+  }
+}

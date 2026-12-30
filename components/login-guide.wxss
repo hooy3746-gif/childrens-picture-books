@@ -1,0 +1,162 @@
+/**
+ * 灵犀绘梦 - 登录引导组件样式
+ */
+
+.login-guide-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-guide-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.login-guide-content {
+  position: relative;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px);
+  border-radius: 40rpx;
+  padding: 64rpx 48rpx;
+  margin: 40rpx;
+  box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.15), 0 12rpx 40rpx rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 600rpx;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-guide-icon {
+  font-size: 128rpx;
+  margin-bottom: 32rpx;
+  animation: bounce 2s ease infinite;
+  filter: drop-shadow(0 8rpx 16rpx rgba(0, 0, 0, 0.1));
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12rpx);
+  }
+}
+
+.login-guide-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 20rpx;
+  letter-spacing: 2rpx;
+  background: linear-gradient(135deg, hsl(45, 90%, 45%), hsl(50, 85%, 40%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.login-guide-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #718096;
+  line-height: 1.8;
+  margin-bottom: 48rpx;
+  letter-spacing: 1rpx;
+}
+
+.login-guide-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32rpx;
+  margin-bottom: 48rpx;
+  padding: 32rpx;
+  background: linear-gradient(135deg, rgba(255, 249, 240, 0.8), rgba(255, 245, 230, 0.6));
+  border-radius: 28rpx;
+  border: 1rpx solid rgba(255, 193, 7, 0.2);
+}
+
+.login-guide-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.login-guide-feature:active {
+  transform: scale(0.95);
+  background: rgba(255, 193, 7, 0.1);
+}
+
+.login-guide-feature-icon {
+  font-size: 56rpx;
+  filter: drop-shadow(0 4rpx 8rpx rgba(0, 0, 0, 0.1));
+}
+
+.login-guide-feature-text {
+  font-size: 26rpx;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.login-guide-buttons {
+  margin-bottom: 32rpx;
+}
+
+.login-guide-btn-primary {
+  width: 100%;
+  height: 112rpx;
+  background: linear-gradient(135deg, hsl(160, 65%, 55%), hsl(160, 60%, 50%));
+  color: #ffffff;
+  border: none;
+  border-radius: 56rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  box-shadow: 0 12rpx 32rpx rgba(102, 204, 153, 0.4), 0 6rpx 16rpx rgba(102, 204, 153, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.login-guide-btn-primary::after {
+  border: none;
+}
+
+.login-guide-btn-primary:active {
+  transform: scale(0.98);
+  box-shadow: 0 6rpx 20rpx rgba(102, 204, 153, 0.3), 0 3rpx 10rpx rgba(102, 204, 153, 0.2);
+  background: linear-gradient(135deg, hsl(160, 65%, 50%), hsl(160, 60%, 45%));
+}
+
+.login-guide-tip {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.8rpx;
+}

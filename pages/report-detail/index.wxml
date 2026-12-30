@@ -1,0 +1,75 @@
+<view class="report-detail-container">
+  <scroll-view scroll-y class="scroll-view">
+    <view class="page-content">
+      <!-- 页面标题卡片 -->
+      <view class="card">
+        <view class="report-header">
+          <text class="report-title">{{report.title}}</text>
+          <text class="report-date">{{report.date}}</text>
+        </view>
+      </view>
+
+      <!-- 阅读概览 -->
+      <view class="card">
+        <text class="section-title">阅读概览</text>
+        <view class="metrics-grid">
+          <view class="metric-item metric-primary">
+            <text class="metric-value">{{report.storiesCount}}</text>
+            <text class="metric-label">阅读故事</text>
+          </view>
+          <view class="metric-item metric-accent">
+            <text class="metric-value">{{report.totalMinutes}}</text>
+            <text class="metric-label">阅读分钟</text>
+          </view>
+          <view class="metric-item metric-blue">
+            <text class="metric-value">{{report.activeDays}}</text>
+            <text class="metric-label">活跃天数</text>
+          </view>
+          <view class="metric-item metric-rose">
+            <text class="metric-value">{{report.newBadges}}</text>
+            <text class="metric-label">新获徽章</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 能力分析 -->
+      <view class="card">
+        <text class="section-title">能力分析</text>
+        <view class="abilities-list">
+          <block wx:for="{{report.abilities}}" wx:key="name">
+            <view class="ability-item">
+              <view class="ability-header">
+                <text class="ability-name">{{item.name}}</text>
+                <text class="ability-score">{{item.score}}</text>
+              </view>
+              <view class="ability-progress-bg">
+                <view class="ability-progress-fill" style="width: {{item.score}}%;"></view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- 成长趋势 -->
+      <view class="card">
+        <text class="section-title">成长趋势</text>
+        <text class="trend-text">{{report.trend}}</text>
+      </view>
+
+      <!-- 成长建议 -->
+      <view class="card">
+        <text class="section-title">成长建议</text>
+        <view class="suggestions-list">
+          <block wx:for="{{report.suggestions}}" wx:key="index">
+            <view class="suggestion-item">
+              <view class="suggestion-icon">💡</view>
+              <text class="suggestion-text">{{item}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

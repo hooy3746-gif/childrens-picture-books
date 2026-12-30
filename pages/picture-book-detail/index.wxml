@@ -1,0 +1,168 @@
+<!-- 绘本详情页 -->
+<view class="page-container" style="background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));">
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 绘本内容 -->
+  <view wx:elif="{{book}}" class="book-container">
+    <!-- 绘本标题 -->
+    <view class="book-header">
+      <text class="book-title">{{book.title}}</text>
+      <view class="book-meta">
+        <text class="meta-item">{{book.childName || '小朋友'}}</text>
+        <text class="meta-item">{{book.childAge || '4-6岁'}}</text>
+      </view>
+    </view>
+
+    <!-- 绘本页面轮播 -->
+    <swiper class="book-swiper" current="{{currentPageIndex}}" bindchange="onSwiperChange" indicator-dots="{{true}}" indicator-color="rgba(0,0,0,0.3)" indicator-active-color="#FF9800">
+      <block wx:for="{{book.pages}}" wx:key="index">
+        <swiper-item class="book-page">
+          <!-- 页面图片 -->
+          <view class="page-image-wrapper">
+            <image wx:if="{{item.imageUrl}}" class="page-image" src="{{item.imageUrl}}" mode="aspectFill" binderror="onImageError" />
+            <image wx:elif="{{book.coverImage}}" class="page-image" src="{{book.coverImage}}" mode="aspectFill" binderror="onImageError" />
+            <view wx:else class="page-placeholder">
+              <text class="placeholder-icon">📚</text>
+            </view>
+          </view>
+          
+          <!-- 页面文字 -->
+          <view class="page-text-wrapper">
+            <text class="page-text">{{item.text}}</text>
+          </view>
+
+          <!-- 页码 -->
+          <view class="page-number">
+            <text class="page-number-text">{{index + 1}} / {{book.pages.length}}</text>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <!-- 专业媒体播放器 - 3D立体效果 -->
+    <view class="media-player-container">
+      <!-- 时间显示 -->
+      <view class="time-display">
+        <text class="current-time">{{displayCurrentTime}}</text>
+        <text class="total-time">{{displayDuration}}</text>
+      </view>
+
+      <!-- 进度条 - 使用slider组件支持拖动 -->
+      <view class="progress-container">
+        <slider 
+          class="audio-slider" 
+          value="{{progress}}" 
+          min="0" 
+          max="100" 
+          step="1"
+          activeColor="#FF9800"
+          backgroundColor="#E0E0E0"
+          block-size="20"
+          block-color="#FF9800"
+          bindchanging="onProgressChanging"
+          bindchange="onProgressChanged"
+        />
+      </view>
+
+      <!-- 播放控制 -->
+      <view class="controls-wrapper">
+        <!-- 后退按钮 -->
+        <view class="control-btn prev-btn" bindtap="stopPlay">
+          <text class="btn-icon">⏪</text>
+        </view>
+
+        <!-- 主播放按钮 -->
+        <view class="main-play-btn {{isPlaying ? 'playing' : ''}}" bindtap="togglePlay">
+          <text wx:if="{{!isPlaying}}" class="play-icon">▶</text>
+          <text wx:else class="pause-icon">⏸</text>
+        </view>
+
+        <!-- 前进按钮 -->
+        <view class="control-btn next-btn" bindtap="stopPlay">
+          <text class="btn-icon">⏩</text>
+        </view>
+      </view>
+
+      <!-- 播放速度 -->
+      <view class="speed-display">
+        <text class="speed-text">播放速度: {{playbackSpeed === 0.75 ? '0.75x' : playbackSpeed === 1.25 ? '1.25x' : '1x'}}</text>
+      </view>
+
+      <!-- 音色选择 -->
+      <view class="voice-selector">
+        <view class="voice-selector-header" bindtap="toggleVoicePicker">
+          <text class="voice-selector-label">🎤 音色</text>
+          <text class="voice-selector-current">{{selectedVoice}}</text>
+          <text class="voice-selector-arrow {{showVoicePicker ? 'arrow-up' : ''}}">▼</text>
+        </view>
+        <view wx:if="{{showVoicePicker}}" class="voice-picker-list">
+          <view 
+            class="voice-picker-item {{item.id === selectedVoice ? 'active' : ''}}" 
+            wx:for="{{voices}}" 
+            wx:key="id" 
+            data-voice="{{item.id}}" 
+            bindtap="selectVoice"
+          >
+            <text class="voice-item-emoji">{{item.emoji}}</text>
+            <view class="voice-item-info">
+              <text class="voice-item-name">{{item.name}}</text>
+              <text class="voice-item-desc">{{item.desc}}</text>
+            </view>
+            <text wx:if="{{item.id === selectedVoice}}" class="voice-item-check">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 翻页控制 -->
+    <view class="page-controls">
+      <view class="control-btn" bindtap="prevPage" hover-class="control-btn-hover" disabled="{{currentPageIndex === 0}}">
+        <text class="control-icon">◀</text>
+        <text class="control-text">上一页</text>
+      </view>
+      <view class="control-btn" bindtap="nextPage" hover-class="control-btn-hover" disabled="{{currentPageIndex >= book.pages.length - 1}}">
+        <text class="control-text">下一页</text>
+        <text class="control-icon">▶</text>
+      </view>
+    </view>
+
+    <!-- 绘本动画视频 -->
+    <view class="video-entry">
+      <view class="video-entry-btn" bindtap="goToBookVideo">
+        <text class="video-entry-icon">🎬</text>
+        <text class="video-entry-text">{{book.video_urls && book.video_urls.length > 0 ? '查看 / 重新生成绘本动画' : '生成绘本动画视频'}}</text>
+      </view>
+
+      <view wx:if="{{book.video_urls && book.video_urls.length > 0}}" class="video-clips">
+        <text class="video-clips-title">🎉 这本绘本已有动画视频（共 {{book.video_urls.length}} 个镜头，拼接播放）</text>
+        <video
+          wx:for="{{book.video_urls}}"
+          wx:key="index"
+          class="video-clip"
+          src="{{item}}"
+          controls="{{true}}"
+          object-fit="contain"
+        ></video>
+      </view>
+    </view>
+
+    <!-- 返回首页按钮 -->
+    <view class="home-btn-wrapper">
+      <button class="home-btn" bindtap="goBackHome" hover-class="home-btn-hover">
+        <text class="home-icon">🏠</text>
+        <text class="home-text">返回首页</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 错误/空状态 -->
+  <view wx:else class="empty-container">
+    <text class="empty-icon">😢</text>
+    <text class="empty-text">绘本加载失败</text>
+  </view>
+</view>

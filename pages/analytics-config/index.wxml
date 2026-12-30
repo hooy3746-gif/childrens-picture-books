@@ -1,0 +1,67 @@
+<view class="analytics-config-page">
+  <scroll-view scroll-y class="scroll-container">
+    <view class="page-container">
+      <!-- 页面标题 -->
+      <view class="card">
+        <view class="page-header">
+          <view class="header-row">
+            <view class="header-icon">⚙️</view>
+            <text class="page-title">分析配置</text>
+          </view>
+          <text class="page-subtitle">自定义数据统计方式</text>
+        </view>
+      </view>
+
+      <!-- 数据收集 -->
+      <view class="card">
+        <text class="section-title">数据收集</text>
+        <view class="config-list">
+          <view class="config-item">
+            <text class="config-label">记录阅读时长</text>
+            <switch checked="{{config.trackDuration}}" bindchange="onToggle" data-key="trackDuration" color="#f59e0b" />
+          </view>
+          <view class="config-item">
+            <text class="config-label">记录故事偏好</text>
+            <switch checked="{{config.trackPreferences}}" bindchange="onToggle" data-key="trackPreferences" color="#f59e0b" />
+          </view>
+          <view class="config-item">
+            <text class="config-label">记录互动行为</text>
+            <switch checked="{{config.trackInteractions}}" bindchange="onToggle" data-key="trackInteractions" color="#f59e0b" />
+          </view>
+          <view class="config-item config-item-last">
+            <text class="config-label">记录能力测试</text>
+            <switch checked="{{config.trackTests}}" bindchange="onToggle" data-key="trackTests" color="#f59e0b" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 报告周期 -->
+      <view class="card">
+        <text class="section-title">报告周期</text>
+        <view class="period-buttons">
+          <view class="period-btn {{config.reportPeriod === 'weekly' ? 'period-btn-active' : ''}}" bindtap="setPeriod" data-period="weekly">
+            <text class="period-btn-text">周报</text>
+          </view>
+          <view class="period-btn {{config.reportPeriod === 'monthly' ? 'period-btn-active' : ''}}" bindtap="setPeriod" data-period="monthly">
+            <text class="period-btn-text">月报</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 数据导出 -->
+      <view class="card">
+        <text class="section-title">数据导出</text>
+        <view class="action-buttons">
+          <view class="action-btn action-btn-primary" bindtap="exportData">
+            <text class="action-btn-text">导出数据</text>
+          </view>
+          <view class="action-btn action-btn-secondary" bindtap="clearData">
+            <text class="action-btn-text">清除数据</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,14 @@
+{
+  "name": "wcode-proxy",
+  "version": "1.0.0",
+  "description": "微信云函数 AI 代理，转发绘本和对话请求到外部 AI 服务",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests specified\""
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

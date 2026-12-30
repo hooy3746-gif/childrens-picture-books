@@ -1,0 +1,137 @@
+<!-- 每日签到：动态效果 + 儿童绘本高级主题 -->
+<view class="checkin-page">
+  <!-- 背景装饰 -->
+  <view class="deco deco-cloud cloud-1">☁️</view>
+  <view class="deco deco-cloud cloud-2">☁️</view>
+  <view class="deco deco-star star-1">✦</view>
+  <view class="deco deco-star star-2">✧</view>
+  <view class="deco deco-star star-3">✦</view>
+  <view class="deco deco-ball ball-1"></view>
+  <view class="deco deco-ball ball-2"></view>
+  <view class="deco deco-ball ball-3"></view>
+
+  <scroll-view scroll-y class="page-scroll">
+    <!-- 标题 -->
+    <view class="hero">
+      <text class="hero-kicker">DAILY CHECK-IN</text>
+      <text class="hero-title">每日签到</text>
+      <text class="hero-sub">每天来打卡，把成长的小星星一颗颗点亮</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view wx:if="{{loading}}" class="loading-card">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">正在读取签到记录...</text>
+    </view>
+
+    <!-- 未登录 -->
+    <view wx:if="{{!loading && !isLoggedIn}}" class="login-card">
+      <view class="login-badge">
+        <text class="login-emoji">🔑</text>
+      </view>
+      <text class="login-title">登录后就可以签到啦</text>
+      <text class="login-desc">签到记录会跟着账号保存，换设备也不会丢</text>
+      <view class="login-btn" bindtap="handleGoLogin">
+        <text class="login-btn-text">去登录</text>
+      </view>
+    </view>
+
+    <block wx:if="{{isLoggedIn && !loading}}">
+      <!-- 连续签到 -->
+      <view class="streak-banner {{streakBump ? 'streak-bump' : ''}}">
+        <view class="streak-flame-wrap">
+          <text class="streak-flame">🔥</text>
+        </view>
+        <view class="streak-main">
+          <text class="streak-label">连续签到</text>
+          <view class="streak-value-row">
+            <text class="streak-value">{{currentStreak}}</text>
+            <text class="streak-unit">天</text>
+          </view>
+        </view>
+        <view class="streak-side">
+          <text class="streak-side-item">最长 {{longestStreak}} 天</text>
+          <text class="streak-side-item">累计 {{totalDays}} 天</text>
+        </view>
+      </view>
+
+      <!-- 本周日历 -->
+      <view class="week-card">
+        <view class="card-head">
+          <text class="card-title">📅 本周签到</text>
+          <text class="card-sub">周一到周日</text>
+        </view>
+        <view class="week-row">
+          <view
+            wx:for="{{week}}"
+            wx:key="date"
+            class="day-item {{item.checked ? 'day-checked' : ''}} {{item.isToday ? 'day-today' : ''}} {{item.isFuture ? 'day-future' : ''}}"
+          >
+            <text class="day-week">{{item.weekday}}</text>
+            <view class="day-badge">
+              <text wx:if="{{item.checked}}" class="day-check">✓</text>
+              <view wx:elif="{{item.isToday}}" class="day-pulse"></view>
+              <text wx:else class="day-num">{{item.day}}</text>
+            </view>
+            <text class="day-tag {{item.isToday ? 'day-tag-today' : ''}}">{{item.isToday ? '今天' : (item.checked ? '已签' : '')}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 今日签到卡 -->
+      <view class="action-card {{checkedToday ? 'action-card-done' : ''}}">
+        <view class="action-shine"></view>
+        <view class="action-head">
+          <view class="action-head-left">
+            <text class="action-title">{{checkedToday ? '今日已签到' : '今天还没签到哦'}}</text>
+            <text class="action-sub">{{checkedToday ? '明天再来，连续签到更厉害～' : '点一下，点亮今天的成长星星'}}</text>
+          </view>
+          <view class="action-reward">
+            <text class="action-reward-emoji">🌿</text>
+            <text class="action-reward-text">+{{rewardLeaves}}</text>
+          </view>
+        </view>
+
+        <view class="checkin-btn {{checkedToday ? 'checkin-btn-done' : ''}} {{checking ? 'checkin-btn-loading' : ''}}" bindtap="handleCheckIn">
+          <text class="checkin-btn-icon">{{checkedToday ? '✅' : (checking ? '⏳' : '✨')}}</text>
+          <text class="checkin-btn-text">{{checkedToday ? '今日已签到' : (checking ? '签到中...' : '立即签到')}}</text>
+        </view>
+      </view>
+
+      <!-- 小贴士 -->
+      <view class="tips-card">
+        <text class="tips-title">🌟 签到小贴士</text>
+        <text class="tips-line">• 每天签到一次，连续签到天数会 +1</text>
+        <text class="tips-line">• 断签后连续天数会重新计算，最长记录会一直保留</text>
+        <text class="tips-line">• 每次签到可领取 {{rewardLeaves}} 片绿叶，攒起来种小树吧</text>
+      </view>
+    </block>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <!-- 签到成功弹层 -->
+  <view wx:if="{{showSuccess}}" class="success-mask">
+    <view class="success-card">
+      <view class="success-ring">
+        <text class="success-emoji">🎉</text>
+      </view>
+      <text class="success-title">签到成功！</text>
+      <text class="success-sub">已连续签到 {{currentStreak}} 天</text>
+      <view class="success-reward">
+        <text class="success-reward-emoji">🌿</text>
+        <text class="success-reward-text">+{{rewardLeaves}} 片绿叶</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 粒子彩带 -->
+  <view wx:if="{{particles.length > 0}}" class="particle-layer">
+    <view
+      wx:for="{{particles}}"
+      wx:key="id"
+      class="particle {{item.round ? 'particle-round' : ''}}"
+      style="left: {{item.left}}%; width: {{item.size}}rpx; height: {{item.size}}rpx; background-color: {{item.color}}; animation-delay: {{item.delay}}ms; animation-duration: {{item.duration}}ms;"
+    ></view>
+  </view>
+</view>

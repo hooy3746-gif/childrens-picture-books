@@ -1,0 +1,415 @@
+{
+  "name": "灵犀绘梦云函数",
+  "version": "1.0.0",
+  "description": "微信云开发云函数配置",
+  "functions": {
+    "db-adapter": {
+      "name": "数据库适配云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "story-content-db": {
+      "name": "故事内容云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "story-branch-db": {
+      "name": "故事分支云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "family-voice-db": {
+      "name": "家庭配音云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "ai-conversation-db": {
+      "name": "AI 对话云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "report-center-db": {
+      "name": "能力报告云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "eco-stats-db": {
+      "name": "环保统计云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "import-data": {
+      "name": "数据导入云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "wcode-proxy": {
+      "name": "AI 代理云函数",
+      "timeout": 600,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 1024,
+      "envVariables": {
+        "AGNES_API_KEY": "",
+        "MIMO_API_KEY": ""
+      },
+      "triggers": []
+    },
+    "wechat-login": {
+      "name": "微信登录与图片代理云函数",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 1024,
+      "envVariables": {},
+      "triggers": []
+    },
+    "ai-image-job-worker": {
+      "name": "AI 图片后台任务处理器",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 1024,
+      "envVariables": {},
+      "triggers": []
+    },
+    "add-ai-message": {
+      "name": "云函数 addAIMessage",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "add-story-sound-effect": {
+      "name": "云函数 addStorySoundEffect",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "create-ai-conversation": {
+      "name": "云函数 createAIConversation",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "create-family-voice-invitation": {
+      "name": "云函数 createFamilyVoiceInvitation",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "create-story": {
+      "name": "云函数 createStory",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "create-story-branch": {
+      "name": "云函数 createStoryBranch",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "create-story-pages": {
+      "name": "云函数 createStoryPages",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "delete-conversation": {
+      "name": "云函数 deleteConversation",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "delete-report": {
+      "name": "云函数 deleteReport",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "delete-user-story": {
+      "name": "云函数 deleteUserStory",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "generate-ability-report": {
+      "name": "云函数 generateAbilityReport",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-conversation": {
+      "name": "云函数 getConversation",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-conversation-messages": {
+      "name": "云函数 getConversationMessages",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-eco-achievements": {
+      "name": "云函数 getEcoAchievements",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-eco-leaderboard": {
+      "name": "云函数 getEcoLeaderboard",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-eco-stats": {
+      "name": "云函数 getEcoStats",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-family-voice-recordings": {
+      "name": "云函数 getFamilyVoiceRecordings",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-invitation-by-code": {
+      "name": "云函数 getInvitationByCode",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-report-by-id": {
+      "name": "云函数 getReportById",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-story-branch-node": {
+      "name": "云函数 getStoryBranchNode",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-story-branches": {
+      "name": "云函数 getStoryBranches",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-story-sound-effects": {
+      "name": "云函数 getStorySoundEffects",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-user-ai-stories": {
+      "name": "云函数 getUserAIStories",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-user-answers": {
+      "name": "云函数 getUserAnswers",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-user-conversations": {
+      "name": "云函数 getUserConversations",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-user-invitations": {
+      "name": "云函数 getUserInvitations",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-user-reports": {
+      "name": "云函数 getUserReports",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "get-user-story-choices": {
+      "name": "云函数 getUserStoryChoices",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "increment-eco-stats": {
+      "name": "云函数 incrementEcoStats",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "save-ai-generated-story": {
+      "name": "云函数 saveAIGeneratedStory",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "save-family-voice-recording": {
+      "name": "云函数 saveFamilyVoiceRecording",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "save-user-story-choice": {
+      "name": "云函数 saveUserStoryChoice",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "update-invitation-status": {
+      "name": "云函数 updateInvitationStatus",
+      "timeout": 300,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 512,
+      "envVariables": {},
+      "triggers": []
+    },
+    "daily-checkin": {
+      "name": "每日签到云函数",
+      "timeout": 60,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "memorySize": 256,
+      "envVariables": {},
+      "triggers": []
+    }
+  }
+}

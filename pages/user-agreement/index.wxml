@@ -1,0 +1,122 @@
+<view class="agreement-page">
+  <view class="agreement-container">
+    <view class="agreement-header">
+      <text class="agreement-title">灵犀绘梦用户协议</text>
+      <text class="agreement-update-time">更新日期：2026 年 1 月 1 日</text>
+      <text class="agreement-effective-time">生效日期：2026 年 1 月 1 日</text>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">1. 接受条款</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">欢迎使用灵犀绘梦！本协议是您与灵犀绘梦之间关于使用本服务的法律协议。通过使用本应用，您表示同意接受本协议的所有条款和条件。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">2. 服务说明</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">灵犀绘梦提供以下服务：</text>
+        <text class="agreement-content-text">• AI 故事生成和推荐</text>
+        <text class="agreement-content-text">• 智能语音交互</text>
+        <text class="agreement-content-text">• 阅读习惯培养</text>
+        <text class="agreement-content-text">• 家庭共享功能</text>
+        <text class="agreement-content-text">• 阅读报告和统计分析</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">3. 账户注册和使用</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">3.1 您需要提供真实、准确的注册信息。</text>
+        <text class="agreement-content-text">3.2 您应妥善保管账户信息，不得转借或分享给他人使用。</text>
+        <text class="agreement-content-text">3.3 如发现账户被盗用，请立即联系我们。</text>
+        <text class="agreement-content-text">3.4 我们保留对违规账户进行封禁的权利。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">4. 用户行为规范</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">您同意不从事以下行为：</text>
+        <text class="agreement-content-text">• 发布违法、有害、欺诈性内容</text>
+        <text class="agreement-content-text">• 侵犯他人知识产权或其他权利</text>
+        <text class="agreement-content-text">• 传播病毒或恶意代码</text>
+        <text class="agreement-content-text">• 干扰或破坏服务正常运行</text>
+        <text class="agreement-content-text">• 试图未授权访问系统或数据</text>
+        <text class="agreement-content-text">• 使用自动化手段访问服务</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">5. 知识产权</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">5.1 灵犀绘梦及其所有内容、功能、标识均为灵犀绘梦所有。</text>
+        <text class="agreement-content-text">5.2 您生成的故事内容归您所有，但您授予我们非独占、可转授的使用权。</text>
+        <text class="agreement-content-text">5.3 未经书面许可，您不得使用灵犀绘梦的商标或标识。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">6. 付费服务</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">6.1 部分功能可能需要付费订阅。</text>
+        <text class="agreement-content-text">6.2 付费前我们会明确告知费用和计费周期。</text>
+        <text class="agreement-content-text">6.3 订阅可随时取消，已支付费用不予退还。</text>
+        <text class="agreement-content-text">6.4 我们保留调整价格的权利，调整前会提前通知。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">7. 免责声明</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">7.1 服务按"现状"提供，不保证无中断或无错误。</text>
+        <text class="agreement-content-text">7.2 我们不保证服务能满足您的所有需求。</text>
+        <text class="agreement-content-text">7.3 因不可抗力导致的服务中断，我们不承担责任。</text>
+        <text class="agreement-content-text">7.4 您使用服务的风险由您自行承担。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">8. 儿童保护</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">8.1 本服务主要面向儿童和家长。</text>
+        <text class="agreement-content-text">8.2 家长应监督和指导儿童使用服务。</text>
+        <text class="agreement-content-text">8.3 如发现儿童未经授权使用服务，请联系我们。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">9. 协议变更</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">我们可能不时更新本协议。重大变更时，我们会通过应用内通知或其他方式告知您。继续使用服务视为接受变更后的协议。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">10. 终止服务</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">10.1 您可随时停止使用服务并注销账户。</text>
+        <text class="agreement-content-text">10.2 如违反本协议，我们有权终止向您提供服务。</text>
+        <text class="agreement-content-text">10.3 服务终止后，我们会按隐私政策处理您的数据。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">11. 法律适用和争议解决</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">11.1 本协议适用中华人民共和国法律。</text>
+        <text class="agreement-content-text">11.2 因本协议产生的争议，双方应友好协商解决；协商不成的，可向有管辖权的人民法院提起诉讼。</text>
+      </view>
+    </view>
+
+    <view class="agreement-section">
+      <text class="agreement-section-title">12. 联系我们</text>
+      <view class="agreement-content-block">
+        <text class="agreement-content-text">如对本协议有任何疑问，请通过以下方式联系我们：</text>
+        <text class="agreement-content-text">邮箱：contact@example.com</text>
+        <text class="agreement-content-text">电话：400-000-0000</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view style="background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%)); min-height: 100vh;">
+  <scroll-view scroll-y class="container">
+    <view class="px-5 py-6">
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <view class="flex items-center gap-3 mb-4">
+          <view class="i-mdi-message-alert text-3xl text-primary"></view>
+          <text class="text-2xl font-bold text-foreground">意见反馈</text>
+        </view>
+        <text class="text-lg text-foreground-70">帮助我们改进产品体验</text>
+      </view>
+
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">反馈类型</text>
+        <view class="flex flex-wrap gap-3">
+          <block wx:for="{{feedbackTypes}}" wx:key="value">
+            <view class="px-5 py-3 rounded-2xl {{item.value === selectedType ? 'bg-primary text-white' : 'bg-muted text-foreground-70'}}" bindtap="selectType" data-type="{{item.value}}">
+              <text class="text-lg font-medium">{{item.label}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">详细描述</text>
+        <textarea class="textarea-field w-full" placeholder="请详细描述您遇到的问题或建议..." maxlength="1000" value="{{content}}" bindinput="onInputContent" />
+        <view class="flex justify-between mt-2">
+          <text class="text-base text-foreground-60"></text>
+          <text class="text-base text-foreground-60">{{content.length}}/1000</text>
+        </view>
+      </view>
+
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">联系方式（选填）</text>
+        <input class="input-field w-full" placeholder="手机号或邮箱，方便我们回复您" value="{{contact}}" bindinput="onInputContact" />
+      </view>
+
+      <view class="flex gap-3 mb-20">
+        <view class="flex-1 bg-primary text-white py-4 rounded-2xl text-center {{!canSubmit ? 'opacity-50' : ''}}" bindtap="submitFeedback">
+          <text class="text-xl font-bold">提交反馈</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

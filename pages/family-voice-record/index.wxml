@@ -1,0 +1,45 @@
+<view style="background: linear-gradient(135deg, hsl(39 100% 95%) 0%, hsl(39 100% 90%) 100%); min-height: 100vh;">
+  <scroll-view scroll-y class="container">
+    <view class="px-5 py-6">
+      <view class="bg-card rounded-3xl p-6 mb-6 text-center" style="box-shadow: var(--shadow-card);">
+        <view class="w-24 h-24 rounded-full bg-primary-10 flex items-center justify-center mx-auto mb-4">
+          <view class="i-mdi-microphone text-4xl text-primary"></view>
+        </view>
+        <text class="text-2xl font-bold text-foreground block mb-2">录制您的声音</text>
+        <text class="text-lg text-foreground-70">为家人录制睡前故事</text>
+      </view>
+
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">录音控制</text>
+        <view class="text-center mb-4">
+          <text class="text-4xl font-bold text-primary block">{{recordTime}}</text>
+        </view>
+        <view class="flex gap-3">
+          <view class="flex-1 py-5 rounded-2xl text-center {{isRecording ? 'bg-red-500' : 'bg-primary'}}" bindtap="toggleRecording">
+            <view class="i-mdi-{{isRecording ? 'stop' : 'record-circle'}} text-2xl text-white mb-2"></view>
+            <text class="text-xl font-bold text-white">{{isRecording ? '停止' : '开始'}}</text>
+          </view>
+          <view class="flex-1 py-5 rounded-2xl text-center bg-muted" bindtap="playRecording">
+            <view class="i-mdi-play-circle text-2xl text-foreground-60 mb-2"></view>
+            <text class="text-xl font-bold text-foreground">播放</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
+        <text class="text-xl font-bold text-foreground mb-4 block">录音内容</text>
+        <input class="input-field w-full mb-4" placeholder="为录音起个名字" value="{{recordName}}" bindinput="onInputName" />
+        <textarea class="textarea-field w-full" placeholder="可以粘贴故事文本作为参考..." maxlength="2000" value="{{storyText}}" bindinput="onInputText" />
+      </view>
+
+      <view class="flex gap-3 mb-20">
+        <view class="flex-1 btn-secondary py-4 rounded-2xl text-center" bindtap="saveRecording">
+          <text class="text-xl font-bold">保存录音</text>
+        </view>
+        <view class="flex-1 btn-primary py-4 rounded-2xl text-center" bindtap="submitRecording">
+          <text class="text-xl font-bold">提交审核</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

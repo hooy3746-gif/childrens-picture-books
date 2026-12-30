@@ -1,0 +1,16 @@
+{
+  "name": "ai-image-job-worker",
+  "version": "1.0.0",
+  "description": "AI 图片后台任务处理器",
+  "timeout": 600,
+  "runtime": "Nodejs16.13",
+  "handler": "index.main",
+  "memorySize": 1024,
+  "envVariables": {
+    "AGNES_API_KEY": ""
+  },
+  "triggers": [],
+  "permissions": {
+    "openapi": []
+  }
+}

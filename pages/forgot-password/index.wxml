@@ -1,0 +1,73 @@
+<view class="page" style="background: linear-gradient(180deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%), hsl(48, 100%, 88%)); min-height: 100vh;">
+  <view class="absolute top-12 left-6" style="opacity: 0.3; font-size: 48rpx;">🔑</view>
+  <view class="absolute bottom-20 right-8" style="opacity: 0.3; font-size: 48rpx;">💡</view>
+
+  <view class="content-wrapper">
+    <view class="mb-10 text-center">
+      <text class="title-text">忘记密码</text>
+      <text class="subtitle-text">{{step === 'phone' ? '输入手机号找回密码' : '验证手机号并设置新密码'}}</text>
+    </view>
+
+    <view class="register-card">
+      <!-- 步骤1：输入手机号 -->
+      <block wx:if="{{step === 'phone'}}">
+        <view class="mb-8">
+          <text class="field-label">手机号</text>
+          <view class="input-wrapper">
+            <input class="input-field" type="number" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+          </view>
+        </view>
+
+        <view class="hint-box">
+          <text class="hint-text">我们将向您的手机号发送验证码，请注意查收</text>
+        </view>
+
+        <button class="primary-btn" loading="{{loading}}" bindtap="handleSendCode">发送验证码</button>
+      </block>
+
+      <!-- 步骤2：验证手机号并设置新密码 -->
+      <block wx:if="{{step === 'verify'}}">
+        <view class="verify-hint">
+          <text class="field-label">验证码已发送至</text>
+          <text class="phone-text">{{phone}}</text>
+        </view>
+
+        <view class="mb-5">
+          <text class="field-label">验证码</text>
+          <view class="flex flex-row gap-2">
+            <view class="flex-1 input-wrapper">
+              <input class="input-field" type="number" placeholder="请输入验证码" value="{{verifyCode}}" bindinput="onVerifyCodeInput" />
+            </view>
+            <button class="send-btn" disabled="{{countdown > 0}}" bindtap="handleSendCode" style="background: {{countdown > 0 ? 'hsl(48, 30%, 90%)' : 'linear-gradient(135deg, hsl(160, 50%, 70%), hsl(160, 50%, 65%))'}}; color: {{countdown > 0 ? 'hsl(30, 10%, 55%)' : 'white'}};">
+              {{countdown > 0 ? countdown + '秒' : '重新发送'}}
+            </button>
+          </view>
+        </view>
+
+        <view class="mb-5">
+          <text class="field-label">新密码</text>
+          <view class="input-wrapper">
+            <input class="input-field" type="text" password placeholder="请输入新密码（至少6位）" value="{{newPassword}}" bindinput="onNewPasswordInput" />
+          </view>
+        </view>
+
+        <view class="mb-8">
+          <text class="field-label">确认新密码</text>
+          <view class="input-wrapper">
+            <input class="input-field" type="text" password placeholder="请再次输入新密码" value="{{confirmPassword}}" bindinput="onConfirmPasswordInput" />
+          </view>
+        </view>
+
+        <button class="primary-btn" loading="{{loading}}" bindtap="handleVerifyAndReset">重置密码</button>
+      </block>
+
+      <!-- 返回登录 -->
+      <view class="text-center">
+        <text class="text-base text-foreground-70">
+          想起密码了？
+          <text class="text-primary ml-1 font-medium" bindtap="handleGoBack">返回登录</text>
+        </text>
+      </view>
+    </view>
+  </view>
+</view>

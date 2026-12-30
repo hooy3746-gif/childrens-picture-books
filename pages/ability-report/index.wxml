@@ -1,0 +1,62 @@
+<view class="ability-report-container">
+  <scroll-view scroll-y class="scroll-view">
+    <view class="page-content">
+      <!-- 页面标题卡片 -->
+      <view class="card">
+        <view class="page-header">
+          <view class="header-row">
+            <text class="header-icon">📊</text>
+            <text class="page-title">阅读能力报告</text>
+          </view>
+          <text class="page-subtitle">{{childName}}的阅读能力分析</text>
+        </view>
+      </view>
+
+      <!-- 能力雷达图区域 -->
+      <view class="card">
+        <text class="section-title">能力维度</text>
+        <view class="module-list">
+          <block wx:for="{{abilityDimensions}}" wx:key="name">
+            <view class="module-item">
+              <view class="module-header">
+                <view class="module-info">
+                  <text class="module-name">{{item.name}}</text>
+                </view>
+                <text class="module-score">{{item.score}}分</text>
+              </view>
+              <view class="progress-bg">
+                <view class="progress-fill" style="width: {{item.score}}%;"></view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- 能力等级 -->
+      <view class="card">
+        <view class="section-header">
+          <text class="section-title">综合能力等级</text>
+          <view class="module-badge">
+            <text class="badge-text">{{overallLevel}}</text>
+          </view>
+        </view>
+        <text class="page-subtitle">{{levelDescription}}</text>
+      </view>
+
+      <!-- 建议 -->
+      <view class="card">
+        <text class="section-title">成长建议</text>
+        <view class="suggestions-list">
+          <block wx:for="{{suggestions}}" wx:key="index">
+            <view class="suggestion-item">
+              <text class="suggestion-dot">💡</text>
+              <text class="suggestion-text">{{item}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

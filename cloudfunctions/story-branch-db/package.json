@@ -1,0 +1,13 @@
+{
+  "name": "story-branch-db",
+  "version": "1.0.0",
+  "description": "微信云开发分支故事云函数",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests\""
+  },
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

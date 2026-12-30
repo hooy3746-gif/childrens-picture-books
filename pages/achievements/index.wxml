@@ -1,0 +1,114 @@
+<!--pages/achievements/index.wxml-->
+<view class="achievements-container">
+  <!-- 滚动区域 -->
+  <scroll-view scroll-y class="scroll-view">
+    <view class="content-wrapper">
+      <!-- 头部统计 -->
+      <view class="header-stats card">
+        <view class="header-top">
+          <view class="header-text">
+            <text class="header-title">成长勋章</text>
+            <text class="header-subtitle">记录你的每一次进步</text>
+          </view>
+          <view class="header-icon">
+            <text class="trophy-icon">🏆</text>
+          </view>
+        </view>
+
+        <view class="stats-row">
+          <view class="stat-item stat-unlocked">
+            <text class="stat-value primary">{{unlockedCount}}</text>
+            <text class="stat-label">已解锁</text>
+          </view>
+          <view class="stat-item stat-total">
+            <text class="stat-value">{{totalCount}}</text>
+            <text class="stat-label">总数</text>
+          </view>
+          <view class="stat-item stat-rate">
+            <text class="stat-value accent">{{completionRate}}%</text>
+            <text class="stat-label">完成度</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 分类筛选 -->
+      <view class="category-filter">
+        <scroll-view scroll-x class="category-scroll">
+          <view class="category-list">
+            <view
+              wx:for="{{categories}}"
+              wx:key="key"
+              class="category-item {{selectedCategory === item.key ? 'category-active' : ''}}"
+              data-key="{{item.key}}"
+              bindtap="onSelectCategory">
+              <text class="category-icon">{{item.icon === 'view-grid' ? '📊' : item.icon === 'book-open-variant' ? '📖' : item.icon === 'magnify' ? '🔍' : item.icon === 'chart-line' ? '📈' : item.icon === 'account-group' ? '👥' : item.icon === 'robot' ? '🤖' : item.icon === 'creation' ? '✨' : item.icon === 'palette-swatch' ? '🎨' : item.icon === 'account-heart' ? '❤️' : item.icon === 'compass' ? '🧭' : item.icon === 'book-multiple' ? '📚' : item.icon === 'share-variant' ? '🔗' : item.icon === 'hand-heart' ? '🤝' : item.icon === 'trophy' ? '🏆' : item.icon === 'crown' ? '👑' : '📊'}}</text>
+              <text class="category-name {{selectedCategory === item.key ? 'category-name-active' : ''}}">{{item.name}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 加载状态 -->
+      <view wx:if="{{loading}}" class="loading-container">
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:elif="{{filteredAchievements.length === 0}}" class="empty-container">
+        <text class="empty-text">暂无勋章</text>
+      </view>
+
+      <!-- 成就列表 -->
+      <view wx:else class="achievements-list">
+        <view
+          wx:for="{{filteredAchievements}}"
+          wx:key="id"
+          class="achievement-card card {{item.is_unlocked ? 'achievement-unlocked' : ''}}">
+          <view class="achievement-content">
+            <!-- 勋章图片 -->
+            <view class="achievement-image">
+              <image
+                src="{{item.is_unlocked ? (item.image_url || '') : (item.gray_image_url || '')}}"
+                mode="aspectFit"
+                class="image"
+                data-index="{{index}}"
+                binderror="onImageError" />
+            </view>
+
+            <!-- 内容区域 -->
+            <view class="achievement-info">
+              <view class="achievement-header">
+                <text class="achievement-name {{item.is_unlocked ? 'name-unlocked' : ''}}">{{item.name}}</text>
+                <view wx:if="{{item.is_unlocked}}" class="unlock-badge">
+                  <text class="badge-text">已解锁</text>
+                </view>
+              </view>
+
+              <text class="achievement-desc">{{item.description}}</text>
+
+              <!-- 进度条（未解锁时显示） -->
+              <view wx:if="{{!item.is_unlocked}}" class="progress-section">
+                <view class="progress-header">
+                  <text class="progress-label">进度</text>
+                  <text class="progress-text">{{item.progress_text}}</text>
+                </view>
+                <view class="progress-bar">
+                  <view class="progress-fill" style="width: {{item.progress}}%"></view>
+                </view>
+              </view>
+
+              <!-- 解锁时间（已解锁时显示） -->
+              <view wx:if="{{item.is_unlocked && item.unlocked_date}}" class="unlock-time">
+                <text class="time-icon">🕒</text>
+                <text class="time-text">解锁于 {{item.unlocked_date}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 底部占位 -->
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,47 @@
+<!-- 数据迁移页面 -->
+<view class="data-migration-page">
+  <view class="header">
+    <text class="title">数据迁移管理</text>
+    <text class="subtitle">从 Supabase 迁移到微信云开发</text>
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="handleImport" disabled="{{isImporting}}">
+      {{isImporting ? '导入中...' : '开始导入数据'}}
+    </button>
+    <button class="btn-danger" bindtap="handleClearData" disabled="{{isImporting}}">
+      清空所有数据
+    </button>
+  </view>
+
+  <view wx:if="{{isImporting}}" class="progress-section">
+    <view class="progress-info">
+      <text>总体进度：{{overallProgress}}%</text>
+      <text>当前表：{{currentTable}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{overallProgress}}%;"></view>
+    </view>
+    <view wx:if="{{currentTable}}" class="table-progress">
+      <text>{{currentTable}}: {{tableProgress}}%</text>
+      <view class="progress-bar">
+        <view class="progress-fill progress-fill-green" style="width: {{tableProgress}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{results.length > 0}}" class="results">
+    <text class="section-title">导入结果</text>
+    <view wx:for="{{results}}" wx:key="tableName" class="result-item {{item.success ? 'success' : 'error'}}">
+      <text class="table-name">{{item.tableName}}</text>
+      <text class="result-text">成功：{{item.successCount}} | 失败：{{item.failedCount}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{logs.length > 0}}" class="logs">
+    <text class="section-title">执行日志</text>
+    <view class="log-container">
+      <text wx:for="{{logs}}" wx:key="*this" class="log-item">{{item}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,942 @@
+/* 故事详情页样式 */
+
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 加载状态 */
+.loading-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid #f0f0f0;
+  border-top-color: #FF9800;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 30rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 故事容器 */
+.story-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30rpx;
+}
+
+/* 故事头部 */
+.story-header {
+  text-align: center;
+  padding: 20rpx 0 40rpx;
+}
+
+.story-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.story-meta {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  font-size: 26rpx;
+  color: #888;
+  background: #f5f5f5;
+  padding: 8rpx 24rpx;
+  border-radius: 30rpx;
+}
+
+/* 故事轮播 */
+.story-swiper {
+  height: 900rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.12);
+  background: white;
+}
+
+.story-pages-swiper {
+  height: 100%;
+}
+
+.story-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.story-page-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 片段标题 */
+.segment-title-wrapper {
+  text-align: center;
+  padding: 20rpx 0;
+}
+
+.segment-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FF9800;
+}
+
+/* 页面标题 */
+.page-title-wrapper {
+  text-align: center;
+  padding: 20rpx 0;
+}
+
+.page-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF9800;
+}
+
+/* 故事文本 */
+.story-text-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.story-content-text {
+  font-size: 32rpx;
+  line-height: 1.8;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 配图描述卡片 */
+.image-description-card {
+  background: linear-gradient(135deg, #F3E8FF, #F9F5FF);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 20rpx 0;
+  border: 2rpx solid #D8B4FE;
+}
+
+.image-desc-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.image-desc-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.image-desc-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #8B5CF6;
+}
+
+.image-desc-text {
+  font-size: 28rpx;
+  color: #7C3AED;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 页码 */
+.page-number {
+  text-align: center;
+  padding: 10rpx 0;
+}
+
+.page-number-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 故事内容卡片 */
+.story-content-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.12);
+  margin-bottom: 30rpx;
+}
+
+.story-content-wrapper {
+  padding: 10rpx 0;
+}
+
+.story-full-text {
+  font-size: 32rpx;
+  line-height: 1.8;
+  color: #333;
+  display: block;
+}
+
+/* 专业媒体播放器容器 - 3D立体效果 */
+.media-player-container {
+  background: linear-gradient(145deg, #ffffff 0%, #f8f8f8 50%, #f0f0f0 100%);
+  border-radius: 48rpx;
+  padding: 48rpx 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 
+    0 24rpx 60rpx rgba(0, 0, 0, 0.18),
+    0 12rpx 32rpx rgba(0, 0, 0, 0.12),
+    0 4rpx 12rpx rgba(0, 0, 0, 0.06),
+    inset 0 2rpx 8rpx rgba(255, 255, 255, 0.9),
+    inset 0 -2rpx 8rpx rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.media-player-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
+}
+
+/* 时间显示 */
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+  padding: 0 8rpx;
+}
+
+.current-time {
+  font-size: 28rpx;
+  color: #777;
+  font-weight: 600;
+  font-family: 'DIN', 'Helvetica Neue', sans-serif;
+  letter-spacing: 1rpx;
+}
+
+.total-time {
+  font-size: 28rpx;
+  color: #777;
+  font-weight: 600;
+  font-family: 'DIN', 'Helvetica Neue', sans-serif;
+  letter-spacing: 1rpx;
+}
+
+/* 进度条容器 */
+.progress-container {
+  margin-bottom: 48rpx;
+  padding: 0 8rpx;
+}
+
+.progress-track {
+  position: relative;
+  height: 12rpx;
+  background: linear-gradient(145deg, #e8e8e8, #f5f5f5);
+  border-radius: 6rpx;
+  box-shadow: 
+    inset 0 3rpx 8rpx rgba(0, 0, 0, 0.12),
+    inset 0 -1rpx 4rpx rgba(255, 255, 255, 0.7);
+  overflow: visible;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #FFD54F 0%, #FFC107 50%, #FFB300 100%);
+  border-radius: 6rpx;
+  box-shadow: 
+    0 0 16rpx rgba(255, 193, 7, 0.5),
+    0 2rpx 6rpx rgba(255, 193, 7, 0.3);
+  transition: width 0.1s linear;
+}
+
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 32rpx;
+  height: 32rpx;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border-radius: 50%;
+  box-shadow: 
+    0 4rpx 12rpx rgba(0, 0, 0, 0.2),
+    0 2rpx 6rpx rgba(0, 0, 0, 0.1),
+    inset 0 1rpx 3rpx rgba(255, 255, 255, 0.9);
+  transition: left 0.1s linear;
+}
+
+.progress-thumb::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14rpx;
+  height: 14rpx;
+  background: linear-gradient(145deg, #FFC107, #FFA000);
+  border-radius: 50%;
+  box-shadow: 0 0 8rpx rgba(255, 193, 7, 0.6);
+}
+
+/* 播放控制容器 */
+.controls-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40rpx;
+  margin-bottom: 32rpx;
+}
+
+/* 控制按钮 */
+.control-btn {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f8f8f8, #e8e8e8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 6rpx 16rpx rgba(0, 0, 0, 0.15),
+    0 2rpx 6rpx rgba(0, 0, 0, 0.08),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.9),
+    inset 0 -1rpx 3rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.control-btn:active {
+  transform: scale(0.94);
+  box-shadow: 
+    0 3rpx 8rpx rgba(0, 0, 0, 0.12),
+    0 1rpx 3rpx rgba(0, 0, 0, 0.06),
+    inset 0 1rpx 2rpx rgba(255, 255, 255, 0.8),
+    inset 0 -1rpx 2rpx rgba(0, 0, 0, 0.04);
+}
+
+.btn-icon {
+  font-size: 36rpx;
+  color: #555;
+}
+
+/* 主播放按钮 */
+.main-play-btn {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFD54F 0%, #FFC107 30%, #FFB300 70%, #FFA000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 12rpx 32rpx rgba(255, 179, 0, 0.45),
+    0 6rpx 16rpx rgba(255, 179, 0, 0.3),
+    0 2rpx 8rpx rgba(255, 179, 0, 0.15),
+    inset 0 3rpx 6rpx rgba(255, 255, 255, 0.4),
+    inset 0 -2rpx 4rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-play-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.main-play-btn.playing {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 
+      0 12rpx 32rpx rgba(255, 179, 0, 0.45),
+      0 6rpx 16rpx rgba(255, 179, 0, 0.3),
+      0 2rpx 8rpx rgba(255, 179, 0, 0.15),
+      inset 0 3rpx 6rpx rgba(255, 255, 255, 0.4),
+      inset 0 -2rpx 4rpx rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    box-shadow: 
+      0 16rpx 40rpx rgba(255, 179, 0, 0.6),
+      0 8rpx 20rpx rgba(255, 179, 0, 0.4),
+      0 4rpx 12rpx rgba(255, 179, 0, 0.2),
+      inset 0 3rpx 6rpx rgba(255, 255, 255, 0.4),
+      inset 0 -2rpx 4rpx rgba(0, 0, 0, 0.08);
+  }
+}
+
+.main-play-btn:active {
+  transform: scale(0.94);
+}
+
+.play-icon {
+  font-size: 56rpx;
+  color: #fff;
+  padding-left: 8rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.15);
+  z-index: 1;
+}
+
+.pause-icon {
+  font-size: 48rpx;
+  color: #fff;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.15);
+  z-index: 1;
+}
+
+/* 播放速度显示 */
+.speed-display {
+  text-align: center;
+  padding: 0 8rpx;
+}
+
+.speed-text {
+  font-size: 26rpx;
+  color: #888;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+}
+
+/* 模式切换按钮 */
+.mode-toggle-wrapper {
+  margin-top: 30rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.mode-toggle-btn {
+  background: linear-gradient(135deg, #FF9800, #FFB74D);
+  padding: 20rpx 48rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255, 152, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.mode-toggle-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.mode-toggle-text {
+  font-size: 28rpx;
+  color: white;
+  font-weight: bold;
+}
+
+/* 翻页控制 */
+.page-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+  gap: 30rpx;
+}
+
+.control-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+  background: white;
+  padding: 25rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.control-btn-hover {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+.control-btn[disabled] {
+  opacity: 0.5;
+}
+
+.control-icon {
+  font-size: 32rpx;
+  color: #FF9800;
+  font-weight: bold;
+}
+
+.control-text {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 温馨提示 */
+.tips-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-top: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.tips-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.tips-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.tips-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.tips-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+  display: block;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  margin-top: 40rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.share-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+  background: linear-gradient(135deg, #8B5CF6, #A855F7);
+  color: white;
+  border: none;
+  padding: 28rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 24rpx rgba(139, 92, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.share-btn-hover {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.share-icon {
+  font-size: 36rpx;
+}
+
+.share-text {
+  font-size: 30rpx;
+  color: white;
+  font-weight: bold;
+}
+
+.home-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+  background: linear-gradient(135deg, #FF9800, #FFB74D);
+  color: white;
+  border: none;
+  padding: 28rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 24rpx rgba(255, 152, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.home-btn::after {
+  border: none;
+}
+
+.home-btn-hover {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.home-icon {
+  font-size: 36rpx;
+}
+
+.home-text {
+  font-size: 30rpx;
+  color: white;
+  font-weight: bold;
+}
+
+/* 空状态 */
+.empty-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999;
+}
+
+/* 音频进度条slider样式 */
+.audio-slider {
+  width: 100%;
+  height: 60rpx;
+  margin: 0;
+  padding: 0;
+}
+
+/* 音色选择器 */
+.voice-selector {
+  margin-top: 24rpx;
+  border-top: 2rpx solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.voice-selector-header {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 8rpx;
+  border-radius: 16rpx;
+  background: #fafafa;
+  transition: background 0.2s;
+}
+
+.voice-selector-header:active {
+  background: #f0f0f0;
+}
+
+.voice-selector-label {
+  font-size: 26rpx;
+  color: #888;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.voice-selector-current {
+  font-size: 28rpx;
+  color: #FF9800;
+  font-weight: bold;
+  margin-left: 16rpx;
+  flex: 1;
+}
+
+.voice-selector-arrow {
+  font-size: 20rpx;
+  color: #999;
+  transition: transform 0.3s;
+}
+
+.voice-selector-arrow.arrow-up {
+  transform: rotate(180deg);
+}
+
+.voice-picker-list {
+  margin-top: 12rpx;
+  background: #fafafa;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  max-height: 600rpx;
+  overflow-y: auto;
+}
+
+.voice-picker-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 16rpx;
+  border-radius: 12rpx;
+  margin-bottom: 4rpx;
+  transition: background 0.2s;
+}
+
+.voice-picker-item:active {
+  background: #f0f0f0;
+}
+
+.voice-picker-item.active {
+  background: #fff8e1;
+}
+
+.voice-item-emoji {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.voice-item-info {
+  flex: 1;
+}
+
+.voice-item-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+
+.voice-item-desc {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.voice-item-check {
+  font-size: 32rpx;
+  color: #FF9800;
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+/* iPad 平板设备响应式 - 768px 断点 */
+@media (min-width: 768px) {
+  .page-container {
+    padding: 30rpx;
+  }
+
+  .page-header {
+    padding: 48rpx 40rpx;
+  }
+
+  .page-title {
+    font-size: 40rpx;
+  }
+
+  .page-subtitle {
+    font-size: 28rpx;
+  }
+
+  .story-content-area {
+    padding: 48rpx;
+  }
+
+  .text-content {
+    font-size: 32rpx;
+    line-height: 1.7;
+  }
+
+  .chapter-card {
+    padding: 48rpx;
+    border-radius: 32rpx;
+  }
+
+  .chapter-title {
+    font-size: 36rpx;
+  }
+
+  .chapter-text {
+    font-size: 32rpx;
+    line-height: 1.7;
+  }
+
+  .audio-player-container {
+    padding: 48rpx;
+  }
+
+  .play-btn {
+    min-width: 120rpx;
+    min-height: 120rpx;
+  }
+
+  .audio-time {
+    font-size: 28rpx;
+  }
+
+  .voice-selector-header {
+    padding: 16rpx 12rpx;
+  }
+
+  .voice-selector-label {
+    font-size: 28rpx;
+  }
+
+  .voice-selector-current {
+    font-size: 30rpx;
+  }
+
+  .voice-picker-item {
+    padding: 24rpx 20rpx;
+    min-height: 88rpx;
+  }
+
+  .voice-item-name {
+    font-size: 30rpx;
+  }
+
+  .voice-item-desc {
+    font-size: 26rpx;
+  }
+
+  .reading-progress-container {
+    padding: 48rpx;
+  }
+
+  .reading-progress-text {
+    font-size: 28rpx;
+  }
+
+  .action-buttons {
+    padding: 48rpx;
+  }
+
+  .action-btn {
+    min-height: 96rpx;
+    font-size: 32rpx;
+  }
+
+  .story-info-card {
+    padding: 48rpx;
+  }
+
+  .story-info-title {
+    font-size: 36rpx;
+  }
+
+  .story-info-desc {
+    font-size: 28rpx;
+  }
+
+  .story-meta-item {
+    font-size: 26rpx;
+  }
+
+  .tag-item {
+    padding: 12rpx 24rpx;
+    font-size: 26rpx;
+  }
+
+  .back-btn {
+    min-width: 88rpx;
+    min-height: 88rpx;
+  }
+
+  .back-icon {
+    font-size: 36rpx;
+  }
+}
+
+/* iPad 平板设备响应式 - 1024px 断点 */
+@media (min-width: 1024px) {
+  .story-content-area {
+    display: flex;
+    gap: 48rpx;
+  }
+
+  .text-content-area {
+    flex: 1;
+  }
+
+  .audio-player-container {
+    padding: 56rpx;
+  }
+
+  .story-info-card {
+    padding: 48rpx;
+  }
+
+  .page-header {
+    padding: 56rpx 48rpx;
+  }
+
+  .page-title {
+    font-size: 44rpx;
+  }
+
+  .text-content {
+    font-size: 34rpx;
+  }
+
+  .chapter-card {
+    padding: 56rpx;
+  }
+
+  .chapter-title {
+    font-size: 40rpx;
+  }
+
+  .chapter-text {
+    font-size: 34rpx;
+  }
+
+  .voice-picker-item {
+    min-height: 96rpx;
+  }
+
+  .reading-progress-container {
+    padding: 56rpx;
+  }
+
+  .action-buttons {
+    padding: 56rpx;
+  }
+
+  .action-btn {
+    min-height: 100rpx;
+  }
+}

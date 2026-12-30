@@ -1,0 +1,142 @@
+<!--pages/ai-story-generator/index.wxml-->
+<view class="container">
+  <scroll-view scroll-y class="scroll-view">
+    <!-- 页面标题 -->
+    <view class="page-header">
+      <text class="page-title">AI故事生成</text>
+      <text class="page-subtitle">选择主题，让AI为你创作精彩的儿童故事</text>
+    </view>
+
+    <!-- 主题选择 -->
+    <view class="section">
+      <text class="section-title">选择故事主题</text>
+      <view class="theme-grid">
+        <block wx:for="{{themes}}" wx:key="key">
+          <view class="theme-item {{selectedTheme === item.key ? 'theme-selected' : ''}}" 
+                bindtap="onSelectTheme" 
+                data-theme="{{item}}">
+            <text class="theme-icon">{{item.icon}}</text>
+            <text class="theme-name">{{item.name}}</text>
+            <view wx:if="{{selectedTheme === item.key}}" class="theme-check">✓</view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 故事题目 -->
+    <view class="section">
+      <text class="section-title">故事题目</text>
+      
+      <!-- 题目模式切换 -->
+      <view class="title-mode-toggle">
+        <view class="mode-option {{titleMode === 'auto' ? 'mode-active' : ''}}" bindtap="onToggleTitleMode">
+          <text class="mode-label">AI自动生成</text>
+          <view wx:if="{{titleMode === 'auto'}}" class="mode-dot"></view>
+        </view>
+        <view class="mode-option {{titleMode === 'custom' ? 'mode-active' : ''}}" bindtap="onToggleTitleMode">
+          <text class="mode-label">自定义题目</text>
+          <view wx:if="{{titleMode === 'custom'}}" class="mode-dot"></view>
+        </view>
+      </view>
+
+      <!-- 自动生成题目 -->
+      <view wx:if="{{titleMode === 'auto' && selectedTheme}}" class="auto-title-card">
+        <text class="auto-title-label">AI生成的题目：</text>
+        <text class="auto-title-text">{{autoTitle || '请先选择主题'}}</text>
+      </view>
+
+      <!-- 自定义题目输入 -->
+      <view wx:if="{{titleMode === 'custom'}}" class="custom-title-input">
+        <input class="title-input" 
+               value="{{customTitle}}" 
+               bindinput="onCustomTitleInput" 
+               placeholder="请输入5-10个字的故事题目" 
+               maxlength="10" />
+        <text class="input-hint">已输入{{customTitle.length}}/10字</text>
+      </view>
+
+      <text wx:if="{{!selectedTheme && titleMode === 'auto'}}" class="hint-text">请先选择一个主题，AI将自动生成题目</text>
+    </view>
+
+    <!-- 故事配置 -->
+    <view class="section">
+      <text class="section-title">故事配置</text>
+      <view class="config-card">
+        <view class="config-row">
+          <text class="config-label">适合年龄</text>
+          <picker mode="selector" range="{{['请选择儿童年龄', '1-3岁', '4-6岁', '7-9岁', '10-12岁']}}" value="{{childAgeIndex}}" bindchange="onAgeChange">
+            <view class="config-value {{childAge === '请选择儿童年龄' ? 'placeholder' : ''}}">{{childAge}}</view>
+          </picker>
+        </view>
+        <view class="config-row">
+          <text class="config-label">主角名字（可选）</text>
+          <input class="config-input" 
+                 value="{{childName}}" 
+                 bindinput="onChildNameInput" 
+                 placeholder="例如：小明、小红" 
+                 maxlength="10" />
+        </view>
+        <text class="config-hint">💡 输入主角名字可以让生成的动漫图片保持人物一致性</text>
+      </view>
+    </view>
+
+    <!-- 生成按钮 -->
+    <view class="section">
+      <button class="btn-generate" 
+              bindtap="onGenerateStory" 
+              disabled="{{isGenerating}}">
+        <text wx:if="{{!isGenerating}}">生成故事</text>
+        <text wx:else>生成中...</text>
+      </button>
+      <button class="btn-reset" bindtap="onReset">重置</button>
+    </view>
+
+    <!-- 生成进度（内联显示） -->
+    <view wx:if="{{isGenerating}}" class="section progress-section">
+      <view class="progress-card">
+        <view class="progress-header">
+          <text class="progress-title">{{generatingStatus}}</text>
+          <text class="progress-percent">{{generatingProgress}}%</text>
+        </view>
+        <view class="progress-bar-bg">
+          <view class="progress-bar-fill" style="width: {{generatingProgress}}%"></view>
+        </view>
+        <view class="progress-segments">
+          <block wx:for="{{[1,2,3,4,5]}}" wx:key="*this">
+            <view class="segment-dot {{item <= currentSegment ? 'segment-done' : ''}}"></view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 故事结果展示 -->
+    <view wx:if="{{storyResult}}" class="section story-result">
+      <view class="result-header">
+        <text class="result-title">{{storyResult.title}}</text>
+        <text class="result-subtitle">主题：{{storyResult.theme}} | 适合{{storyResult.ageGroup}}</text>
+      </view>
+
+      <block wx:for="{{storySegments}}" wx:key="index">
+        <view class="segment-card">
+          <view class="segment-header">
+            <view class="segment-index">{{item.index}}</view>
+            <text class="segment-name">{{item.name}}</text>
+          </view>
+          <text class="segment-text">{{item.text}}</text>
+          
+          <!-- 配图描述 -->
+          <view wx:if="{{storyResult.images && storyResult.images[item.index - 1]}}" class="segment-image-hint">
+            <text class="image-hint-icon">🎨</text>
+            <view class="image-hint-content">
+              <text class="image-hint-label">第{{item.index}}幅配图场景：</text>
+              <text class="image-hint-text">{{storyResult.images[item.index - 1].description}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+</view>
