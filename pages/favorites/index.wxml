@@ -1,4 +1,4 @@
-<view style="background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%)); min-height: 100vh;">
+<view style="min-height: 100vh;">
   <scroll-view scroll-y style="height: 100vh; background: transparent;">
     <view style="padding: 24rpx;">
       <view style="display: flex; flex-direction: row; align-items: center; margin-bottom: 48rpx;">

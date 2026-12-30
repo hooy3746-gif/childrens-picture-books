@@ -1,7 +1,7 @@
 <!-- 灵犀绘梦 - 首页 -->
 <!-- AI陪伴，绘出童年梦想 -->
 
-<view class="page-container" style="background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));">
+<view class="page-container" >
 
   <!-- 未登录时显示登录引导 -->
   <view wx:if="{{!isLoggedIn}}" class="login-guide-container">

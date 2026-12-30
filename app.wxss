@@ -842,3 +842,63 @@ button::after {
 .emoji-icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex-shrink: 0; }
 .emoji-line { display: flex; align-items: center; }
 .emoji-line-text { flex: 1; min-width: 0; }
+
+/* ============================================================
+ * Design System v2.1 · 氛围感升级（Ambient）
+ * 暖橙 / 丁香紫 / 薄荷 三团弥散光 + 细噪点纸纹；页面根容器统一透明，露出全局氛围底
+ * ============================================================ */
+page {
+  background-color: #FFFBF4;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    radial-gradient(720rpx 560rpx at 6% -4%, rgba(236, 178, 120, 0.30) 0%, rgba(236, 178, 120, 0) 70%),
+    radial-gradient(620rpx 520rpx at 104% 4%, rgba(160, 148, 214, 0.22) 0%, rgba(160, 148, 214, 0) 70%),
+    radial-gradient(900rpx 680rpx at 50% 110%, rgba(120, 178, 150, 0.18) 0%, rgba(120, 178, 150, 0) 70%),
+    linear-gradient(180deg, #FFFDF8 0%, #FFF8EC 48%, #FBF3E7 100%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 140rpx 140rpx, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* 各页面根容器不再画实色背景（让全局氛围底透出来） */
+.ability-report-container,
+.ability-test-container,
+.achievements-container,
+.ai-chat-page,
+.drawing-page,
+.container,
+.analytics-config-page,
+.analytics-container,
+.branch-story-page,
+.checkin-page,
+.data-analytics-container,
+.data-migration-page,
+.eco-achievements-container,
+.family-invite-page,
+.family-voice-page,
+.favorites-container,
+.feedback-page,
+.forgot-password-page,
+.page-container,
+.parent-center-container,
+.parent-control-page,
+.video-page,
+.privacy-page,
+.reading-report-container,
+.register-page,
+.report-detail-container,
+.preview-container,
+.tts-demo-container,
+.agreement-page,
+.voice-call-container {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* 玻璃质感（可选）：给需要浮起的内容块 */
+.ambient-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24rpx);
+  -webkit-backdrop-filter: blur(24rpx);
+  border: 2rpx solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2rpx 4rpx rgba(120, 80, 40, 0.04), 0 18rpx 44rpx -16rpx rgba(120, 80, 40, 0.2);
+}

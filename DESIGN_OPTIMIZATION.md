@@ -200,3 +200,14 @@ page {
   - `{{item.icon}}` / `{{item.emoji}}` → `<image src="{{item.icon}}" />`（js 数据里的 emoji 值改为图标路径）
 - 全局样式：`.emoji-icon { width:1em; height:1em; display:inline-block; vertical-align:-0.14em; }`、`.emoji-line`、`.emoji-line-text`
 - 验收：全局扫描 `\p{Extended_Pictographic}` = 0 处；wxml 标签配平 0 异常；59 个 js 全部 `node --check` 通过
+
+---
+
+## 十、氛围感升级（Design System v2.1 · Ambient）
+
+检索（Bing）后确认的当前主流高级感做法：**弥散光晕 / 网格渐变（ambient mesh gradient）、玻璃拟态（glassmorphism：半透 + 模糊 + 细亮边）、多层柔光阴影、噪点纸纹质感**。已在全局 `app.wxss` 落地：
+
+- `page` 背景：三团弥散光（暖橙 `6% / -4%`、丁香紫 `104% / 4%`、薄荷 `50% / 110%`）+ 细噪点纸纹（SVG data URI，opacity .05）+ 暖纸渐变底；`background-size / repeat` 分层控制。
+- **30 个页面根容器**（`.page-container`、`.drawing-page`、`.checkin-page`、`.parent-center-container` 等）`background: transparent !important`，让全局氛围底透出来；**14 个 wxml 内联 `style="background: linear-gradient(...)"` 已清除**。
+- 新增 `.ambient-glass`：半透白 `rgba(255,255,255,.72)` + `backdrop-filter: blur(24rpx)` + 亮边 + 双层柔光阴影（需要"浮起"的卡片按需使用，不铺全站）。
+- 原则不变：玻璃与光晕只做环境，不抢插画与文字；无装饰性无限动画，动效 150–300ms。

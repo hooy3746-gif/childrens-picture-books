@@ -1,4 +1,4 @@
-<view style="background: linear-gradient(to bottom, hsl(280, 100%, 98%), hsl(280, 100%, 95%)); min-height: 100vh;">
+<view style="min-height: 100vh;">
   <!-- 标题 -->
   <view class="px-4 pt-6 pb-4">
     <text class="text-3xl font-bold gradient-text block mb-2">Q版绘本生成</text>

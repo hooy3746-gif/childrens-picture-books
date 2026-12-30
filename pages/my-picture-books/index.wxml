@@ -1,5 +1,5 @@
 <!-- 我的绘本页面 - 与首页故事卡片完全一致的排版 -->
-<view class="page-container" style="background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));">
+<view class="page-container" >
   
   <!-- 顶部导航栏区域 -->
   <view class="header-section">

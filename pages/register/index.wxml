@@ -1,4 +1,4 @@
-<view class="min-h-screen flex flex-col items-center justify-center px-6 py-8" style="background: linear-gradient(180deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%), hsl(48, 100%, 88%));">
+<view class="min-h-screen flex flex-col items-center justify-center px-6 py-8" >
   <!-- 装饰元素 -->
   <image class="absolute top-8 right-6 emoji-icon" style="opacity: 0.3; font-size: 48rpx;" src="/assets/icons/2728.png" mode="aspectFit" />
   <image class="absolute bottom-16 left-8 emoji-icon" style="opacity: 0.3; font-size: 48rpx;" src="/assets/icons/1f388.png" mode="aspectFit" />

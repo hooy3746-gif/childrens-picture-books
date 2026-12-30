@@ -1,4 +1,4 @@
-<view style="background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%)); min-height: 100vh;">
+<view style="min-height: 100vh;">
   <scroll-view scroll-y class="container">
     <view class="px-5 py-6">
       <view class="bg-card rounded-3xl p-6 mb-6" style="box-shadow: var(--shadow-card);">
