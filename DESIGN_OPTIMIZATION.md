@@ -346,3 +346,10 @@ page {
 - 学习中心 / 阅读数据：去掉 page-content 内部块自身 40rpx margin（原 32+40=72rpx → 40rpx）
 - 48rpx 页边距 → 40rpx：feedback / tts-demo / voice-call / branch-story / data-migration / register / forgot-password / family-voice-invite / family-voice-record
 - 其它：achievements 32→40、profile-edit 32→40、daily-checkin 30→40、ai-drawing 28→40、picture-book-video 28→40、story-detail / picture-book-detail 30→40、ai-story-generator 32→40
+
+---
+
+## 二十三、个人中心（我的）页边距修正：宽度统一 40rpx
+
+- 原因：`.user-container` 左右 padding 32rpx + 各块 margin 0 40rpx = 72rpx；`logout-section` 无 margin 只有 32rpx → 上下宽度不一致
+- 修复：`.user-container { padding: 24rpx 40rpx 80rpx }`，`.profile-hero` / `.profile-kk-card` / `.profile-link-row` 的左右 margin 归零 → 所有块同宽（左右各 40rpx，与家长中心一致）

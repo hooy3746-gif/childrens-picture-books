@@ -660,3 +660,8 @@
 .profile-link-title { font-size: 30rpx; font-weight: 700; color: var(--foreground); }
 .profile-link-desc { margin-top: 4rpx; font-size: 24rpx; color: var(--muted-foreground); }
 .profile-link-arrow { font-size: 40rpx; color: #C9A88A; margin-left: 10rpx; }
+/* ===== 页边距统一 40rpx：user-container 提供左右 40rpx，内部块不再加 margin ===== */
+.user-container { padding: 24rpx 40rpx 80rpx; }
+.profile-hero,
+.profile-kk-card,
+.profile-link-row { margin-left: 0 !important; margin-right: 0 !important; }
