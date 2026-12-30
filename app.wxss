@@ -902,3 +902,39 @@ page {
   border: 2rpx solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 2rpx 4rpx rgba(120, 80, 40, 0.04), 0 18rpx 44rpx -16rpx rgba(120, 80, 40, 0.2);
 }
+/* ============================================================
+ * Global Layout v3 —— 全站页面统一重排版（与首页 v3 同一套节奏）
+ * 页边距 40rpx、页标题 46rpx/800、区块标题 32rpx/700（左侧渐变竖条）、
+ * 卡片 28rpx 圆角 + 柔光阴影 + 2rpx 描边、空态 / 加载态统一
+ * ============================================================ */
+
+/* 1) 页面头部：去掉各页各写的大色块，统一为「标题 + 副标题」的轻头部 */
+.page-header,
+.header-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx 8rpx 24rpx !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.page-title { font-size: 46rpx !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: 1rpx; color: var(--foreground) !important; background: none !important; -webkit-text-fill-color: var(--foreground) !important; }
+.page-subtitle { font-size: 26rpx !important; line-height: 1.6 !important; color: var(--muted-foreground) !important; margin-top: 8rpx !important; }
+
+/* 2) 区块标题：左侧渐变竖条 */
+.section-title { font-size: 32rpx !important; font-weight: 700 !important; color: var(--foreground) !important; }
+.section-title::before { content: ''; display: inline-block; width: 8rpx; height: 28rpx; border-radius: 4rpx; margin-right: 14rpx; background: var(--gradient-primary); vertical-align: -2rpx; }
+
+/* 3) 卡片统一：28rpx 圆角 + 描边 + 柔光阴影 */
+.card { border-radius: 28rpx !important; border: 2rpx solid var(--border) !important; box-shadow: var(--shadow-card) !important; }
+
+/* 4) 加载态 / 空态统一 */
+.loading-container { padding: 60rpx 0 !important; }
+.loading-text { font-size: 26rpx !important; color: var(--muted-foreground) !important; }
+.empty-icon { font-size: 96rpx !important; opacity: .85; }
+.empty-text { font-size: 28rpx !important; color: var(--muted-foreground) !important; }
+
+/* 5) 页面容器统一留白：左右 32rpx 页边距（与首页 40rpx 节奏一致）+ 底部留白 */
+.page-content { padding: 16rpx 32rpx 120rpx !important; box-sizing: border-box; }
+.page-container { padding-bottom: 24rpx; }

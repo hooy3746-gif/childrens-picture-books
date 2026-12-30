@@ -228,3 +228,16 @@ page {
 同时修复 `sectionTitle` 未赋值（故事区标题原一直为空）→ 在 `filterStories` 里按类型计算。
 
 验收：首屏可见 顶部 + 主 CTA + 2×2 网格第一行；同屏唯一主色 CTA；可点区 ≥88rpx；双列等宽 gap 20rpx；圆角 30–44rpx；emoji 图标仍用 `/assets/icons/*.png`。
+
+---
+
+## 十二、全站页面统一重排版（Global Layout v3）
+
+把首页 v3 的版式节奏推广到其余全部页面（`app.wxss` 全局覆盖，作用全部 38 页）：
+
+- **页面头部**：`.page-header` / `.header-card` 统一为轻头部（去大色块、`padding: 24rpx 8rpx`、透明底）；`.page-title` 46rpx/800 墨色标题；`.page-subtitle` 26rpx 辅助色
+- **页边距**：`.page-content` 统一 `16rpx 32rpx 120rpx`（+ page-header 8rpx = 40rpx 视觉页边距，与首页一致），底部 120rpx 留白
+- **区块标题**：`.section-title` 32rpx/700 + 左侧 8rpx 渐变竖条（`::before`）
+- **卡片**：`.card` 统一 28rpx 圆角 + 2rpx 描边 + `--shadow-card`
+- **加载 / 空态**：`.loading-container`、`.loading-text`、`.empty-icon`、`.empty-text` 统一字号与色值
+- 与首页 v3（顶部品牌+签到胶囊 → 主 CTA → 2×2 快捷网格 → 成长陪伴 → 故事网格）保持同一套层级与留白节奏
