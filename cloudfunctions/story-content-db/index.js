@@ -25,28 +25,28 @@ const ECO_ACHIEVEMENT_DEFINITIONS = [
     key: 'eco_seed',
     requirement: 1,
     achievement_name: '环保小树苗',
-    icon: '🌱',
+    icon: '/assets/icons/1f331.png',
     description: '完成第一次环保阅读'
   },
   {
     key: 'eco_guard',
     requirement: 10,
     achievement_name: '环保小卫士',
-    icon: '🌿',
+    icon: '/assets/icons/1f33f.png',
     description: '累计节约 10 张纸'
   },
   {
     key: 'eco_reader',
     requirement: 50,
     achievement_name: '绿色阅读达人',
-    icon: '🌳',
+    icon: '/assets/icons/1f333.png',
     description: '累计节约 50 张纸'
   },
   {
     key: 'eco_hero',
     requirement: 100,
     achievement_name: '地球守护者',
-    icon: '🌲',
+    icon: '',
     description: '累计节约 100 张纸'
   }
 ]

@@ -442,25 +442,25 @@ function synthesizeVoiceDesign(descriptionOrParams, text, options, callback) {
  */
 function getVoiceDesignPresets() {
   return [
-    { id: 'kindergarten', name: '幼儿园老师', emoji: '👩‍🏫', description: '一位温柔甜美的年轻女性，像幼儿园老师一样亲切，普通话标准，语速适中，声音清澈明亮。' },
-    { id: 'grandpa', name: '讲故事爷爷', emoji: '👴', description: '一位年迈的老先生，说带北方口音的普通话，语速缓慢而沉稳，嗓音略带沙哑和沧桑感，仿佛一位饱经风霜的老爷爷在讲故事，充满岁月的智慧。' },
-    { id: 'mom', name: '温柔妈妈', emoji: '👩', description: '一位温柔的年轻妈妈，声音柔和细腻，语速稍慢，带着满满的爱意，适合睡前故事。' },
-    { id: 'sunny-boy', name: '阳光哥哥', emoji: '🧑', description: '一位阳光开朗的年轻男声，普通话标准，语速明快，充满活力，像邻家大哥哥一样亲切。' },
-    { id: 'narrator', name: '纪录片旁白', emoji: '🎙️', description: '一位中年男性，说标准普通话，嗓音低沉有磁性，带有轻微的沙哑质感，像纪录片旁白解说员，沉稳而有感染力。' },
-    { id: 'elf', name: '森林小精灵', emoji: '🧚', description: '一个活泼俏皮的小精灵声音，音调偏高，带着一点空灵的童声感，语速轻快，充满幻想色彩。' }
+    { id: 'kindergarten', name: '幼儿园老师', emoji: '/assets/icons/1f469-200d-1f3eb.png', description: '一位温柔甜美的年轻女性，像幼儿园老师一样亲切，普通话标准，语速适中，声音清澈明亮。' },
+    { id: 'grandpa', name: '讲故事爷爷', emoji: '/assets/icons/1f474.png', description: '一位年迈的老先生，说带北方口音的普通话，语速缓慢而沉稳，嗓音略带沙哑和沧桑感，仿佛一位饱经风霜的老爷爷在讲故事，充满岁月的智慧。' },
+    { id: 'mom', name: '温柔妈妈', emoji: '/assets/icons/1f469.png', description: '一位温柔的年轻妈妈，声音柔和细腻，语速稍慢，带着满满的爱意，适合睡前故事。' },
+    { id: 'sunny-boy', name: '阳光哥哥', emoji: '/assets/icons/1f9d1.png', description: '一位阳光开朗的年轻男声，普通话标准，语速明快，充满活力，像邻家大哥哥一样亲切。' },
+    { id: 'narrator', name: '纪录片旁白', emoji: '/assets/icons/1f399.png', description: '一位中年男性，说标准普通话，嗓音低沉有磁性，带有轻微的沙哑质感，像纪录片旁白解说员，沉稳而有感染力。' },
+    { id: 'elf', name: '森林小精灵', emoji: '/assets/icons/1f9da.png', description: '一个活泼俏皮的小精灵声音，音调偏高，带着一点空灵的童声感，语速轻快，充满幻想色彩。' }
   ]
 }
 
 function getAvailableVoices() {
   return [
-    { id: '冰糖', name: '冰糖', language: '中文', gender: '女性', description: '甜美活泼的中文女声', emoji: '👩' },
-    { id: '茉莉', name: '茉莉', language: '中文', gender: '女性', description: '温柔细腻的中文女声', emoji: '👩' },
-    { id: '苏打', name: '苏打', language: '中文', gender: '男性', description: '清爽阳光的中文男声', emoji: '👨' },
-    { id: '白桦', name: '白桦', language: '中文', gender: '男性', description: '沉稳大气的中文男声', emoji: '👨' },
-    { id: 'Mia', name: 'Mia', language: '英文', gender: '女性', description: '自然流畅的英文女声', emoji: '👩‍🦰' },
-    { id: 'Chloe', name: 'Chloe', language: '英文', gender: '女性', description: '明亮清晰的英文女声', emoji: '👩‍🦰' },
-    { id: 'Milo', name: 'Milo', language: '英文', gender: '男性', description: '温暖稳重的英文男声', emoji: '👨‍🦰' },
-    { id: 'Dean', name: 'Dean', language: '英文', gender: '男性', description: '深沉有力的英文男声', emoji: '👨‍🦰' }
+    { id: '冰糖', name: '冰糖', language: '中文', gender: '女性', description: '甜美活泼的中文女声', emoji: '/assets/icons/1f469.png' },
+    { id: '茉莉', name: '茉莉', language: '中文', gender: '女性', description: '温柔细腻的中文女声', emoji: '/assets/icons/1f469.png' },
+    { id: '苏打', name: '苏打', language: '中文', gender: '男性', description: '清爽阳光的中文男声', emoji: '/assets/icons/1f468.png' },
+    { id: '白桦', name: '白桦', language: '中文', gender: '男性', description: '沉稳大气的中文男声', emoji: '/assets/icons/1f468.png' },
+    { id: 'Mia', name: 'Mia', language: '英文', gender: '女性', description: '自然流畅的英文女声', emoji: '/assets/icons/1f469-200d-1f9b0.png' },
+    { id: 'Chloe', name: 'Chloe', language: '英文', gender: '女性', description: '明亮清晰的英文女声', emoji: '/assets/icons/1f469-200d-1f9b0.png' },
+    { id: 'Milo', name: 'Milo', language: '英文', gender: '男性', description: '温暖稳重的英文男声', emoji: '/assets/icons/1f468-200d-1f9b0.png' },
+    { id: 'Dean', name: 'Dean', language: '英文', gender: '男性', description: '深沉有力的英文男声', emoji: '/assets/icons/1f468-200d-1f9b0.png' }
   ]
 }
 

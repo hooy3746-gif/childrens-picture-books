@@ -5,7 +5,7 @@
       <view class="card">
         <view class="page-header">
           <view class="header-row">
-            <text class="header-icon">✅</text>
+            <image class="header-icon emoji-icon" src="/assets/icons/2705.png" mode="aspectFit" />
             <text class="page-title">阅读能力测试</text>
           </view>
           <text class="page-subtitle">了解孩子的阅读水平</text>
@@ -18,19 +18,19 @@
           <text class="section-title">测试说明</text>
           <view class="test-info-list">
             <view class="test-info-item">
-              <text class="test-info-dot">📝</text>
+              <image class="test-info-dot emoji-icon" src="/assets/icons/1f4dd.png" mode="aspectFit" />
               <text class="test-info-text">测试共 {{totalQuestions}} 道题</text>
             </view>
             <view class="test-info-item">
-              <text class="test-info-dot">🧠</text>
+              <image class="test-info-dot emoji-icon" src="/assets/icons/1f9e0.png" mode="aspectFit" />
               <text class="test-info-text">包含理解、记忆、推理等多个维度</text>
             </view>
             <view class="test-info-item">
-              <text class="test-info-dot">⏱️</text>
+              <image class="test-info-dot emoji-icon" src="/assets/icons/23f1.png" mode="aspectFit" />
               <text class="test-info-text">预计用时 5-10 分钟</text>
             </view>
             <view class="test-info-item">
-              <text class="test-info-dot">📊</text>
+              <image class="test-info-dot emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
               <text class="test-info-text">完成后将生成能力报告</text>
             </view>
           </view>
@@ -75,7 +75,7 @@
       <block wx:if="{{testCompleted}}">
         <view class="card">
           <view class="test-completed-content">
-            <text class="completed-icon">🎉</text>
+            <image class="completed-icon emoji-icon" src="/assets/icons/1f389.png" mode="aspectFit" />
             <text class="completed-title">测试完成！</text>
             <text class="completed-score">您的综合得分：{{score}}分</text>
           </view>

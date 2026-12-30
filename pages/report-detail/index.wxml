@@ -62,7 +62,7 @@
         <view class="suggestions-list">
           <block wx:for="{{report.suggestions}}" wx:key="index">
             <view class="suggestion-item">
-              <view class="suggestion-icon">💡</view>
+              <image class="suggestion-icon emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" />
               <text class="suggestion-text">{{item}}</text>
             </view>
           </block>

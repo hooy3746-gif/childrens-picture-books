@@ -30,7 +30,7 @@
   height: 420rpx;
   top: -140rpx;
   right: -120rpx;
-  background: radial-gradient(circle at 30% 30%, #ffd9a8, #ffc4a3);
+  background: radial-gradient(circle at 30% 30%, #ffd9a8, #e3b591);
   animation: blobFloat 9s ease-in-out infinite;
 }
 
@@ -87,7 +87,7 @@
   margin-top: 20rpx;
   font-size: 56rpx;
   font-weight: 800;
-  background: linear-gradient(135deg, #ff8a65 0%, #ffb347 50%, #6fc7b3 100%);
+  background: linear-gradient(135deg, #c9785a 0%, #d9a05f 50%, #6fae9a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -122,7 +122,7 @@
 }
 
 .mode-tab-active {
-  background: linear-gradient(135deg, #ff9a76 0%, #ffc857 100%);
+  background: linear-gradient(135deg, #c9785a 0%, #d9a05f 100%);
   border-color: transparent;
   box-shadow: 0 14rpx 36rpx rgba(255, 140, 90, 0.35);
   transform: translateY(-2rpx);
@@ -145,7 +145,7 @@
 }
 
 .mode-tab-desc {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: #a88c7a;
   margin-top: 4rpx;
 }
@@ -181,12 +181,12 @@
 }
 
 .panel-hint {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #b39c8c;
 }
 
 .panel-count {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #c0a999;
 }
 
@@ -230,7 +230,7 @@
 .ref-uploading {
   display: block;
   margin-top: 12rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #c7935c;
 }
 
@@ -251,7 +251,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ffd9a8, #ffb891);
+  background: linear-gradient(135deg, #ffd9a8, #e0a87f);
   box-shadow: 0 10rpx 26rpx rgba(255, 165, 100, 0.35);
   margin-bottom: 16rpx;
 }
@@ -271,7 +271,7 @@
 
 .ref-upload-hint {
   margin-top: 8rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #c4a794;
 }
 
@@ -295,7 +295,7 @@
 
 .idea-title {
   margin-top: 20rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #b39c8c;
 }
 
@@ -313,7 +313,7 @@
   background: #f4fbf8;
   border: 2rpx solid #cdeee5;
   color: #4f8a7c;
-  font-size: 23rpx;
+  font-size: 24rpx;
 }
 
 .optimize-row {
@@ -364,7 +364,7 @@
 }
 
 .optimized-badge {
-  font-size: 20rpx;
+  font-size: 24rpx;
   padding: 4rpx 14rpx;
   border-radius: 999rpx;
   background: #c3ebdf;
@@ -381,7 +381,7 @@
 .optimized-tip {
   display: block;
   margin-top: 10rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: #94b3a9;
 }
 
@@ -405,7 +405,7 @@
 }
 
 .ratio-item-active {
-  background: linear-gradient(135deg, #ffb98a 0%, #ffcf6b 100%);
+  background: linear-gradient(135deg, #e0a87f 0%, #d9a05f 100%);
   border-color: transparent;
   box-shadow: 0 10rpx 24rpx rgba(255, 160, 100, 0.35);
   transform: translateY(-2rpx);
@@ -421,7 +421,7 @@
 .ratio-sub {
   display: block;
   margin-top: 4rpx;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: #b79c8a;
 }
 
@@ -480,7 +480,7 @@
   justify-content: center;
   padding: 34rpx 0;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #ff8a65 0%, #ffb347 55%, #ffd166 100%);
+  background: linear-gradient(135deg, #c9785a 0%, #d9a05f 55%, #d9a05f 100%);
   box-shadow: 0 18rpx 44rpx rgba(255, 140, 90, 0.42);
   animation: btnBreathe 2.6s ease-in-out infinite;
 }
@@ -509,7 +509,7 @@
 
 .generate-tip {
   margin-top: 14rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #bda18f;
 }
 
@@ -539,9 +539,9 @@
   animation: dotJump 1s ease-in-out infinite;
 }
 
-.dot-1 { background: #ff8a65; animation-delay: 0s; }
-.dot-2 { background: #ffc857; animation-delay: 0.15s; }
-.dot-3 { background: #6fc7b3; animation-delay: 0.3s; }
+.dot-1 { background: #c9785a; animation-delay: 0s; }
+.dot-2 { background: #d9a05f; animation-delay: 0.15s; }
+.dot-3 { background: #6fae9a; animation-delay: 0.3s; }
 
 @keyframes dotJump {
   0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
@@ -632,7 +632,7 @@
   left: 50%;
   bottom: 16rpx;
   transform: translateX(-50%);
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: #ffffff;
   background: rgba(0, 0, 0, 0.34);
   padding: 6rpx 18rpx;
@@ -662,7 +662,7 @@
 }
 
 .result-btn-primary {
-  background: linear-gradient(135deg, #ff8a65 0%, #ffb347 100%);
+  background: linear-gradient(135deg, #c9785a 0%, #d9a05f 100%);
   color: #ffffff;
   box-shadow: 0 12rpx 30rpx rgba(255, 140, 90, 0.35);
 }
@@ -684,7 +684,7 @@
 
 .result-prompt-label {
   display: block;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #b39c8c;
   margin-bottom: 8rpx;
 }

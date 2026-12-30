@@ -55,7 +55,7 @@
         <block wx:else>
           <view class="flex flex-col items-center py-8" bindtap="handleUploadPhoto">
             <view class="upload-icon-wrapper">
-              <text class="upload-icon-emoji">☁️</text>
+              <image class="upload-icon-emoji emoji-icon" src="/assets/icons/2601.png" mode="aspectFit" />
             </view>
             <text class="text-lg font-semibold text-foreground mb-2">点击上传孩子的照片</text>
             <text class="text-lg text-foreground-70 text-center">支持JPG、PNG格式\n建议上传清晰的正面照片</text>
@@ -128,7 +128,7 @@
             <view class="bg-card rounded-2xl p-4 mb-4" style="box-shadow: var(--shadow-card);">
               <text class="text-lg font-medium mb-2 text-foreground-70">故事主题</text>
               <input class="w-full bg-background px-4 py-3 rounded-xl border border-border text-foreground" placeholder="例如：冒险、友谊、勇气" value="{{storyTheme}}" bindinput="onInputStoryTheme" />
-              <text class="text-base text-foreground-50 mt-2">💡 输入简短的主题关键词，AI会自动创作完整故事</text>
+              <view class="text-base text-foreground-50 mt-2 emoji-line"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">输入简短的主题关键词，AI会自动创作完整故事</text></view>
             </view>
           </block>
 
@@ -139,7 +139,7 @@
               <view style="overflow: hidden;">
                 <input class="w-full bg-background px-4 py-3 rounded-xl border border-border text-foreground" placeholder="例如：小明在森林里遇到了一只会说话的小兔子" value="{{customPrompt}}" bindinput="onInputCustomPrompt" />
               </view>
-              <text class="text-base text-foreground-50 mt-2">💡 输入完整的故事题目或情节描述，AI会根据您的描述生成故事</text>
+              <view class="text-base text-foreground-50 mt-2 emoji-line"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">输入完整的故事题目或情节描述，AI会根据您的描述生成故事</text></view>
             </view>
           </block>
 

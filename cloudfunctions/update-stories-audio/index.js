@@ -12,7 +12,7 @@ const db = cloud.database()
  */
 async function updateStoriesWithAudioSupport() {
   console.log('========================================')
-  console.log('🎵 开始为故事添加音频播放支持')
+  console.log(' 开始为故事添加音频播放支持')
   console.log('========================================')
   
   const results = {
@@ -86,11 +86,11 @@ async function updateStoriesWithAudioSupport() {
           data: updateData
         })
         
-        console.log(`✅ ${story.title} 更新成功`)
+        console.log(` ${story.title} 更新成功`)
         results.success++
         
       } catch (error) {
-        console.error(`❌ ${story.title} 更新失败:`, error)
+        console.error(` ${story.title} 更新失败:`, error)
         results.failed++
       }
     }
@@ -103,11 +103,11 @@ async function updateStoriesWithAudioSupport() {
   }
   
   console.log('\n========================================')
-  console.log('📊 更新完成统计:')
+  console.log(' 更新完成统计:')
   console.log('========================================')
-  console.log(`📚 总计：${results.total} 个故事`)
-  console.log(`✅ 成功：${results.success} 个`)
-  console.log(`❌ 失败：${results.failed} 个`)
+  console.log(` 总计：${results.total} 个故事`)
+  console.log(` 成功：${results.success} 个`)
+  console.log(` 失败：${results.failed} 个`)
   console.log('========================================')
   
   return results

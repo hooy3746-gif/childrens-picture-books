@@ -5,7 +5,7 @@
       <view class="card">
         <view class="page-header">
           <view class="header-row">
-            <view class="header-icon">⚙️</view>
+            <image class="header-icon emoji-icon" src="/assets/icons/2699.png" mode="aspectFit" />
             <text class="page-title">分析配置</text>
           </view>
           <text class="page-subtitle">自定义数据统计方式</text>
@@ -18,19 +18,19 @@
         <view class="config-list">
           <view class="config-item">
             <text class="config-label">记录阅读时长</text>
-            <switch checked="{{config.trackDuration}}" bindchange="onToggle" data-key="trackDuration" color="#f59e0b" />
+            <switch checked="{{config.trackDuration}}" bindchange="onToggle" data-key="trackDuration" color="#c97b4b" />
           </view>
           <view class="config-item">
             <text class="config-label">记录故事偏好</text>
-            <switch checked="{{config.trackPreferences}}" bindchange="onToggle" data-key="trackPreferences" color="#f59e0b" />
+            <switch checked="{{config.trackPreferences}}" bindchange="onToggle" data-key="trackPreferences" color="#c97b4b" />
           </view>
           <view class="config-item">
             <text class="config-label">记录互动行为</text>
-            <switch checked="{{config.trackInteractions}}" bindchange="onToggle" data-key="trackInteractions" color="#f59e0b" />
+            <switch checked="{{config.trackInteractions}}" bindchange="onToggle" data-key="trackInteractions" color="#c97b4b" />
           </view>
           <view class="config-item config-item-last">
             <text class="config-label">记录能力测试</text>
-            <switch checked="{{config.trackTests}}" bindchange="onToggle" data-key="trackTests" color="#f59e0b" />
+            <switch checked="{{config.trackTests}}" bindchange="onToggle" data-key="trackTests" color="#c97b4b" />
           </view>
         </view>
       </view>

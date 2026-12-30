@@ -115,7 +115,7 @@
 }
 
 .story-badge-picture-book {
-  background: linear-gradient(135deg, #FF9800, #FFB74D);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
 }
 
 .story-delete-btn {
@@ -144,7 +144,7 @@
 }
 
 .badge-label {
-  font-size: 20rpx;
+  font-size: 24rpx;
   font-weight: bold;
   color: #ffffff;
 }
@@ -207,16 +207,16 @@
 }
 
 .story-tag-text {
-  font-size: 20rpx;
+  font-size: 24rpx;
   font-weight: 500;
 }
 
 .story-tag-primary .story-tag-text {
-  color: #F59E0B;
+  color: #c97b4b;
 }
 
 .story-tag-secondary .story-tag-text {
-  color: #10B981;
+  color: #5e9c7f;
 }
 
 .story-meta {

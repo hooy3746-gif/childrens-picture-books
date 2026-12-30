@@ -1,7 +1,7 @@
 <view class="min-h-screen flex flex-col items-center justify-center px-6 py-8" style="background: linear-gradient(180deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%), hsl(48, 100%, 88%));">
   <!-- 装饰元素 -->
-  <view class="absolute top-8 right-6" style="opacity: 0.3; font-size: 48rpx;">✨</view>
-  <view class="absolute bottom-16 left-8" style="opacity: 0.3; font-size: 48rpx;">🎈</view>
+  <image class="absolute top-8 right-6 emoji-icon" style="opacity: 0.3; font-size: 48rpx;" src="/assets/icons/2728.png" mode="aspectFit" />
+  <image class="absolute bottom-16 left-8 emoji-icon" style="opacity: 0.3; font-size: 48rpx;" src="/assets/icons/1f388.png" mode="aspectFit" />
 
   <!-- 内容容器 -->
   <view class="w-full flex flex-col items-center" style="max-width: 960rpx;">

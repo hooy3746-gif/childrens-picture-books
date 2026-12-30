@@ -14,7 +14,7 @@
         <!-- 主要统计卡片 -->
         <view class="card main-stats-card">
           <view class="card-header-center">
-            <text class="main-icon">🌳</text>
+            <image class="main-icon emoji-icon" src="/assets/icons/1f333.png" mode="aspectFit" />
             <text class="main-title">我的环保成就</text>
             <text class="main-subtitle">每一次阅读，都是为地球做贡献</text>
           </view>
@@ -55,7 +55,7 @@
         <!-- 本周数据 -->
         <view class="card weekly-card">
           <view class="card-header-left">
-            <text class="card-title">📊 本周数据</text>
+            <view class="card-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" /><text class="emoji-line-text">本周数据</text></view>
           </view>
           <view class="weekly-content">
             <view class="weekly-row">
@@ -73,25 +73,25 @@
         <!-- 绿叶成长进度 -->
         <view class="card progress-card">
           <view class="progress-header">
-            <text class="card-title">🌿 绿叶成长</text>
+            <view class="card-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f33f.png" mode="aspectFit" /><text class="emoji-line-text">绿叶成长</text></view>
             <text class="progress-percent">{{stats.totalLeaves >= 100 ? 100 : stats.totalLeaves}}%</text>
           </view>
           <view class="progress-bar-bg">
             <view class="progress-bar-fill" style="width: {{stats.totalLeaves >= 100 ? 100 : stats.totalLeaves}}%"></view>
           </view>
-          <text class="progress-tip" wx:if="{{stats.totalLeaves >= 100}}">🎊 恭喜！你已经种下一棵小树！</text>
+          <view class="progress-tip emoji-line" wx:if="{{stats.totalLeaves >= 100}}"><image class="emoji-icon" src="/assets/icons/1f38a.png" mode="aspectFit" /><text class="emoji-line-text">恭喜！你已经种下一棵小树！</text></view>
           <text class="progress-tip" wx:else>还差 {{100 - stats.totalLeaves}} 片绿叶就能种下一棵小树</text>
         </view>
 
         <!-- 成就徽章 -->
         <view wx:if="{{achievements.length > 0}}" class="card achievement-card">
           <view class="card-header-left">
-            <text class="card-title">🏆 成就徽章</text>
+            <view class="card-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" /><text class="emoji-line-text">成就徽章</text></view>
           </view>
           <view class="achievement-grid">
             <block wx:for="{{achievements}}" wx:key="id" wx:for-index="index">
               <view class="achievement-item">
-                <text class="achievement-icon">{{item.icon || '🏅'}}</text>
+                <image class="achievement-icon emoji-icon" src="{{item.icon || '/assets/icons/1f3c5.png'}}" mode="aspectFit" />
                 <text class="achievement-name">{{item.achievement_name}}</text>
                 <text class="achievement-date">{{item.unlocked_at}}</text>
               </view>
@@ -102,7 +102,7 @@
         <!-- 环保排行榜 -->
         <view wx:if="{{leaderboard.length > 0}}" class="card leaderboard-card">
           <view class="card-header-left">
-            <text class="card-title">🌟 本周排行榜</text>
+            <view class="card-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f31f.png" mode="aspectFit" /><text class="emoji-line-text">本周排行榜</text></view>
           </view>
           <view class="leaderboard-content">
             <block wx:for="{{leaderboard}}" wx:key="user_id" wx:for-index="index">
@@ -123,7 +123,7 @@
         <!-- 环保小贴士 -->
         <view class="card tips-card">
           <view class="card-header-left">
-            <text class="card-title tips-title">💡 环保小贴士</text>
+            <view class="card-title tips-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">环保小贴士</text></view>
           </view>
           <view class="tips-content">
             <text class="tip-item">• 每阅读一本电子绘本，相当于节约1张纸</text>
@@ -135,7 +135,7 @@
 
         <!-- 底部提示 -->
         <view class="bottom-hint">
-          <text class="bottom-text">💚 感谢你为地球环保做出的贡献</text>
+          <view class="bottom-text emoji-line"><image class="emoji-icon" src="/assets/icons/1f49a.png" mode="aspectFit" /><text class="emoji-line-text">感谢你为地球环保做出的贡献</text></view>
         </view>
       </view>
 

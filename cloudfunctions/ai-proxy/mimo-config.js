@@ -29,14 +29,14 @@ var MIMO_VOICES = {
 }
 
 var MIMO_PRESET_VOICE_LIST = [
-  { id: '冰糖', name: '冰糖', language: '中文', gender: '女性', description: '甜美活泼的中文女声', emoji: '👩' },
-  { id: '茉莉', name: '茉莉', language: '中文', gender: '女性', description: '温柔细腻的中文女声', emoji: '👩' },
-  { id: '苏打', name: '苏打', language: '中文', gender: '男性', description: '清爽阳光的中文男声', emoji: '👨' },
-  { id: '白桦', name: '白桦', language: '中文', gender: '男性', description: '沉稳大气的中文男声', emoji: '👨' },
-  { id: 'Mia', name: 'Mia', language: '英文', gender: '女性', description: '自然流畅的英文女声', emoji: '👩‍🦰' },
-  { id: 'Chloe', name: 'Chloe', language: '英文', gender: '女性', description: '明亮清晰的英文女声', emoji: '👩‍🦰' },
-  { id: 'Milo', name: 'Milo', language: '英文', gender: '男性', description: '温暖稳重的英文男声', emoji: '👨‍🦰' },
-  { id: 'Dean', name: 'Dean', language: '英文', gender: '男性', description: '深沉有力的英文男声', emoji: '👨‍🦰' }
+  { id: '冰糖', name: '冰糖', language: '中文', gender: '女性', description: '甜美活泼的中文女声', emoji: '/assets/icons/1f469.png' },
+  { id: '茉莉', name: '茉莉', language: '中文', gender: '女性', description: '温柔细腻的中文女声', emoji: '/assets/icons/1f469.png' },
+  { id: '苏打', name: '苏打', language: '中文', gender: '男性', description: '清爽阳光的中文男声', emoji: '/assets/icons/1f468.png' },
+  { id: '白桦', name: '白桦', language: '中文', gender: '男性', description: '沉稳大气的中文男声', emoji: '/assets/icons/1f468.png' },
+  { id: 'Mia', name: 'Mia', language: '英文', gender: '女性', description: '自然流畅的英文女声', emoji: '/assets/icons/1f469-200d-1f9b0.png' },
+  { id: 'Chloe', name: 'Chloe', language: '英文', gender: '女性', description: '明亮清晰的英文女声', emoji: '/assets/icons/1f469-200d-1f9b0.png' },
+  { id: 'Milo', name: 'Milo', language: '英文', gender: '男性', description: '温暖稳重的英文男声', emoji: '/assets/icons/1f468-200d-1f9b0.png' },
+  { id: 'Dean', name: 'Dean', language: '英文', gender: '男性', description: '深沉有力的英文男声', emoji: '/assets/icons/1f468-200d-1f9b0.png' }
 ]
 
 var MIMO_AUDIO_FORMATS = {

@@ -46,9 +46,9 @@
     "onLocationChange"
   ],
   "tabBar": {
-    "color": "#A8A29E",
-    "selectedColor": "#F59E0B",
-    "backgroundColor": "#FFF9F0",
+    "color": "#9C8C7B",
+    "selectedColor": "#C97B4B",
+    "backgroundColor": "#FFFBF4",
     "borderStyle": "black",
     "list": [
       {
@@ -78,8 +78,8 @@
     ]
   },
   "window": {
-    "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#FFF9F0",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFBF4",
     "navigationBarTitleText": "灵犀绘梦",
     "navigationBarTextStyle": "black"
   },

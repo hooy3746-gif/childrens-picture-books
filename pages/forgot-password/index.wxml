@@ -1,6 +1,6 @@
 <view class="page" style="background: linear-gradient(180deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%), hsl(48, 100%, 88%)); min-height: 100vh;">
-  <view class="absolute top-12 left-6" style="opacity: 0.3; font-size: 48rpx;">🔑</view>
-  <view class="absolute bottom-20 right-8" style="opacity: 0.3; font-size: 48rpx;">💡</view>
+  <image class="absolute top-12 left-6 emoji-icon" style="opacity: 0.3; font-size: 48rpx;" src="/assets/icons/1f511.png" mode="aspectFit" />
+  <image class="absolute bottom-20 right-8 emoji-icon" style="opacity: 0.3; font-size: 48rpx;" src="/assets/icons/1f4a1.png" mode="aspectFit" />
 
   <view class="content-wrapper">
     <view class="mb-10 text-center">

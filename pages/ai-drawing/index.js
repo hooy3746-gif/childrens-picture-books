@@ -254,7 +254,7 @@ Page({
           filePath: res.tempFilePath,
           success: function() {
             wx.hideLoading();
-            that.setData({ savedTip: '已保存到相册啦 🎉' });
+            that.setData({ savedTip: '已保存到相册啦 ' });
             wx.showToast({ title: '已保存到相册', icon: 'success' });
           },
           fail: function(err) {

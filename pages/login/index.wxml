@@ -6,12 +6,12 @@
 
   <!-- 背景装饰元素 -->
   <view class="bg-decoration">
-    <text class="deco-item deco-1">📚</text>
-    <text class="deco-item deco-2">🎵</text>
-    <text class="deco-item deco-3">🌟</text>
-    <text class="deco-item deco-4">🎨</text>
-    <text class="deco-item deco-5">✨</text>
-    <text class="deco-item deco-6">🎭</text>
+    <image class="deco-item deco-1 emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
+    <image class="deco-item deco-2 emoji-icon" src="/assets/icons/1f3b5.png" mode="aspectFit" />
+    <image class="deco-item deco-3 emoji-icon" src="/assets/icons/1f31f.png" mode="aspectFit" />
+    <image class="deco-item deco-4 emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
+    <image class="deco-item deco-5 emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
+    <image class="deco-item deco-6 emoji-icon" src="/assets/icons/1f3ad.png" mode="aspectFit" />
   </view>
 
   <!-- 主内容区 - 灯箱效果 -->
@@ -21,7 +21,7 @@
       <!-- Logo 和标题区域 -->
       <view class="logo-area">
         <view class="logo-icon-wrap">
-          <text class="logo-icon">📖</text>
+          <image class="logo-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
         </view>
         <text class="page-title">灵犀绘梦</text>
         <text class="page-subtitle">AI 儿童绘本小程序</text>
@@ -35,7 +35,7 @@
         <!-- 微信登录按钮 -->
         <button class="btn-wechat-login" loading="{{loginLoading}}" bindtap="handleWechatLogin">
           <view class="btn-inner">
-            <text class="btn-emoji">💬</text>
+            <image class="btn-emoji emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
             <text class="btn-label">微信一键登录</text>
           </view>
         </button>

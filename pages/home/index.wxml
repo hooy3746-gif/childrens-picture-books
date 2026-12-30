@@ -9,26 +9,26 @@
     <view class="login-guide-mask" bindtap="goToLogin"></view>
     <!-- 登录引导内容 -->
     <view class="login-guide-content">
-      <view class="login-guide-icon">🎭</view>
+      <image class="login-guide-icon emoji-icon" src="/assets/icons/1f3ad.png" mode="aspectFit" />
       <text class="login-guide-title">欢迎来到灵犀绘梦</text>
       <text class="login-guide-desc">登录后即可体验 AI 语音通话、绘本生成、成长记录等精彩功能</text>
 
       <!-- 功能展示 -->
       <view class="login-guide-features">
         <view class="login-guide-feature">
-          <text class="login-guide-feature-icon">🎙️</text>
+          <image class="login-guide-feature-icon emoji-icon" src="/assets/icons/1f399.png" mode="aspectFit" />
           <text class="login-guide-feature-text">AI 语音通话</text>
         </view>
         <view class="login-guide-feature">
-          <text class="login-guide-feature-icon">🎨</text>
+          <image class="login-guide-feature-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
           <text class="login-guide-feature-text">AI 绘本生成</text>
         </view>
         <view class="login-guide-feature">
-          <text class="login-guide-feature-icon">📚</text>
+          <image class="login-guide-feature-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
           <text class="login-guide-feature-text">海量绘本故事</text>
         </view>
         <view class="login-guide-feature">
-          <text class="login-guide-feature-icon">📊</text>
+          <image class="login-guide-feature-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
           <text class="login-guide-feature-text">成长记录报告</text>
         </view>
       </view>
@@ -54,7 +54,7 @@
       <view class="checkin-banner-glow"></view>
       <view class="checkin-banner-left">
         <view class="checkin-banner-icon">
-          <text class="checkin-banner-emoji">🌟</text>
+          <image class="checkin-banner-emoji emoji-icon" src="/assets/icons/1f31f.png" mode="aspectFit" />
         </view>
         <view class="checkin-banner-text">
           <text class="checkin-banner-title">每日签到</text>
@@ -69,7 +69,7 @@
     <!-- 离线状态提示 -->
     <view wx:if="{{!isOnline}}" class="offline-notice">
       <view class="offline-content">
-        <text class="offline-icon">📡</text>
+        <image class="offline-icon emoji-icon" src="/assets/icons/1f4e1.png" mode="aspectFit" />
         <text class="offline-text">网络未连接，请先在联网时缓存喜欢的故事哦~</text>
       </view>
     </view>
@@ -77,7 +77,7 @@
     <!-- 场景推荐 -->
     <view class="scene-card card-base" bindtap="handleSceneRecommend">
       <view class="card-content-row">
-        <text class="card-icon">🌅</text>
+        <image class="card-icon emoji-icon" src="/assets/icons/1f305.png" mode="aspectFit" />
         <view class="card-text-area">
           <text class="card-title">{{recommendedScene}}时光</text>
           <text class="card-desc">为您精选适合此刻的故事</text>
@@ -89,7 +89,7 @@
     <!-- AI故事生成入口 -->
     <view class="ai-story-card card-base" bindtap="goToAiStoryGenerator">
       <view class="card-content-row">
-        <text class="card-icon">✨</text>
+        <image class="card-icon emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
         <view class="card-text-area">
           <text class="card-title card-title-white">AI故事生成</text>
           <text class="card-desc card-desc-white">专属于孩子的独特故事</text>
@@ -101,7 +101,7 @@
     <!-- AI绘本生成入口 -->
     <view class="picture-book-card card-base" bindtap="goToPictureBookGenerator">
       <view class="card-content-row">
-        <text class="card-icon">📚</text>
+        <image class="card-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
         <view class="card-text-area">
           <view class="title-with-badge">
             <text class="card-title card-title-white">Q版绘本生成</text>
@@ -118,7 +118,7 @@
     <!-- AI 聊天入口 -->
     <view class="ai-chat-card card-base" bindtap="goToAiChat">
       <view class="card-content-row">
-        <text class="card-icon">💬</text>
+        <image class="card-icon emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
         <view class="card-text-area">
           <view class="title-with-badge">
             <text class="card-title card-title-white">AI 语音聊天</text>
@@ -135,7 +135,7 @@
     <!-- AI 创意画板入口（文生图 / 图生图） -->
     <view class="ai-drawing-card card-base" bindtap="goToAiDrawing">
       <view class="card-content-row">
-        <text class="card-icon">🎨</text>
+        <image class="card-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
         <view class="card-text-area">
           <view class="title-with-badge">
             <text class="card-title card-title-white">AI 创意画板</text>
@@ -152,7 +152,7 @@
     <!-- 绘本动画视频入口 -->
     <view class="picture-book-video-card card-base" bindtap="goToPictureBookVideo">
       <view class="card-content-row">
-        <text class="card-icon">🎬</text>
+        <image class="card-icon emoji-icon" src="/assets/icons/1f3ac.png" mode="aspectFit" />
         <view class="card-text-area">
           <view class="title-with-badge">
             <text class="card-title card-title-white">绘本动画视频</text>
@@ -171,7 +171,7 @@
       <view class="growth-center-inner">
         <!-- 主标题 -->
         <view class="growth-header">
-          <text class="growth-icon">📊</text>
+          <image class="growth-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
           <view class="growth-text-area">
             <text class="growth-title">成长数据中心</text>
             <text class="growth-desc">全方位追踪孩子成长轨迹</text>
@@ -183,7 +183,7 @@
           <!-- 能力汇报 -->
           <view class="growth-btn" bindtap="goToAbilityReport">
             <view class="growth-btn-content">
-              <text class="growth-btn-icon">📈</text>
+              <image class="growth-btn-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" />
               <text class="growth-btn-title">能力汇报</text>
               <text class="growth-btn-desc">定期成长报告</text>
             </view>
@@ -192,7 +192,7 @@
           <!-- 数据分析 -->
           <view class="growth-btn" bindtap="goToDataAnalytics">
             <view class="growth-btn-content">
-              <text class="growth-btn-icon">📉</text>
+              <image class="growth-btn-icon emoji-icon" src="/assets/icons/1f4c9.png" mode="aspectFit" />
               <text class="growth-btn-title">数据分析</text>
               <text class="growth-btn-desc">量化评估追踪</text>
             </view>
@@ -201,7 +201,7 @@
           <!-- 能力测试 -->
           <view class="growth-btn" bindtap="goToAbilityTest">
             <view class="growth-btn-content">
-              <text class="growth-btn-icon">🎯</text>
+              <image class="growth-btn-icon emoji-icon" src="/assets/icons/1f3af.png" mode="aspectFit" />
               <text class="growth-btn-title">能力测试</text>
               <text class="growth-btn-desc">前后测对比</text>
             </view>
@@ -213,7 +213,7 @@
     <!-- "查看全部我的绘本"入口（始终显示，如果有绘本的话） -->
     <view wx:if="{{isLoggedIn && userPictureBooks.length > 0}}" class="go-to-my-books-card card-base" bindtap="goToMyPictureBooks">
       <view class="card-content-row">
-        <text class="card-icon">📚</text>
+        <image class="card-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
         <view class="card-text-area">
           <text class="card-title">我的全部绘本 ({{userPictureBooks.length}})</text>
           <text class="card-desc">查看和管理所有保存的绘本</text>
@@ -260,7 +260,7 @@
           <text class="{{!selectedStoryType ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">全部</text>
         </view>
         <view wx:for="{{storyTypes}}" wx:key="value" class="filter-tag {{selectedStoryType === item.value ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectStoryType" data-value="{{item.value}}">
-          <text class="filter-tag-icon">{{item.icon}}</text>
+          <image class="filter-tag-icon emoji-icon" src="{{item.icon}}" mode="aspectFit" />
           <text class="{{selectedStoryType === item.value ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">{{item.label}}</text>
         </view>
       </view>
@@ -277,7 +277,7 @@
       
       <!-- 空状态 -->
       <view wx:elif="{{filteredStories.length === 0}}" class="empty-state">
-        <text class="empty-icon">📖</text>
+        <image class="empty-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
         <text class="empty-text">暂无故事</text>
       </view>
       
@@ -286,23 +286,23 @@
         <view wx:for="{{filteredStories}}" wx:key="id" class="story-card" bindtap="handleStoryClick" data-story="{{item}}" hover-class="story-card-hover">
           <!-- 绘本特殊标识 -->
           <view wx:if="{{item.is_picture_book}}" class="story-badge story-badge-picture-book">
-            <text class="badge-icon">🎨</text>
+            <image class="badge-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
             <text class="badge-label">Q版绘本</text>
           </view>
           <!-- 互动故事标识 -->
           <view wx:elif="{{item.story_type === 'interactive'}}" class="story-badge story-badge-interactive">
-            <text class="badge-icon">🎮</text>
+            <image class="badge-icon emoji-icon" src="/assets/icons/1f3ae.png" mode="aspectFit" />
             <text class="badge-label">互动</text>
           </view>
           <!-- 精选故事标识 -->
           <view wx:elif="{{item.story_type === 'featured'}}" class="story-badge story-badge-featured">
-            <text class="badge-label">⭐ 精选</text>
+            <view class="badge-label emoji-line"><image class="emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" /><text class="emoji-line-text">精选</text></view>
           </view>
           
           <!-- 故事封面 -->
           <view class="story-cover">
             <image wx:if="{{item.cover_image && !item._imageError}}" class="story-cover-image" src="{{item.cover_image}}" mode="aspectFill" binderror="onImageError" data-index="{{index}}" />
-            <text wx:if="{{!item.cover_image || item._imageError}}" class="story-cover-placeholder">📖</text>
+            <image wx:if="{{!item.cover_image || item._imageError}}" class="story-cover-placeholder emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
           </view>
           
           <!-- 故事信息 -->
@@ -317,7 +317,7 @@
               </view>
             </view>
             <view class="story-meta">
-              <text class="meta-icon">🕐</text>
+              <image class="meta-icon emoji-icon" src="/assets/icons/1f550.png" mode="aspectFit" />
               <text class="meta-text">{{item.duration_minutes || 5}}分钟</text>
             </view>
           </view>

@@ -10,7 +10,7 @@
     <!-- 游客提示 -->
     <view class="guest-alert" wx:if="{{isGuest}}">
       <view class="alert-header">
-        <text class="alert-icon">⚠️</text>
+        <image class="alert-icon emoji-icon" src="/assets/icons/26a0.png" mode="aspectFit" />
         <text class="alert-title">需要登录</text>
       </view>
       <text class="alert-desc">家长中心功能需要登录后才能使用。登录后您可以：</text>
@@ -29,7 +29,7 @@
       <view class="section section-invite">
         <button class="btn-invite" bindtap="showInvitationCode">
           <view class="btn-invite-content">
-            <text class="btn-invite-icon">🎫</text>
+            <image class="btn-invite-icon emoji-icon" src="/assets/icons/1f3ab.png" mode="aspectFit" />
             <text>使用邀请码录音</text>
           </view>
         </button>
@@ -38,13 +38,13 @@
       <!-- 声音录制区域 -->
       <view class="card record-card">
         <view class="card-header-row">
-          <text class="card-icon">🎤</text>
+          <image class="card-icon emoji-icon" src="/assets/icons/1f3a4.png" mode="aspectFit" />
           <text class="card-title">声音录制</text>
         </view>
 
         <!-- PC端不支持录音提示 -->
         <view wx:if="{{!recorderSupported}}" class="record-unsupported">
-          <view class="unsupported-icon">💻</view>
+          <image class="unsupported-icon emoji-icon" src="/assets/icons/1f4bb.png" mode="aspectFit" />
           <text class="unsupported-title">当前设备不支持录音</text>
           <text class="unsupported-desc">{{recorderUnavailableReason}}</text>
           <text class="unsupported-tip">请在手机微信中打开此小程序使用声音克隆功能</text>
@@ -53,7 +53,7 @@
         <!-- 手机端录音功能 -->
         <view wx:if="{{recorderSupported}}" class="record-body">
           <view class="record-circle">
-            <text class="record-circle-icon">🎤</text>
+            <image class="record-circle-icon emoji-icon" src="/assets/icons/1f3a4.png" mode="aspectFit" />
           </view>
           <view class="record-actions">
             <text class="record-hint">录制您的声音样本，系统将自动克隆您的音色</text>
@@ -65,7 +65,7 @@
       <!-- AI 音色设计（MiMo VoiceDesign：一句话生成全新音色） -->
       <view class="card voice-design-card">
         <view class="card-header-row">
-          <text class="card-icon">✨</text>
+          <image class="card-icon emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
           <text class="card-title">AI 音色设计</text>
           <text class="design-new-badge">NEW</text>
         </view>
@@ -80,7 +80,7 @@
             data-index="{{index}}"
             bindtap="handleSelectDesignPreset"
           >
-            <text class="design-preset-emoji">{{item.emoji}}</text>
+            <image class="design-preset-emoji emoji-icon" src="{{item.emoji}}" mode="aspectFit" />
             <text class="design-preset-name">{{item.name}}</text>
           </view>
         </view>
@@ -109,18 +109,18 @@
 
         <view class="design-actions">
           <button class="btn-design {{voiceDesignLoading ? 'btn-disabled' : ''}}" bindtap="{{voiceDesignLoading ? 'noop' : 'handleGenerateVoiceDesign'}}">
-            <text class="btn-design-text">{{voiceDesignLoading ? '✨ 正在生成音色...' : '✨ 生成试听'}}</text>
+            <text class="btn-design-text">{{voiceDesignLoading ? '正在生成音色...' : '生成试听'}}</text>
           </button>
           <button wx:if="{{voiceDesignAudioUrl}}" class="btn-design btn-design-save {{voiceDesignSaving ? 'btn-disabled' : ''}}" bindtap="{{voiceDesignSaving ? 'noop' : 'handleSaveDesignedVoice'}}">
-            <text class="btn-design-text">💾 保存为我的声音</text>
+            <view class="btn-design-text emoji-line"><image class="emoji-icon" src="/assets/icons/1f4be.png" mode="aspectFit" /><text class="emoji-line-text">保存为我的声音</text></view>
           </button>
         </view>
 
         <!-- 试听结果 -->
         <view wx:if="{{voiceDesignAudioUrl}}" class="design-result">
-          <text class="design-result-title">🎧 试听效果</text>
+          <view class="design-result-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f3a7.png" mode="aspectFit" /><text class="emoji-line-text">试听效果</text></view>
           <view class="design-result-audio" bindtap="handlePlayDesignAudio">
-            <text class="design-result-play">{{isDesignAudioPlaying ? '⏸' : '▶'}}</text>
+            <image class="design-result-play emoji-icon" src="{{isDesignAudioPlaying ? '/assets/icons/23f8.png' : '/assets/icons/25b6.png'}}" mode="aspectFit" />
             <text class="design-result-text">{{isDesignAudioPlaying ? '正在播放...' : '点击播放试听'}}</text>
           </view>
           <text class="design-result-desc">{{voiceDesignDesc}}</text>
@@ -142,10 +142,10 @@
         <!-- 空状态 -->
         <view class="empty-card" wx:if="{{!loading && voiceProfiles.length === 0}}">
           <view class="empty-circle">
-            <text class="empty-icon">🎤</text>
+            <image class="empty-icon emoji-icon" src="/assets/icons/1f3a4.png" mode="aspectFit" />
           </view>
           <text class="empty-title">还没有声音配置哦</text>
-          <text class="empty-desc">快来录制你的专属声音\n给孩子读故事吧～ 📚✨</text>
+          <text class="empty-desc">快来录制你的专属声音\n给孩子读故事吧～ </text>
         </view>
 
         <!-- 配置列表 -->
@@ -155,12 +155,12 @@
               <view class="profile-header">
                 <view class="profile-left">
                   <view class="profile-avatar {{item.is_active ? 'avatar-active' : ''}}">
-                    <text class="avatar-icon">🎙️</text>
+                    <image class="avatar-icon emoji-icon" src="/assets/icons/1f399.png" mode="aspectFit" />
                   </view>
                   <view class="profile-info">
                     <view class="profile-name-row">
                       <text class="profile-name">{{item.voice_name}}</text>
-                    <text class="profile-edit" bindtap="handleEditName" data-profile="{{item}}">✏️</text>
+                    <image class="profile-edit emoji-icon" bindtap="handleEditName" data-profile="{{item}}" src="/assets/icons/270f.png" mode="aspectFit" />
                   </view>
                   <text class="profile-date">{{item.created_at_display || item.created_at}}</text>
                   </view>
@@ -172,11 +172,11 @@
 
               <view class="profile-actions">
                 <button class="btn-action btn-preview" wx:if="{{item.voice_data}}" bindtap="handlePreviewVoice" data-voice="{{item.voice_data}}">
-                  <text class="btn-action-icon">▶️</text>
+                  <image class="btn-action-icon emoji-icon" src="/assets/icons/25b6.png" mode="aspectFit" />
                   <text>预览</text>
                 </button>
                 <button class="btn-action btn-clone-test" wx:if="{{item.voice_features && item.voice_features.clone_model}}" bindtap="handleTestClone" data-profile="{{item}}">
-                  <text class="btn-action-icon">🧪</text>
+                  <image class="btn-action-icon emoji-icon" src="/assets/icons/1f9ea.png" mode="aspectFit" />
                   <text>克隆测试</text>
                 </button>
                 <button class="btn-action {{item.is_active ? 'btn-deactivate' : 'btn-activate'}}" bindtap="handleToggleActive" data-profile="{{item}}">
@@ -194,11 +194,11 @@
         <text class="section-title">数据分析</text>
         <view class="analysis-grid">
           <button class="analysis-card" bindtap="handleAnalyticsReports">
-            <text class="analysis-icon">📊</text>
+            <image class="analysis-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
             <text class="analysis-label">分析报告</text>
           </button>
           <button class="analysis-card" bindtap="handleAnalyticsConfig">
-            <text class="analysis-icon">⚙️</text>
+            <image class="analysis-icon emoji-icon" src="/assets/icons/2699.png" mode="aspectFit" />
             <text class="analysis-label">分析配置</text>
           </button>
         </view>
@@ -209,7 +209,7 @@
         <text class="section-title">家长控制</text>
         <button class="control-card" bindtap="handleParentControl">
           <view class="control-left">
-            <text class="control-icon">🛡️</text>
+            <image class="control-icon emoji-icon" src="/assets/icons/1f6e1.png" mode="aspectFit" />
             <text class="control-label">使用时长管理</text>
           </view>
           <text class="control-arrow">›</text>
@@ -219,7 +219,7 @@
       <!-- 使用提示 -->
       <view class="card tips-card">
         <view class="card-header-row">
-          <text class="card-icon">💡</text>
+          <image class="card-icon emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" />
           <text class="card-title">使用提示</text>
         </view>
         <text class="tips-content">• 录制10-30秒清晰的朗读音频作为声音样本
@@ -267,7 +267,7 @@
       <view class="modal-body">
         <view class="save-tip-card" wx:if="{{!isProcessingRecord}}">
           <view class="save-tip-row">
-            <text class="save-tip-icon">🧬</text>
+            <image class="save-tip-icon emoji-icon" src="/assets/icons/1f9ec.png" mode="aspectFit" />
             <view class="save-tip-content">
               <text class="save-tip-title">AI声音克隆</text>
               <text class="save-tip-desc">系统将使用小米MiMo声音克隆技术，从您的录音中提取音色特征，后续朗读故事时将使用您的声音。</text>
@@ -275,7 +275,7 @@
           </view>
         </view>
         <view class="save-loading" wx:if="{{isProcessingRecord}}">
-          <text class="save-loading-icon">⏳</text>
+          <image class="save-loading-icon emoji-icon" src="/assets/icons/23f3.png" mode="aspectFit" />
           <text class="save-loading-text">正在上传录音...</text>
           <text class="save-loading-sub">录音数据准备中</text>
         </view>
@@ -284,7 +284,7 @@
           <view class="input-wrapper">
             <input class="modal-input" value="{{saveName}}" bindinput="onSaveNameInput" placeholder="例如：妈妈的声音、爸爸的声音" maxlength="50" focus="{{saveInputFocus}}" />
           </view>
-          <text class="save-hint">💡 保存后可点击"克隆测试"按钮试听效果</text>
+          <view class="save-hint emoji-line"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">保存后可点击"克隆测试"按钮试听效果</text></view>
         </view>
       </view>
       <view class="modal-footer">
@@ -329,14 +329,14 @@
       </view>
       <view class="modal-body">
         <view class="reading-hint">
-          <text class="reading-hint-icon">🎤</text>
+          <image class="reading-hint-icon emoji-icon" src="/assets/icons/1f3a4.png" mode="aspectFit" />
           <text class="reading-hint-text">请朗读以下文本，录制10-30秒清晰的语音作为克隆样本</text>
         </view>
         
         <!-- 朗读文稿显示区域 -->
         <view class="reading-script-area">
           <view class="reading-script-header">
-            <text class="reading-script-icon">📖</text>
+            <image class="reading-script-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
             <text class="reading-script-label">朗读文稿</text>
           </view>
           <view class="reading-script-content">
@@ -350,11 +350,11 @@
         </view>
         <view class="record-btn-area">
           <button class="btn-record {{isRecording ? 'btn-recording' : ''}}" bindtap="handleToggleRecording">
-            <text class="btn-record-icon">{{isRecording ? '⏹' : '🎤'}}</text>
+            <image class="btn-record-icon emoji-icon" src="{{isRecording ? '/assets/icons/23f9.png' : '/assets/icons/1f3a4.png'}}" mode="aspectFit" />
             <text>{{isRecording ? '停止录音' : '开始录音'}}</text>
           </button>
         </view>
-        <text class="save-hint" wx:if="{{!isRecording}}">💡 建议在安静环境中朗读这段文字</text>
+        <view class="save-hint emoji-line" wx:if="{{!isRecording}}"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">建议在安静环境中朗读这段文字</text></view>
       </view>
       <view class="modal-footer">
         <view class="modal-btn modal-btn-cancel modal-btn-full" bindtap="handleCloseStoryReading">
@@ -378,7 +378,7 @@
         <view class="input-wrapper">
           <textarea class="modal-textarea" value="{{cloneTestText}}" bindinput="onCloneTestTextInput" placeholder="请输入要合成的文本" maxlength="200" auto-height />
         </view>
-        <text class="save-hint">💡 建议输入一段适合朗读的文本，长度控制在200字以内</text>
+        <view class="save-hint emoji-line"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">建议输入一段适合朗读的文本，长度控制在200字以内</text></view>
       </view>
       <view class="modal-footer">
         <view class="modal-btn modal-btn-cancel {{cloneTestLoading ? 'btn-disabled' : ''}}" bindtap="{{cloneTestLoading ? 'noop' : 'handleCloseCloneTest'}}">

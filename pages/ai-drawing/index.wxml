@@ -8,7 +8,7 @@
     <!-- 顶部 -->
     <view class="hero">
       <view class="hero-badge">
-        <text class="hero-badge-star">✨</text>
+        <image class="hero-badge-star emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" />
         <text>AI 创意画板</text>
       </view>
       <text class="hero-title">把想象画出来</text>
@@ -18,14 +18,14 @@
     <!-- 模式切换 -->
     <view class="mode-switch">
       <view class="mode-tab {{mode === 'text' ? 'mode-tab-active' : ''}}" data-mode="text" bindtap="onSwitchMode">
-        <text class="mode-tab-emoji">🎨</text>
+        <image class="mode-tab-emoji emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
         <view class="mode-tab-text">
           <text class="mode-tab-title">文生图</text>
           <text class="mode-tab-desc">用文字画出想象</text>
         </view>
       </view>
       <view class="mode-tab {{mode === 'image' ? 'mode-tab-active' : ''}}" data-mode="image" bindtap="onSwitchMode">
-        <text class="mode-tab-emoji">🖼️</text>
+        <image class="mode-tab-emoji emoji-icon" src="/assets/icons/1f5bc.png" mode="aspectFit" />
         <view class="mode-tab-text">
           <text class="mode-tab-title">图生图</text>
           <text class="mode-tab-desc">上传图片改画风</text>
@@ -36,7 +36,7 @@
     <!-- 图生图：参考图片 -->
     <view wx:if="{{mode === 'image'}}" class="panel">
       <view class="panel-head">
-        <text class="panel-title">🖼️ 参考图片</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f5bc.png" mode="aspectFit" /><text class="emoji-line-text">参考图片</text></view>
         <text class="panel-hint">AI 会参考这张图来创作</text>
       </view>
 
@@ -61,7 +61,7 @@
     <!-- 提示词 -->
     <view class="panel">
       <view class="panel-head">
-        <text class="panel-title">✏️ 描述你想要的画面</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/270f.png" mode="aspectFit" /><text class="emoji-line-text">描述你想要的画面</text></view>
         <text class="panel-count">{{prompt.length}}/200</text>
       </view>
       <textarea
@@ -74,20 +74,20 @@
         placeholder-class="prompt-placeholder"
       />
 
-      <view class="idea-title">💡 没有灵感？点一个试试</view>
+      <view class="idea-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">没有灵感？点一个试试</text></view>
       <view class="idea-row">
         <view wx:for="{{ideas}}" wx:key="*this" class="idea-chip" data-idea="{{item}}" bindtap="onChooseIdea">{{item}}</view>
       </view>
 
       <view class="optimize-row">
         <view class="optimize-btn {{optimizing ? 'optimize-btn-loading' : ''}}" bindtap="handleOptimizePrompt">
-          <text class="optimize-btn-text">{{optimizing ? '✨ 正在润色提示词...' : '✨ AI 帮我润色提示词'}}</text>
+          <text class="optimize-btn-text">{{optimizing ? '正在润色提示词...' : 'AI 帮我润色提示词'}}</text>
         </view>
       </view>
 
       <view wx:if="{{optimizedPrompt}}" class="optimized-box">
         <view class="optimized-head">
-          <text class="optimized-title">✨ AI 优化后的提示词</text>
+          <view class="optimized-title emoji-line"><image class="emoji-icon" src="/assets/icons/2728.png" mode="aspectFit" /><text class="emoji-line-text">AI 优化后的提示词</text></view>
           <text class="optimized-badge">更懂画</text>
         </view>
         <text class="optimized-text">{{optimizedPrompt}}</text>
@@ -98,7 +98,7 @@
     <!-- 画面比例 -->
     <view class="panel">
       <view class="panel-head">
-        <text class="panel-title">📐 画面比例</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f4d0.png" mode="aspectFit" /><text class="emoji-line-text">画面比例</text></view>
         <text class="panel-hint">{{ratios[ratioIndex].label}} · {{ratios[ratioIndex].sub}}</text>
       </view>
       <view class="ratio-grid">
@@ -118,7 +118,7 @@
     <!-- 清晰度 -->
     <view class="panel">
       <view class="panel-head">
-        <text class="panel-title">🔍 清晰度</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f50d.png" mode="aspectFit" /><text class="emoji-line-text">清晰度</text></view>
         <text class="panel-hint">2K 更清晰，适合打印</text>
       </view>
       <view class="size-row">
@@ -137,7 +137,7 @@
     <!-- 生成按钮 -->
     <view class="generate-wrap">
       <view class="generate-btn {{generating ? 'generate-btn-loading' : ''}}" bindtap="handleGenerate">
-        <text class="generate-btn-icon">{{generating ? '🎨' : '🪄'}}</text>
+        <image class="generate-btn-icon emoji-icon" src="{{generating ? '/assets/icons/1f3a8.png' : '/assets/icons/1fa84.png'}}" mode="aspectFit" />
         <text class="generate-btn-text">{{generating ? '正在画画...' : (mode === 'image' ? '开始图生图' : '开始文生图')}}</text>
       </view>
       <text class="generate-tip">AI 生成一张插画大约需要 10-30 秒</text>
@@ -155,14 +155,14 @@
 
     <!-- 错误 -->
     <view wx:if="{{errorMessage}}" class="error-panel">
-      <text class="error-icon">😢</text>
+      <image class="error-icon emoji-icon" src="/assets/icons/1f622.png" mode="aspectFit" />
       <text class="error-text">{{errorMessage}}</text>
     </view>
 
     <!-- 结果 -->
     <view wx:if="{{resultImages.length > 0}}" class="result-panel">
       <view class="result-head">
-        <text class="result-title">🎉 画好啦</text>
+        <view class="result-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f389.png" mode="aspectFit" /><text class="emoji-line-text">画好啦</text></view>
         <text class="result-clear" bindtap="handleClearResult">再画一张</text>
       </view>
 
@@ -172,8 +172,8 @@
       </view>
 
       <view class="result-actions">
-        <view class="result-btn result-btn-ghost" bindtap="handleGenerate">🔁 再生成一张</view>
-        <view class="result-btn result-btn-primary" bindtap="handleSaveResult">⬇️ 保存到相册</view>
+        <view class="result-btn result-btn-ghost emoji-line" bindtap="handleGenerate"><image class="emoji-icon" src="/assets/icons/1f501.png" mode="aspectFit" /><text class="emoji-line-text">再生成一张</text></view>
+        <view class="result-btn result-btn-primary emoji-line" bindtap="handleSaveResult"><image class="emoji-icon" src="/assets/icons/2b07.png" mode="aspectFit" /><text class="emoji-line-text">保存到相册</text></view>
       </view>
 
       <text wx:if="{{savedTip}}" class="saved-tip">{{savedTip}}</text>

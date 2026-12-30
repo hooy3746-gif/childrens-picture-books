@@ -21,7 +21,7 @@
     
     <!-- 空状态 -->
     <view wx:elif="{{books.length === 0}}" class="empty-state">
-      <text class="empty-icon">📖</text>
+      <image class="empty-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
       <text class="empty-text">暂无绘本，去创作一本吧！</text>
     </view>
     
@@ -31,7 +31,7 @@
         
         <!-- Q版绘本标识 -->
         <view class="story-badge story-badge-picture-book">
-          <text class="badge-icon">🎨</text>
+          <image class="badge-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
           <text class="badge-label">Q版绘本</text>
         </view>
         
@@ -43,7 +43,7 @@
         <!-- 故事封面 -->
         <view class="story-cover">
           <image wx:if="{{item.cover_url && !item._imageError}}" class="story-cover-image" src="{{item.cover_url}}" mode="aspectFill" binderror="onImageError" data-index="{{index}}" />
-          <text wx:else class="story-cover-placeholder">📖</text>
+          <image wx:else class="story-cover-placeholder emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
         </view>
         
         <!-- 故事信息 -->
@@ -58,7 +58,7 @@
             </view>
           </view>
           <view class="story-meta">
-            <text class="meta-icon">🕐</text>
+            <image class="meta-icon emoji-icon" src="/assets/icons/1f550.png" mode="aspectFit" />
             <text class="meta-text">{{item.pages ? item.pages.length : 5}}页</text>
           </view>
         </view>

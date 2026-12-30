@@ -206,19 +206,19 @@ function withTimeout(fn, timeout, operation) {
   return new Promise(function(resolve, reject) {
     var timeoutId = setTimeout(function() {
       var errMsg = operation + ' 超时 (' + timeout + 'ms)';
-      console.error('[db-service] ❌ ' + errMsg);
+      console.error('[db-service]  ' + errMsg);
       reject(new Error(errMsg));
     }, timeout);
 
     fn().then(function(result) {
       clearTimeout(timeoutId);
       var duration = Date.now() - startTime;
-      console.log('[db-service] ✅ ' + operation + ' 完成 (' + duration + 'ms)');
+      console.log('[db-service]  ' + operation + ' 完成 (' + duration + 'ms)');
       resolve(result);
     }).catch(function(err) {
       clearTimeout(timeoutId);
       var duration = Date.now() - startTime;
-      console.error('[db-service] ❌ ' + operation + ' 失败 (' + duration + 'ms):', err);
+      console.error('[db-service]  ' + operation + ' 失败 (' + duration + 'ms):', err);
       reject(err);
     });
   });
@@ -239,7 +239,7 @@ function callCloudFunction(name, data, timeout) {
   return new Promise(function(resolve, reject) {
     var timeoutId = setTimeout(function() {
       var errMsg = '云函数 ' + name + ' 超时 (' + timeout + 'ms)';
-      console.error('[云函数] ❌ ' + errMsg);
+      console.error('[云函数]  ' + errMsg);
       reject(new Error(errMsg));
     }, timeout);
 
@@ -249,13 +249,13 @@ function callCloudFunction(name, data, timeout) {
       success: function(res) {
         clearTimeout(timeoutId);
         var duration = Date.now() - startTime;
-        console.log('[云函数] ✅ ' + name + ' 完成 (' + duration + 'ms)', res.result);
+        console.log('[云函数]  ' + name + ' 完成 (' + duration + 'ms)', res.result);
         resolve(res);
       },
       fail: function(err) {
         clearTimeout(timeoutId);
         var duration = Date.now() - startTime;
-        console.error('[云函数] ❌ ' + name + ' 失败 (' + duration + 'ms):', err);
+        console.error('[云函数]  ' + name + ' 失败 (' + duration + 'ms):', err);
         reject(err);
       }
     });
@@ -340,7 +340,7 @@ function updateProfile(userId, updates, callback) {
     
   } catch (e) {
     console.error('========================================');
-    console.error('[db-service] ❌ updateProfile 异常:', e);
+    console.error('[db-service]  updateProfile 异常:', e);
     console.error('[db-service] 错误详情:', e.message || e);
     console.error('========================================');
     callback(e, false);
@@ -351,7 +351,7 @@ function updateProfile(userId, updates, callback) {
 function tryUpdateInUsersCollection(db, userId, updates, callback) {
   db.collection('users').where({ id: userId }).get().then(function(userRes) {
     if (userRes.data && userRes.data.length > 0) {
-      console.log('[db-service] ✅ 在 users 集合中找到记录，准备更新');
+      console.log('[db-service]  在 users 集合中找到记录，准备更新');
       console.log('[db-service] 记录 _id:', userRes.data[0]._id);
       console.log('[db-service] 原始记录数据:', JSON.stringify(userRes.data[0]));
       const recordId = userRes.data[0]._id;
@@ -384,43 +384,43 @@ function tryUpdateInUsersCollection(db, userId, updates, callback) {
           if (updatedCount > 0 || isVerified) {
             console.log('========================================');
             if (updatedCount > 0) {
-              console.log('[db-service] ✅✅✅ users 集合更新成功！(stats.updated > 0)');
+              console.log('[db-service]  users 集合更新成功！(stats.updated > 0)');
             } else {
-              console.log('[db-service] ✅✅✅ users 集合更新操作成功！(数据验证通过)');
+              console.log('[db-service]  users 集合更新操作成功！(数据验证通过)');
             }
             console.log('[db-service] 云数据库已同步更新');
             console.log('========================================');
             callback(null, true);
           } else {
             console.error('========================================');
-            console.error('[db-service] ❌❌ users 集合更新未生效！');
+            console.error('[db-service]  users 集合更新未生效！');
             console.error('========================================');
             callback(new Error('users 集合更新未生效'), false);
           }
         }).catch(function(verifyErr) {
-          console.error('[db-service] ❌ 验证读取失败:', verifyErr);
+          console.error('[db-service]  验证读取失败:', verifyErr);
           if (updatedCount > 0) {
             console.log('========================================');
-            console.log('[db-service] ✅✅✅ users 集合更新成功！');
+            console.log('[db-service]  users 集合更新成功！');
             console.log('========================================');
             callback(null, true);
           } else {
             console.error('========================================');
-            console.error('[db-service] ❌❌ users 集合更新未生效！');
+            console.error('[db-service]  users 集合更新未生效！');
             console.error('========================================');
             callback(new Error('users 集合更新未生效'), false);
           }
         });
       }).catch(function(userErr) {
         console.error('========================================');
-        console.error('[db-service] ❌❌ users 集合更新失败:', userErr);
+        console.error('[db-service]  users 集合更新失败:', userErr);
         console.error('[db-service] 错误详情:', userErr.errMsg || userErr.message);
         console.error('========================================');
         callback(userErr, false);
       });
     } else {
       // users 集合也没有，新增
-      console.log('[db-service] ⚠️ users 集合也无记录，准备新增到 profiles');
+      console.log('[db-service]  users 集合也无记录，准备新增到 profiles');
       var newData = {
         id: userId,
         ...updates,
@@ -431,7 +431,7 @@ function tryUpdateInUsersCollection(db, userId, updates, callback) {
         data: newData
       }).then(function(addRes) {
         console.log('========================================');
-        console.log('[db-service] ✅✅✅ profiles 新增成功！');
+        console.log('[db-service]  profiles 新增成功！');
         console.log('[db-service] 新增记录 _id:', addRes._id);
         
         // ========== 新增后验证 ==========
@@ -442,13 +442,13 @@ function tryUpdateInUsersCollection(db, userId, updates, callback) {
           console.log('========================================');
           callback(null, true);
         }).catch(function(verifyErr) {
-          console.warn('[db-service] ⚠️ 验证读取失败，但新增操作已成功');
+          console.warn('[db-service]  验证读取失败，但新增操作已成功');
           console.log('========================================');
           callback(null, true);
         });
       }).catch(function(addErr) {
         console.error('========================================');
-        console.error('[db-service] ❌❌ profiles 新增失败:', addErr);
+        console.error('[db-service]  profiles 新增失败:', addErr);
         console.error('[db-service] 错误详情:', addErr.errMsg || addErr.message);
         console.error('========================================');
         callback(addErr, false);
@@ -456,7 +456,7 @@ function tryUpdateInUsersCollection(db, userId, updates, callback) {
     }
   }).catch(function(queryErr) {
     console.error('========================================');
-    console.error('[db-service] ❌ 查询 users 集合失败:', queryErr);
+    console.error('[db-service]  查询 users 集合失败:', queryErr);
     console.error('========================================');
     callback(queryErr, false);
   });
@@ -469,14 +469,14 @@ function tryAddInUsersCollection(db, userId, newData, callback) {
     data: newData
   }).then(function(userAddRes) {
     console.log('========================================');
-    console.log('[db-service] ✅✅✅ users 新增成功！');
+    console.log('[db-service]  users 新增成功！');
     console.log('[db-service] 新增记录 _id:', userAddRes._id);
     console.log('[db-service] 云数据库已同步更新');
     console.log('========================================');
     callback(null, true);
   }).catch(function(userAddErr) {
     console.error('========================================');
-    console.error('[db-service] ❌❌ users 新增失败:', userAddErr);
+    console.error('[db-service]  users 新增失败:', userAddErr);
     console.error('[db-service] 错误详情:', userAddErr.errMsg || userAddErr.message);
     console.error('========================================');
     callback(userAddErr, false);
@@ -837,10 +837,10 @@ function savePictureBook(userId, bookData, callback) {
     db.collection('picture_books').add({
       data: dataToSave
     }).then(function(res) {
-      console.log('[db-service] ✅ 绘本保存到云数据库成功:', res);
+      console.log('[db-service]  绘本保存到云数据库成功:', res);
       callback(null, { success: true, id: bookId, _id: res._id });
     }).catch(function(err) {
-      console.error('[db-service] ❌ 云数据库保存失败:', err);
+      console.error('[db-service]  云数据库保存失败:', err);
       callback(new Error('保存失败：' + (err.errMsg || '未知错误')), null);
     });
   } catch (e) {
@@ -895,7 +895,7 @@ async function deletePictureBook(bookId) {
       id: bookId
     }).remove();
     
-    console.log('[db-service] ✅ 从云数据库删除绘本成功');
+    console.log('[db-service]  从云数据库删除绘本成功');
     return res;
   } catch (err) {
     console.error('[db-service] 云数据库删除失败:', err);
@@ -960,7 +960,7 @@ async function updatePictureBookVideo(bookId, videoData) {
   };
 
   var res = await db.collection('picture_books').where({ id: bookId }).update({ data: updateData });
-  console.log('[db-service] ✅ 绘本视频信息保存成功');
+  console.log('[db-service]  绘本视频信息保存成功');
   return res;
 }
 
@@ -1296,13 +1296,13 @@ function saveAIStory(storyData, callback, retryCount) {
       db.collection('ai_generated_stories').add({
         data: dataToSave
       }).then(function(res) {
-        console.log('[db-service] ✅ AI故事保存到ai_generated_stories成功');
+        console.log('[db-service]  AI故事保存到ai_generated_stories成功');
         
         // 同时保存到stories集合
         db.collection('stories').add({
           data: dataToSave
         }).then(function(storyRes) {
-          console.log('[db-service] ✅ AI故事保存到stories成功');
+          console.log('[db-service]  AI故事保存到stories成功');
           callback(null, { 
             success: true, 
             id: storyId, 
@@ -1321,7 +1321,7 @@ function saveAIStory(storyData, callback, retryCount) {
           });
         });
       }).catch(function(err) {
-        console.error('[db-service] ❌ 保存AI故事失败:', err);
+        console.error('[db-service]  保存AI故事失败:', err);
         
         // 重试逻辑
         if (currentRetry < maxRetries) {
@@ -1329,7 +1329,7 @@ function saveAIStory(storyData, callback, retryCount) {
           console.log('[db-service] 准备重试保存AI故事，第', currentRetry, '次');
           setTimeout(trySave, 1000); // 1秒后重试
         } else {
-          console.error('[db-service] ❌ 已达最大重试次数，保存失败');
+          console.error('[db-service]  已达最大重试次数，保存失败');
           callback(new Error('保存失败：' + (err.errMsg || '未知错误') + '（已尝试' + (maxRetries + 1) + '次）'), null);
         }
       });
@@ -1399,7 +1399,7 @@ function updateUserInfo(userId, updates, callback) {
       avatarUrl: updates.avatarUrl
     }, 20000).then(function(res) {
       if (res.result && res.result.success) {
-        console.log('[db-service] ✅ 用户信息更新成功:', res.result)
+        console.log('[db-service]  用户信息更新成功:', res.result)
         
         // 同时更新本地缓存
         var loginState = wx.getStorageSync('login_state')
@@ -1419,11 +1419,11 @@ function updateUserInfo(userId, updates, callback) {
         callback(null, res.result)
       } else {
         var errorMsg = res.result && res.result.error ? res.result.error : '未知错误'
-        console.error('[db-service] ❌ 用户信息更新失败:', errorMsg)
+        console.error('[db-service]  用户信息更新失败:', errorMsg)
         callback(new Error(errorMsg), null)
       }
     }).catch(function(err) {
-      console.error('[db-service] ❌ 云函数调用失败:', err)
+      console.error('[db-service]  云函数调用失败:', err)
       callback(err, null)
     })
   } catch (e) {

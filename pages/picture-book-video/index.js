@@ -414,7 +414,7 @@ Page({
     that.setData({ generating: false, clips: clips, currentClip: 0, doneCount: clips.length })
 
     if (clips.length > 0) {
-      wx.showToast({ title: '视频生成完成 🎉', icon: 'success' })
+      wx.showToast({ title: '视频生成完成 ', icon: 'success' })
       that.playFrom(0)
       that.saveVideoToBook(clips)
       if (failedCount > 0) {
@@ -464,7 +464,7 @@ Page({
       video_aspect_ratio: that.data.aspectRatioOptions[that.data.aspectRatioIndex] || '16:9',
       video_updated_at: new Date()
     }).then(function() {
-      that.setData({ savedTip: '已保存到绘本，可在绘本详情里随时回看 🎬' })
+      that.setData({ savedTip: '已保存到绘本，可在绘本详情里随时回看 ' })
     }).catch(function(error) {
       console.warn('[绘本视频] 保存到绘本失败:', error)
       that.setData({ savedTip: '视频已生成，但保存到绘本失败，可截图保留链接' })

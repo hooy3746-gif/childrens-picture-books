@@ -1,8 +1,8 @@
 <!-- 每日签到：动态效果 + 儿童绘本高级主题 -->
 <view class="checkin-page">
   <!-- 背景装饰 -->
-  <view class="deco deco-cloud cloud-1">☁️</view>
-  <view class="deco deco-cloud cloud-2">☁️</view>
+  <image class="deco deco-cloud cloud-1 emoji-icon" src="/assets/icons/2601.png" mode="aspectFit" />
+  <image class="deco deco-cloud cloud-2 emoji-icon" src="/assets/icons/2601.png" mode="aspectFit" />
   <view class="deco deco-star star-1">✦</view>
   <view class="deco deco-star star-2">✧</view>
   <view class="deco deco-star star-3">✦</view>
@@ -27,7 +27,7 @@
     <!-- 未登录 -->
     <view wx:if="{{!loading && !isLoggedIn}}" class="login-card">
       <view class="login-badge">
-        <text class="login-emoji">🔑</text>
+        <image class="login-emoji emoji-icon" src="/assets/icons/1f511.png" mode="aspectFit" />
       </view>
       <text class="login-title">登录后就可以签到啦</text>
       <text class="login-desc">签到记录会跟着账号保存，换设备也不会丢</text>
@@ -40,7 +40,7 @@
       <!-- 连续签到 -->
       <view class="streak-banner {{streakBump ? 'streak-bump' : ''}}">
         <view class="streak-flame-wrap">
-          <text class="streak-flame">🔥</text>
+          <image class="streak-flame emoji-icon" src="/assets/icons/1f525.png" mode="aspectFit" />
         </view>
         <view class="streak-main">
           <text class="streak-label">连续签到</text>
@@ -58,7 +58,7 @@
       <!-- 本周日历 -->
       <view class="week-card">
         <view class="card-head">
-          <text class="card-title">📅 本周签到</text>
+          <view class="card-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f4c5.png" mode="aspectFit" /><text class="emoji-line-text">本周签到</text></view>
           <text class="card-sub">周一到周日</text>
         </view>
         <view class="week-row">
@@ -87,20 +87,20 @@
             <text class="action-sub">{{checkedToday ? '明天再来，连续签到更厉害～' : '点一下，点亮今天的成长星星'}}</text>
           </view>
           <view class="action-reward">
-            <text class="action-reward-emoji">🌿</text>
+            <image class="action-reward-emoji emoji-icon" src="/assets/icons/1f33f.png" mode="aspectFit" />
             <text class="action-reward-text">+{{rewardLeaves}}</text>
           </view>
         </view>
 
         <view class="checkin-btn {{checkedToday ? 'checkin-btn-done' : ''}} {{checking ? 'checkin-btn-loading' : ''}}" bindtap="handleCheckIn">
-          <text class="checkin-btn-icon">{{checkedToday ? '✅' : (checking ? '⏳' : '✨')}}</text>
+          <image class="checkin-btn-icon emoji-icon" src="{{checkedToday ? '/assets/icons/2705.png' : (checking ? '/assets/icons/23f3.png' : '/assets/icons/2728.png')}}" mode="aspectFit" />
           <text class="checkin-btn-text">{{checkedToday ? '今日已签到' : (checking ? '签到中...' : '立即签到')}}</text>
         </view>
       </view>
 
       <!-- 小贴士 -->
       <view class="tips-card">
-        <text class="tips-title">🌟 签到小贴士</text>
+        <view class="tips-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f31f.png" mode="aspectFit" /><text class="emoji-line-text">签到小贴士</text></view>
         <text class="tips-line">• 每天签到一次，连续签到天数会 +1</text>
         <text class="tips-line">• 断签后连续天数会重新计算，最长记录会一直保留</text>
         <text class="tips-line">• 每次签到可领取 {{rewardLeaves}} 片绿叶，攒起来种小树吧</text>
@@ -114,12 +114,12 @@
   <view wx:if="{{showSuccess}}" class="success-mask">
     <view class="success-card">
       <view class="success-ring">
-        <text class="success-emoji">🎉</text>
+        <image class="success-emoji emoji-icon" src="/assets/icons/1f389.png" mode="aspectFit" />
       </view>
       <text class="success-title">签到成功！</text>
       <text class="success-sub">已连续签到 {{currentStreak}} 天</text>
       <view class="success-reward">
-        <text class="success-reward-emoji">🌿</text>
+        <image class="success-reward-emoji emoji-icon" src="/assets/icons/1f33f.png" mode="aspectFit" />
         <text class="success-reward-text">+{{rewardLeaves}} 片绿叶</text>
       </view>
     </view>

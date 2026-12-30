@@ -31,9 +31,9 @@ Page({
     ageGroups: ['1-3 岁', '4-6 岁', '7-9 岁', '10-12 岁'],
     languages: ['中文', '英文', '双语'],
     storyTypes: [
-      { value: 'featured', label: '精选故事', icon: '⭐' },
-      { value: 'interactive', label: '互动故事', icon: '🎮' },
-      { value: 'user_generated', label: 'Q 版形象故事', icon: '🎨' }
+      { value: 'featured', label: '精选故事', icon: '/assets/icons/2b50.png' },
+      { value: 'interactive', label: '互动故事', icon: '/assets/icons/1f3ae.png' },
+      { value: 'user_generated', label: 'Q 版形象故事', icon: '/assets/icons/1f3a8.png' }
     ]
   },
 

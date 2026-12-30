@@ -53,15 +53,15 @@ async function createCollection(name) {
     const exists = collections.data.some(c => c.name === name)
     
     if (exists) {
-      console.log(`✅ 集合 [${name}] 已存在`)
+      console.log(` 集合 [${name}] 已存在`)
       return true
     }
     
     await db.createCollection(name)
-    console.log(`✅ 集合 [${name}] 创建成功`)
+    console.log(` 集合 [${name}] 创建成功`)
     return true
   } catch (error) {
-    console.error(`❌ 创建集合 [${name}] 失败:`, error)
+    console.error(` 创建集合 [${name}] 失败:`, error)
     return false
   }
 }
@@ -73,7 +73,7 @@ async function importStories() {
     const storiesPath = path.join(__dirname, '../import-data/stories-with-stable-images.json')
     
     if (!fs.existsSync(storiesPath)) {
-      console.log('⚠️  故事数据文件不存在，跳过导入')
+      console.log('  故事数据文件不存在，跳过导入')
       return
     }
     
@@ -108,9 +108,9 @@ async function importStories() {
       }
     }
     
-    console.log(`✅ 故事导入完成：成功 ${successCount} 个，失败 ${failCount} 个`)
+    console.log(` 故事导入完成：成功 ${successCount} 个，失败 ${failCount} 个`)
   } catch (error) {
-    console.error('❌ 导入故事数据失败:', error)
+    console.error(' 导入故事数据失败:', error)
   }
 }
 
@@ -124,50 +124,50 @@ async function createIndexes() {
       fields: { wechat_openid: 1 },
       unique: true
     })
-    console.log('✅ users.wechat_openid 索引创建成功')
+    console.log(' users.wechat_openid 索引创建成功')
     
     console.log('\n创建 stories 集合索引...')
     await db.collection('stories').createIndex({
       name: 'created_at_index',
       fields: { created_at: -1 }
     })
-    console.log('✅ stories.created_at 索引创建成功')
+    console.log(' stories.created_at 索引创建成功')
     
     await db.collection('stories').createIndex({
       name: 'story_type_index',
       fields: { story_type: 1 }
     })
-    console.log('✅ stories.story_type 索引创建成功')
+    console.log(' stories.story_type 索引创建成功')
 
     console.log('\n创建 ai_image_assets 集合索引...')
     await db.collection('ai_image_assets').createIndex({
       name: 'user_id_index',
       fields: { user_id: 1, created_at: -1 }
     })
-    console.log('✅ ai_image_assets.user_id 索引创建成功')
+    console.log(' ai_image_assets.user_id 索引创建成功')
 
     await db.collection('ai_image_assets').createIndex({
       name: 'file_id_index',
       fields: { file_id: 1 }
     })
-    console.log('✅ ai_image_assets.file_id 索引创建成功')
+    console.log(' ai_image_assets.file_id 索引创建成功')
 
     console.log('\n创建 ai_image_jobs 集合索引...')
     await db.collection('ai_image_jobs').createIndex({
       name: 'job_id_index',
       fields: { id: 1 }
     })
-    console.log('✅ ai_image_jobs.id 索引创建成功')
+    console.log(' ai_image_jobs.id 索引创建成功')
 
     await db.collection('ai_image_jobs').createIndex({
       name: 'job_status_index',
       fields: { status: 1, created_at: -1 }
     })
-    console.log('✅ ai_image_jobs.status 索引创建成功')
+    console.log(' ai_image_jobs.status 索引创建成功')
     
     console.log('\n===== 索引创建完成 =====')
   } catch (error) {
-    console.log('⚠️  索引创建可能已存在或失败:', error.message)
+    console.log('  索引创建可能已存在或失败:', error.message)
   }
 }
 

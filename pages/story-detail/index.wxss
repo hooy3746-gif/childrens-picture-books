@@ -20,7 +20,7 @@
   width: 80rpx;
   height: 80rpx;
   border: 6rpx solid #f0f0f0;
-  border-top-color: #FF9800;
+  border-top-color: #c97b4b;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -109,7 +109,7 @@
 .segment-title {
   font-size: 36rpx;
   font-weight: bold;
-  color: #FF9800;
+  color: #c97b4b;
 }
 
 /* 页面标题 */
@@ -121,7 +121,7 @@
 .page-title {
   font-size: 32rpx;
   font-weight: 600;
-  color: #FF9800;
+  color: #c97b4b;
 }
 
 /* 故事文本 */
@@ -145,7 +145,7 @@
   border-radius: 20rpx;
   padding: 24rpx;
   margin: 20rpx 0;
-  border: 2rpx solid #D8B4FE;
+  border: 2rpx solid #c7b8e4;
 }
 
 .image-desc-header {
@@ -162,12 +162,12 @@
 .image-desc-title {
   font-size: 28rpx;
   font-weight: bold;
-  color: #8B5CF6;
+  color: #8a79b8;
 }
 
 .image-desc-text {
   font-size: 28rpx;
-  color: #7C3AED;
+  color: #7a6aa6;
   line-height: 1.6;
   display: block;
 }
@@ -277,7 +277,7 @@
   top: 0;
   left: 0;
   height: 100%;
-  background: linear-gradient(90deg, #FFD54F 0%, #FFC107 50%, #FFB300 100%);
+  background: linear-gradient(90deg, #d9a05f 0%, #d9a05f 50%, #c97b4b 100%);
   border-radius: 6rpx;
   box-shadow: 
     0 0 16rpx rgba(255, 193, 7, 0.5),
@@ -308,7 +308,7 @@
   transform: translate(-50%, -50%);
   width: 14rpx;
   height: 14rpx;
-  background: linear-gradient(145deg, #FFC107, #FFA000);
+  background: linear-gradient(145deg, #d9a05f, #c97b4b);
   border-radius: 50%;
   box-shadow: 0 0 8rpx rgba(255, 193, 7, 0.6);
 }
@@ -359,7 +359,7 @@
   width: 144rpx;
   height: 144rpx;
   border-radius: 50%;
-  background: linear-gradient(145deg, #FFD54F 0%, #FFC107 30%, #FFB300 70%, #FFA000 100%);
+  background: linear-gradient(145deg, #d9a05f 0%, #d9a05f 30%, #c97b4b 70%, #c97b4b 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -449,7 +449,7 @@
 }
 
 .mode-toggle-btn {
-  background: linear-gradient(135deg, #FF9800, #FFB74D);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
   padding: 20rpx 48rpx;
   border-radius: 50rpx;
   box-shadow: 0 6rpx 20rpx rgba(255, 152, 0, 0.3);
@@ -499,7 +499,7 @@
 
 .control-icon {
   font-size: 32rpx;
-  color: #FF9800;
+  color: #c97b4b;
   font-weight: bold;
 }
 
@@ -557,7 +557,7 @@
   align-items: center;
   justify-content: center;
   gap: 15rpx;
-  background: linear-gradient(135deg, #8B5CF6, #A855F7);
+  background: linear-gradient(135deg, #8a79b8, #8a79b8);
   color: white;
   border: none;
   padding: 28rpx;
@@ -593,7 +593,7 @@
   align-items: center;
   justify-content: center;
   gap: 15rpx;
-  background: linear-gradient(135deg, #FF9800, #FFB74D);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
   color: white;
   border: none;
   padding: 28rpx;
@@ -680,14 +680,14 @@
 
 .voice-selector-current {
   font-size: 28rpx;
-  color: #FF9800;
+  color: #c97b4b;
   font-weight: bold;
   margin-left: 16rpx;
   flex: 1;
 }
 
 .voice-selector-arrow {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: #999;
   transition: transform 0.3s;
 }
@@ -748,7 +748,7 @@
 
 .voice-item-check {
   font-size: 32rpx;
-  color: #FF9800;
+  color: #c97b4b;
   font-weight: bold;
   flex-shrink: 0;
   margin-left: 12rpx;

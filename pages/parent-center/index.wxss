@@ -234,7 +234,7 @@
 
 .unsupported-tip {
   font-size: 24rpx;
-  color: #FF9800;
+  color: #c97b4b;
   text-align: center;
   padding: 16rpx 32rpx;
   background: #fff8e1;
@@ -478,7 +478,7 @@
 }
 
 .btn-delete {
-  background: #ff4444;
+  background: #c0503c;
   color: white;
 }
 
@@ -1017,7 +1017,7 @@
   width: 24rpx;
   height: 24rpx;
   border-radius: 50%;
-  background: #ff4444;
+  background: #c0503c;
   margin-right: 16rpx;
   animation: pulse 1s ease-in-out infinite;
 }
@@ -1029,18 +1029,18 @@
 
 .record-status-text {
   font-size: 28rpx;
-  color: #ff4444;
+  color: #c0503c;
   font-weight: 600;
 }
 
 .btn-recording {
-  background: #ff4444 !important;
+  background: #c0503c !important;
 }
 
 .btn-clone-test {
   background: hsl(200, 80%, 50%) !important;
   color: white !important;
-  font-size: 22rpx !important;
+  font-size: 24rpx !important;
   padding: 8rpx 16rpx !important;
 }
 
@@ -1285,9 +1285,9 @@
   margin-left: 12rpx;
   padding: 4rpx 14rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  background: linear-gradient(135deg, #9e90c4, #c97a8e);
   color: #ffffff;
-  font-size: 20rpx;
+  font-size: 24rpx;
   font-weight: 700;
 }
 
@@ -1318,7 +1318,7 @@
 }
 
 .design-preset-active {
-  background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+  background: linear-gradient(135deg, #9e90c4 0%, #c97a8e 100%);
   border-color: transparent;
   box-shadow: 0 8rpx 20rpx rgba(167, 139, 250, 0.35);
 }
@@ -1374,12 +1374,12 @@
   flex: 1;
   padding: 22rpx 0;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+  background: linear-gradient(135deg, #9e90c4 0%, #c97a8e 100%);
   box-shadow: 0 10rpx 26rpx rgba(167, 139, 250, 0.35);
 }
 
 .btn-design-save {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  background: linear-gradient(135deg, #7db79c 0%, #5e9c7f 100%);
   box-shadow: 0 10rpx 26rpx rgba(16, 185, 129, 0.3);
 }
 
@@ -1416,7 +1416,7 @@
 
 .design-result-play {
   font-size: 30rpx;
-  color: #7c3aed;
+  color: #7a6aa6;
   margin-right: 12rpx;
 }
 
@@ -1429,7 +1429,7 @@
 .design-result-desc {
   display: block;
   margin-top: 12rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.6;
   color: #9b8bb5;
 }

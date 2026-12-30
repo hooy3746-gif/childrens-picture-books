@@ -183,7 +183,7 @@
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #F59E0B, #FCD34D);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -216,7 +216,7 @@
 
 .offline-text {
   font-size: 26rpx;
-  color: #10B981;
+  color: #5e9c7f;
 }
 
 .card-base {
@@ -287,17 +287,17 @@
 }
 
 .ai-story-card {
-  background: linear-gradient(135deg, #F59E0B, #FCD34D);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
   box-shadow: 0 16rpx 48rpx rgba(245, 158, 11, 0.25);
 }
 
 .picture-book-card {
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  background: linear-gradient(135deg, #c97a8e, #8a79b8);
   box-shadow: 0 16rpx 48rpx rgba(236, 72, 153, 0.3);
 }
 
 .ai-chat-card {
-  background: linear-gradient(135deg, #10B981, #34D399);
+  background: linear-gradient(135deg, #5e9c7f, #7db79c);
   box-shadow: 0 16rpx 48rpx rgba(16, 185, 129, 0.3);
 }
 
@@ -316,13 +316,13 @@
 }
 
 .badge-text {
-  font-size: 20rpx;
+  font-size: 24rpx;
   font-weight: bold;
   color: #ffffff;
 }
 
 .cloud-card {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #7d82bb, #8a79b8);
   box-shadow: 0 16rpx 48rpx rgba(102, 126, 234, 0.3);
 }
 
@@ -361,7 +361,7 @@
 .growth-center-inner {
   border-radius: 32rpx;
   padding: 40rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #7d82bb 0%, #8a79b8 100%);
   box-shadow: 0 16rpx 48rpx rgba(102, 126, 234, 0.3);
 }
 
@@ -432,7 +432,7 @@
 }
 
 .growth-btn-desc {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.7);
   text-align: center;
   display: block;
@@ -489,8 +489,8 @@
 }
 
 .filter-tag-active {
-  background: #F59E0B;
-  border-color: #F59E0B;
+  background: #c97b4b;
+  border-color: #c97b4b;
 }
 
 .filter-tag-default {
@@ -593,7 +593,7 @@
 }
 
 .story-badge-interactive {
-  background: #F59E0B;
+  background: #c97b4b;
 }
 
 .story-badge-featured {
@@ -601,7 +601,7 @@
 }
 
 .story-badge-picture-book {
-  background: linear-gradient(135deg, #FF9800, #FFB74D);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
 }
 
 .badge-icon {
@@ -609,7 +609,7 @@
 }
 
 .badge-label {
-  font-size: 20rpx;
+  font-size: 24rpx;
   font-weight: bold;
   color: #ffffff;
 }
@@ -672,16 +672,16 @@
 }
 
 .story-tag-text {
-  font-size: 20rpx;
+  font-size: 24rpx;
   font-weight: 500;
 }
 
 .story-tag-primary .story-tag-text {
-  color: #F59E0B;
+  color: #c97b4b;
 }
 
 .story-tag-secondary .story-tag-text {
-  color: #10B981;
+  color: #5e9c7f;
 }
 
 .story-meta {
@@ -733,13 +733,13 @@
 
 .section-more-text {
   font-size: 26rpx;
-  color: #F59E0B;
+  color: #c97b4b;
   font-weight: 500;
 }
 
 .section-more-arrow {
   font-size: 32rpx;
-  color: #F59E0B;
+  color: #c97b4b;
   font-weight: bold;
 }
 
@@ -801,7 +801,7 @@
 }
 
 .picture-book-child {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #9CA3AF;
   display: block;
   overflow: hidden;
@@ -826,7 +826,7 @@
 }
 
 .go-to-my-books-card .card-arrow {
-  color: #F59E0B;
+  color: #c97b4b;
 }
 
 /* iPad 平板设备响应式样式 */
@@ -1084,7 +1084,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ffd166, #ff9a76);
+  background: linear-gradient(135deg, #d9a05f, #c9785a);
   box-shadow: 0 10rpx 24rpx rgba(255, 140, 90, 0.36);
   margin-right: 20rpx;
   flex-shrink: 0;
@@ -1114,14 +1114,14 @@
 
 .checkin-banner-desc {
   margin-top: 6rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #b07a4e;
 }
 
 .checkin-banner-btn {
   padding: 16rpx 30rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #ff8a65, #ffb347);
+  background: linear-gradient(135deg, #c9785a, #d9a05f);
   box-shadow: 0 10rpx 24rpx rgba(255, 140, 90, 0.4);
   animation: checkinBtnPulse 2.2s ease-in-out infinite;
   flex-shrink: 0;
@@ -1150,11 +1150,11 @@
 
 /* ============ AI 创意画板 / 绘本动画视频 卡片 ============ */
 .ai-drawing-card {
-  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  background: linear-gradient(135deg, #5c86b5, #7fa4c8);
   box-shadow: 0 16rpx 48rpx rgba(59, 130, 246, 0.3);
 }
 
 .picture-book-video-card {
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  background: linear-gradient(135deg, #8a79b8, #c97a8e);
   box-shadow: 0 16rpx 48rpx rgba(139, 92, 246, 0.3);
 }

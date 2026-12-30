@@ -7,7 +7,7 @@ function updateProfile(userId, updates, callback) {
     console.log('========================================');
     var db = getDB();
     if (!db) {
-      console.error('[db-service] ❌ 云数据库未初始化');
+      console.error('[db-service]  云数据库未初始化');
       callback(new Error('云数据库未初始化'), false);
       return;
     }
@@ -17,7 +17,7 @@ function updateProfile(userId, updates, callback) {
       id: userId
     }).get().then(function(res) {
       if (res.data && res.data.length > 0) {
-        console.log('[db-service] ✅ 在 profiles 集合中找到记录，准备更新');
+        console.log('[db-service]  在 profiles 集合中找到记录，准备更新');
         console.log('[db-service] 记录 _id:', res.data[0]._id);
         // 记录存在，更新
         db.collection('profiles').doc(res.data[0]._id).update({
@@ -38,14 +38,14 @@ function updateProfile(userId, updates, callback) {
           
           if (updatedCount > 0) {
             console.log('========================================');
-            console.log('[db-service] ✅✅✅ profile 更新成功！');
+            console.log('[db-service]  profile 更新成功！');
             console.log('[db-service] 更新结果:', JSON.stringify(updateRes));
             console.log('[db-service] 云数据库已同步更新');
             console.log('========================================');
             callback(null, true);
           } else {
             console.error('========================================');
-            console.error('[db-service] ❌❌ profiles 更新未生效！');
+            console.error('[db-service]  profiles 更新未生效！');
             console.error('[db-service] stats.updated:', updatedCount);
             console.error('[db-service] 可能数据未变化或记录不存在');
             console.error('========================================');
@@ -53,7 +53,7 @@ function updateProfile(userId, updates, callback) {
           }
         }).catch(function(err) {
           console.error('========================================');
-          console.error('[db-service] ❌ 更新 profile 失败:', err);
+          console.error('[db-service]  更新 profile 失败:', err);
           console.error('[db-service] 错误信息:', err.errMsg || err.message);
           console.error('[db-service] 尝试回退到 users 集合');
           console.error('========================================');
@@ -62,7 +62,7 @@ function updateProfile(userId, updates, callback) {
         });
       } else {
         // 记录不存在，新增
-        console.log('[db-service] ⚠️ profiles 集合中未找到记录，准备新增');
+        console.log('[db-service]  profiles 集合中未找到记录，准备新增');
         var newData = {
           id: userId,
           ...updates,
@@ -73,14 +73,14 @@ function updateProfile(userId, updates, callback) {
           data: newData
         }).then(function(addRes) {
           console.log('========================================');
-          console.log('[db-service] ✅✅✅ profiles 新增成功！');
+          console.log('[db-service]  profiles 新增成功！');
           console.log('[db-service] 新增记录 _id:', addRes._id);
           console.log('[db-service] 云数据库已同步更新');
           console.log('========================================');
           callback(null, true);
         }).catch(function(addErr) {
           console.error('========================================');
-          console.error('[db-service] ❌❌ profiles 新增失败:', addErr);
+          console.error('[db-service]  profiles 新增失败:', addErr);
           console.error('[db-service] 错误详情:', addErr.errMsg || addErr.message);
           console.error('========================================');
           // 尝试 users 集合
@@ -89,7 +89,7 @@ function updateProfile(userId, updates, callback) {
       }
     }).catch(function(err) {
       console.error('========================================');
-      console.error('[db-service] ❌ 查找 profile 失败:', err);
+      console.error('[db-service]  查找 profile 失败:', err);
       console.error('[db-service] 错误详情:', err.errMsg || err.message);
       console.error('========================================');
       // profiles 集合不存在，尝试直接新增
@@ -104,14 +104,14 @@ function updateProfile(userId, updates, callback) {
         data: newData
       }).then(function(userAddRes) {
         console.log('========================================');
-        console.log('[db-service] ✅✅✅ users 新增成功！');
+        console.log('[db-service]  users 新增成功！');
         console.log('[db-service] 新增记录 _id:', userAddRes._id);
         console.log('[db-service] 云数据库已同步更新');
         console.log('========================================');
         callback(null, true);
       }).catch(function(userAddErr) {
         console.error('========================================');
-        console.error('[db-service] ❌❌ users 新增失败:', userAddErr);
+        console.error('[db-service]  users 新增失败:', userAddErr);
         console.error('[db-service] 错误详情:', userAddErr.errMsg || userAddErr.message);
         console.error('========================================');
         callback(userAddErr, false);
@@ -119,7 +119,7 @@ function updateProfile(userId, updates, callback) {
     });
   } catch (e) {
     console.error('========================================');
-    console.error('[db-service] ❌ updateProfile 异常:', e);
+    console.error('[db-service]  updateProfile 异常:', e);
     console.error('[db-service] 错误详情:', e.message || e);
     console.error('========================================');
     callback(e, false);
@@ -130,7 +130,7 @@ function updateProfile(userId, updates, callback) {
 function tryUpdateInUsersCollection(db, userId, updates, callback) {
   db.collection('users').where({ id: userId }).get().then(function(userRes) {
     if (userRes.data && userRes.data.length > 0) {
-      console.log('[db-service] ✅ 在 users 集合中找到记录，准备更新');
+      console.log('[db-service]  在 users 集合中找到记录，准备更新');
       db.collection('users').doc(userRes.data[0]._id).update({
         data: { ...updates, updated_at: new Date() }
       }).then(function(userUpdateRes) {
@@ -146,28 +146,28 @@ function tryUpdateInUsersCollection(db, userId, updates, callback) {
         
         if (updatedCount > 0) {
           console.log('========================================');
-          console.log('[db-service] ✅✅✅ users 集合更新成功！');
+          console.log('[db-service]  users 集合更新成功！');
           console.log('[db-service] 更新结果:', JSON.stringify(userUpdateRes));
           console.log('[db-service] 云数据库已同步更新');
           console.log('========================================');
           callback(null, true);
         } else {
           console.error('========================================');
-          console.error('[db-service] ❌❌ users 更新未生效！');
+          console.error('[db-service]  users 更新未生效！');
           console.error('[db-service] stats.updated:', updatedCount);
           console.error('========================================');
           callback(new Error('更新未生效：没有记录被修改'), false);
         }
       }).catch(function(userErr) {
         console.error('========================================');
-        console.error('[db-service] ❌❌ users 集合更新失败:', userErr);
+        console.error('[db-service]  users 集合更新失败:', userErr);
         console.error('[db-service] 错误详情:', userErr.errMsg || userErr.message);
         console.error('========================================');
         callback(userErr, false);
       });
     } else {
       // users 集合也没有，新增
-      console.log('[db-service] ⚠️ users 集合也无记录，准备新增到 profiles');
+      console.log('[db-service]  users 集合也无记录，准备新增到 profiles');
       var newData = {
         id: userId,
         ...updates,
@@ -178,14 +178,14 @@ function tryUpdateInUsersCollection(db, userId, updates, callback) {
         data: newData
       }).then(function(addRes) {
         console.log('========================================');
-        console.log('[db-service] ✅✅✅ profiles 新增成功！');
+        console.log('[db-service]  profiles 新增成功！');
         console.log('[db-service] 新增记录 _id:', addRes._id);
         console.log('[db-service] 云数据库已同步更新');
         console.log('========================================');
         callback(null, true);
       }).catch(function(addErr) {
         console.error('========================================');
-        console.error('[db-service] ❌❌ profiles 新增失败:', addErr);
+        console.error('[db-service]  profiles 新增失败:', addErr);
         console.error('[db-service] 错误详情:', addErr.errMsg || addErr.message);
         console.error('========================================');
         callback(addErr, false);
@@ -193,7 +193,7 @@ function tryUpdateInUsersCollection(db, userId, updates, callback) {
     }
   }).catch(function(queryErr) {
     console.error('========================================');
-    console.error('[db-service] ❌ 查询 users 集合失败:', queryErr);
+    console.error('[db-service]  查询 users 集合失败:', queryErr);
     console.error('========================================');
     callback(queryErr, false);
   });
@@ -206,14 +206,14 @@ function tryAddInUsersCollection(db, userId, newData, callback) {
     data: newData
   }).then(function(userAddRes) {
     console.log('========================================');
-    console.log('[db-service] ✅✅✅ users 新增成功！');
+    console.log('[db-service]  users 新增成功！');
     console.log('[db-service] 新增记录 _id:', userAddRes._id);
     console.log('[db-service] 云数据库已同步更新');
     console.log('========================================');
     callback(null, true);
   }).catch(function(userAddErr) {
     console.error('========================================');
-    console.error('[db-service] ❌❌ users 新增失败:', userAddErr);
+    console.error('[db-service]  users 新增失败:', userAddErr);
     console.error('[db-service] 错误详情:', userAddErr.errMsg || userAddErr.message);
     console.error('========================================');
     callback(userAddErr, false);

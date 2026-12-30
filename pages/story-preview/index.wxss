@@ -9,7 +9,7 @@
 
 .header {
   padding: 40rpx 32rpx 32rpx;
-  background: linear-gradient(135deg, #8B5CF6, #A855F7);
+  background: linear-gradient(135deg, #8a79b8, #8a79b8);
   border-radius: 0 0 40rpx 40rpx;
 }
 
@@ -57,7 +57,7 @@
 .segment-name {
   font-size: 30rpx;
   font-weight: bold;
-  color: #8B5CF6;
+  color: #8a79b8;
 }
 
 .segment-text {
@@ -72,20 +72,20 @@
   padding: 20rpx;
   background: linear-gradient(135deg, #F3E8FF, #F9F5FF);
   border-radius: 16rpx;
-  border: 2rpx solid #D8B4FE;
+  border: 2rpx solid #c7b8e4;
 }
 
 .hint-label {
   font-size: 26rpx;
   font-weight: bold;
-  color: #8B5CF6;
+  color: #8a79b8;
   display: block;
   margin-bottom: 8rpx;
 }
 
 .hint-text {
   font-size: 26rpx;
-  color: #7C3AED;
+  color: #7a6aa6;
   line-height: 1.6;
 }
 
@@ -149,6 +149,6 @@
 }
 
 .btn-save {
-  background: linear-gradient(135deg, #8B5CF6, #A855F7);
+  background: linear-gradient(135deg, #8a79b8, #8a79b8);
   color: white;
 }

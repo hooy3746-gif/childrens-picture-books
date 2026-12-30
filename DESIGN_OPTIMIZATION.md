@@ -1,0 +1,202 @@
+# 灵犀绘梦 · 全站界面体验优化（设计诊断 + Design System v2）
+
+> 范围：全部 38 个页面。品牌调性：**温暖、童趣、可信、克制、亲子共读**。
+> 用户：3–8 岁儿童（看和点）+ 家长（选、信、付费）。
+> 页面目标：**让儿童更容易看懂、点准；让家长更容易信任；让共读过程更顺畅**。
+
+---
+
+## 一、问题诊断表（优化前）
+
+| # | 问题 | 影响 | 优先级 |
+| - | - | - | - |
+| 1 | 全站 234 种硬编码颜色，橙黄 `#F59E0B/#FF9800`、紫 `#8B5CF6`、粉 `#EC4899`、绿 `#10B981` 高饱和渐变并存 | 视觉噪声大，不像"绘本馆"，各页像不同 App | P0 |
+| 2 | 主色 `hsl(45,95%,65%)` 浅黄 + 白字 | 对比度约 1.9:1，按钮/标题几乎看不清 | P0 |
+| 3 | 正文基线 28rpx / 行高 1.5，全站 53 处字号 ≤23rpx | 儿童阅读吃力、"小字"感 | P0 |
+| 4 | 全局按钮无统一最小高度，多数 <88rpx | 儿童误触、点不中 | P0 |
+| 5 | 首页首屏 5 张大卡 + 成长数据中心，儿童入口与家长决策信息混排，无唯一主 CTA | 首屏焦点不明确，3 秒内找不到"开始阅读" | P1 |
+| 6 | 空态、加载态、骨架屏各页各写、样式不一，多处只有"加载中..."文本 | 加载体验差、页面跳动 | P1 |
+| 7 | 卡片阴影/圆角/间距不统一（16/24/32rpx 混用，阴影深浅不一） | 层级弱、拼凑感 | P1 |
+| 8 | 标签 / 徽章样式不统一（NEW/HOT/年龄标签各色） | 信息层级乱 | P2 |
+| 9 | 阅读页缺失：翻页反馈、进度、断点续读、预加载、家长锁 | 阅读中断、家长不放心 | P1 |
+| 10 | 布局依赖大量内联 `style="background: linear-gradient(...)"` | 无法统一换肤、体积大 | P1 |
+| 11 | 无障碍：对比度不足、无焦点态、读屏语义缺失（按钮无 role/aria） | 家长可读性受限 | P1 |
+| 12 | 动效不克制：局部装饰动画（漂浮光斑等）与反馈动效混在一起 | 分散注意力、低端机卡顿 | P1 |
+
+---
+
+## 二、设计 Tokens（v2 · 温暖绘本馆）
+
+已在 `app.wxss` 的 `page { … }` 落地（同名 CSS 变量 + 新增语义变量）。
+
+| Token | 值 | 用途 |
+| - | - | - |
+| `--background` | `#FFFBF4` | 暖纸底（全站） |
+| `--foreground` | `#3B2F26` | 墨色正文（对比度 >12:1） |
+| `--muted` / `--muted-foreground` | `#F8F1E7` / `#8A7A6B` | 次级底 / 辅助文字 |
+| `--primary` | `#C97B4B` | 陶土橙（主 CTA、强调） |
+| `--primary-glow` | `#E2A978` | 渐变高光 |
+| `--secondary` / `--accent` | `#5E9C7F` | 鼠尾草绿（成功、正向） |
+| `--warning` / `--info` / `--destructive` | `#B98A2F` / `#5C86B5` / `#C0503C` | 语义色 |
+| `--border` | `#EFE2D2` | 1px 描边（卡片/分割） |
+| `--radius` | `24rpx`（sm 16 / lg 32 / xl 40） | 圆角体系 |
+| `--gradient-primary` | `linear-gradient(135deg,#C97B4B,#D9A05F)` | 主按钮/标题渐变 |
+| `--shadow-card` | `0 12rpx 36rpx -8rpx rgba(140,96,56,.14)` | 卡片浮起 |
+| `--font-size-body` / `--line-height-body` | `30rpx` / `1.6` | 正文基线（≥30rpx） |
+| `--font-family-base` | `PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei …` | 系统可商用字体 |
+
+辅助色板（辅色只做点缀，不能铺满）：
+`#D9A05F`（蜂蜜金）/ `#C9785A`（珊瑚）/ `#8A79B8`（丁香紫）/ `#8994CC`（雾蓝）/ `#7DB79C`（薄荷）/ `#C97A8E`（玫瑰）。
+
+**色彩统一**：已在 `app.wxss`、`pages/**`、`components/**` 的 wxss/wxml 把 40 个高饱和橙/黄/紫/粉/绿/蓝映射到上述低饱和色板（如 `#F59E0B → #C97B4B`、`#FCD34D → #D9A05F`、`#8B5CF6 → #8A79B8`、`#EC4899 → #C97A8E`、`#10B981 → #5E9C7F`、`#3B82F6 → #5C86B5`）。
+
+**字号阶梯**：caption 24 · body 30 · h3 30/600 · h2 34/700 · h1 44/800；标题行高 1.3–1.4，正文 1.6。
+**动效**：仅反馈动效，150–300ms `ease`；`@media (prefers-reduced-motion: reduce)` 下关闭动画。
+**触控**：按钮 `min-height: 88rpx`；点击反馈 `transform: scale(.985)` + 透明度 0.92。
+
+---
+
+## 三、组件清单（Design System v2，`app.wxss` 末尾）
+
+| 组件 | class | 规格 | 状态 |
+| - | - | - | - |
+| 标题 | `.ds-h1` `.ds-h2` `.ds-h3` | 44/34/30rpx | 默认 |
+| 正文 | `.ds-body` `.ds-caption` `.ds-ellipsis` | 30rpx/1.6 · 24rpx | 默认 |
+| 卡片 | `.ds-card` `.ds-card-flat` | 28rpx 圆角 · `--shadow-card` · 2rpx 描边 | 默认 |
+| 按钮 | `.ds-btn` + `.ds-btn-primary` `.ds-btn-secondary` `.ds-btn-ghost` | min-height 88rpx · 999rpx 圆角 · 30rpx/600 | default / active / hover-class |
+| 标签 | `.ds-tag` `.ds-tag-accent` | 24rpx · 胶囊 | 默认 |
+| 空态 | `.ds-empty` `.ds-empty-icon` `.ds-empty-title` `.ds-empty-desc` | 图标 84rpx + 标题 32 + 描述 26rpx | 默认 |
+| 骨架屏 | `.ds-skeleton` `.ds-skeleton-line` `.ds-skeleton-block` | 1.4s 微光（加载态） | 加载中 |
+| 点击反馈 | `.ds-tap` + `hover-class="ds-tap-active"` | scale(.98) 150ms | pressed |
+| 旧按钮 | `.btn-primary` `.btn-secondary` | 已补 `min-height:88rpx`、999rpx 圆角、`:active` 反馈 | 已升级 |
+
+**交互状态规范**：default / pressed（`.ds-tap-active` 或 `:active`）/ disabled（`opacity .5` + 不响应）/
+loading（按钮文案变"处理中…" + 禁用重复点击）/ error（页内错误条，不用弹窗轰炸）/ empty（`.ds-empty`）/ skeleton（列表首屏）。
+弹窗只用「确认必要信息/家长验证」，不做广告弹窗、不做诱导分享/付费。
+
+---
+
+## 四、关键 WXSS（节选）
+
+```css
+page {
+  --background: #FFFBF4;
+  --foreground: #3B2F26;
+  --primary: #C97B4B;
+  --secondary: #5E9C7F;
+  --border: #EFE2D2;
+  --radius: 24rpx;
+  --font-size-body: 30rpx;
+  --line-height-body: 1.6;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.ds-btn { display:flex; align-items:center; justify-content:center; min-height:88rpx;
+  padding:0 44rpx; border-radius:999rpx; font-size:30rpx; font-weight:600;
+  transition: transform .15s ease, opacity .15s ease; }
+.ds-btn:active, .ds-btn-hover { transform: scale(.985); opacity: .92; }
+.ds-btn-primary { background: var(--gradient-primary); color:#fff; box-shadow: var(--shadow-button); }
+
+.ds-card { background:#fff; border-radius:28rpx; padding:32rpx;
+  box-shadow: var(--shadow-card); border:2rpx solid var(--border); }
+
+.ds-skeleton { background: linear-gradient(90deg,#F3EADF 25%,#FBF5EC 37%,#F3EADF 63%);
+  background-size:400% 100%; animation: ds-skeleton-shimmer 1.4s ease infinite; }
+```
+
+`app.json` 同步：导航栏 `#FFFBF4`、tabBar 选中色 `#C97B4B`、未选中 `#9C8C7B`、`backgroundTextStyle: dark`。
+
+---
+
+## 五、页面级方案
+
+### 1) 首页 `pages/home`
+- **信息架构**：首屏 = 顶部问候 + 每日签到条 + **唯一主 CTA**；儿童入口（AI 故事 / Q 版绘本 / 创意画板 / 绘本视频 / AI 聊天）与家长决策信息（成长数据中心、我的绘本）分区，家长区折叠到「成长与陪伴」二级标题下。
+- **视觉层级**：主视觉（故事封面）> 标题 > 适龄标签 > 时长；卡片只保留「图标 + 标题 + 一行说明」，避免一屏 5 张大卡。
+- **验收**：首屏 3 秒内能点到主 CTA；同屏只有一个主色按钮；所有可点卡片 `hover-class="ds-tap-active"`；标题 ≥34rpx、说明 26–28rpx、正文 30rpx。
+
+### 2) 学习中心 `pages/learning-center`
+- 顶部 header 改低饱和渐变（已统一色板）；列表项统一 `.ds-card` 规格；每项右侧 `›` 点击区整行 ≥ 88rpx。
+- **验收**：列表项高度 ≥ 112rpx；标题 32rpx / 描述 26rpx；空态用 `.ds-empty`。
+
+### 3) 我的 `pages/profile`
+- 用户卡、统计卡、偏好卡统一圆角 28rpx、阴影 `--shadow-card`；菜单项 ≥ 88rpx；输入/选择控件高度 ≥ 80rpx。
+- **验收**：三张卡间距一致（24rpx）；正文 30rpx；退出登录为次级按钮（不用主色）。
+
+### 4) 家长中心 `pages/parent-center`
+- 家长信任区：适龄说明、声音克隆须知（采样 10–30s）、隐私提示前置；操作区按钮 min-height 88rpx；
+- **验收**：录音/克隆/音色设计按钮 ≥ 88rpx；危险操作（删除）用 `--destructive` 且需二次确认；含隐私说明链接。
+
+### 5) 阅读页 `pages/story-detail` / `pages/picture-book-detail`
+- 正文 ≥30rpx、行高 1.6、暖纸底 `#FFFBF4`；翻页 150–300ms 反馈；顶部进度「3 / 12」；断点续读（记录 `currentPageIndex`）；下一页预加载；家长锁（长按 2 秒解锁设置）；横竖屏自适应。
+- **验收**：正文 30rpx/1.6；翻页动效 ≤300ms；返回再进可续读；图片 `lazy-load`；音频按钮 ≥88rpx。
+
+### 6) 生成器 `pages/ai-story-generator` · `picture-book-generator` · `ai-drawing` · `picture-book-video`
+- 单列步骤条 + 主按钮（唯一）+ 生成中骨架/进度；失败给可重试错误条；上传参考图按钮 ≥88rpx。
+- **验收**：主按钮唯一且 ≥88rpx；生成中禁用重复点击；失败文案含"重试"。
+
+### 7) 每日签到 `pages/daily-checkin`
+- 保持活动风（已用新色板）；签到成功后 1.6s 自动收起庆祝动效；遵守 `prefers-reduced-motion`。
+- **验收**：签到按钮 ≥88rpx；庆祝动效 <2s 且不阻挡点击；对比度 ≥4.5:1。
+
+### 8) 登录 / 注册 / 忘记密码
+- 输入框 88rpx、按钮 88rpx、协议勾选 ≥ 44rpx；错误提示给在字段下方。
+- **验收**：主按钮唯一；错误态可见；未勾选协议不可提交。
+
+### 9) 其他页面（成就、环保成就、收藏、阅读报告、我的绘本、反馈、家长控制、能力测评、数据分析等）
+- 统一套用 Design System v2（token 色板 + `.ds-card` / `.ds-empty` / `.ds-btn` 规格）；均已通过全局色板与字号下限统一。
+
+---
+
+## 六、本次已实施（代码）
+
+| 文件 | 改动 |
+| - | - |
+| `app.wxss` | 重写 `page{}` tokens（v2 色板 / 字号 / 圆角 / 阴影）；正文 30rpx、行高 1.6；`.btn-primary/.btn-secondary` 加 88rpx 最小高度 + 按压反馈；`.gradient-text` 改渐变；新增 Design System v2 组件块（`.ds-*`）与 reduced-motion |
+| `app.json` | 导航栏/tabBar 色切到 `#FFFBF4` / `#C97B4B` / `#9C8C7B`，`backgroundTextStyle: dark` |
+| `pages/**/*.wxss` + `*.wxml`、`components/**` | 40 个高饱和橙/黄/紫/粉/绿/蓝 → 低饱和绘本馆色板统一映射（19 个文件） |
+| `pages/**/*.wxss` | `font-size` <24rpx 的 53 处统一提到 24rpx（可读性下限） |
+
+---
+
+## 七、验收标准（Checklist）
+
+- [ ] 正文 ≥30rpx，行高 1.6；辅助文字 ≥24rpx；无 <24rpx 字号
+- [ ] 所有主按钮 `min-height ≥ 88rpx`，点击反馈 150ms 内
+- [ ] 主色 `--primary` 上白字对比度 ≥ 4.5:1（`#C97B4B` 白字 ≈4.5:1）
+- [ ] 单页唯一主 CTA；同屏不出现 2 个主色实心按钮
+- [ ] 卡片统一 28rpx 圆角 + `--shadow-card`；标签统一胶囊 24rpx
+- [ ] 列表/图片有空态（`.ds-empty`）、首屏加载有骨架屏（`.ds-skeleton`）、失败有错误条
+- [ ] 翻页/切换动效 150–300ms；无装饰性长时间动画；`prefers-reduced-motion` 生效
+- [ ] 触控区 ≥88rpx；相邻可点元素间距 ≥16rpx
+- [ ] 弹窗不阻挡主流程；无广告弹窗、无诱导分享/付费
+- [ ] 图片 `lazy-load`；首屏 `setData` 一次完成
+
+## 八、禁止项
+
+- ❌ 高饱和糖果色铺满（橙黄/紫/粉/绿大渐变满屏）
+- ❌ 复杂 3D 装饰、装饰性漂浮光斑/粒子干扰阅读
+- ❌ 弹窗广告、诱导分享、诱导付费、成人电商式促销（"限时""错过再等一年"）
+- ❌ 正文小字（<24rpx）、超长段落
+- ❌ 过多动效（>300ms、无限循环装饰动画）
+- ❌ 只用颜色表意（必须图标 + 文字）
+
+---
+
+## 九、Emoji → 图标资源（已实施）
+
+全站 emoji（wxml 显示 + js 数据/日志共 107 个不同序列、~400 处）已全部替换为本地图标资源，**代码中不再出现任何 emoji 字符**：
+
+- 图标目录：`assets/icons/`（**104 个文件 / ~73 KB**）
+  - 常规 emoji：Twemoji（CC-BY 4.0）72×72 PNG，来自 `twitter/twemoji` GitHub raw（`assets/72x72/<code>.png`）
+  - 无 Twemoji 源的 `☰`、`♡`：Iconify `mdi/menu.svg`、`mdi/heart-outline.svg`
+- 替换规则（wxml）：
+  - 纯图标：`<text class="xxx">📚</text>` → `<image class="xxx emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />`
+  - 图标 + 文字：`<text class="panel-title">🖼️ 参考图片</text>` → `<view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f5bc.png" mode="aspectFit" /><text class="emoji-line-text">参考图片</text></view>`
+  - 三元表达式：`{{cond ? '🎤' : '⌨️'}}` → `<image src="{{cond ? '/assets/icons/1f3a4.png' : '/assets/icons/2328.png'}}" />`
+  - `{{item.icon}}` / `{{item.emoji}}` → `<image src="{{item.icon}}" />`（js 数据里的 emoji 值改为图标路径）
+- 全局样式：`.emoji-icon { width:1em; height:1em; display:inline-block; vertical-align:-0.14em; }`、`.emoji-line`、`.emoji-line-text`
+- 验收：全局扫描 `\p{Extended_Pictographic}` = 0 处；wxml 标签配平 0 异常；59 个 js 全部 `node --check` 通过

@@ -171,7 +171,7 @@ exports.main = async (event, context) => {
   
   // 1. 验证用户身份
   if (!userId) {
-    console.error('[更新用户信息] ❌ 缺少用户 ID 参数')
+    console.error('[更新用户信息]  缺少用户 ID 参数')
     return {
       success: false,
       error: '缺少用户 ID 参数',
@@ -181,7 +181,7 @@ exports.main = async (event, context) => {
   
   // 2. 验证是否至少有一个字段需要更新
   if (!nickname && !avatarUrl) {
-    console.error('[更新用户信息] ❌ 至少需要提供昵称或头像 URL 中的一个')
+    console.error('[更新用户信息]  至少需要提供昵称或头像 URL 中的一个')
     return {
       success: false,
       error: '至少需要提供昵称或头像 URL 中的一个',
@@ -196,7 +196,7 @@ exports.main = async (event, context) => {
   if (nickname !== undefined) {
     const nicknameResult = validateNickname(nickname)
     if (!nicknameResult.valid) {
-      console.error('[更新用户信息] ❌ 昵称验证失败:', nicknameResult.error)
+      console.error('[更新用户信息]  昵称验证失败:', nicknameResult.error)
       return {
         success: false,
         error: nicknameResult.error,
@@ -204,14 +204,14 @@ exports.main = async (event, context) => {
       }
     }
     updateData.nickname = nicknameResult.value
-    console.log('[更新用户信息] ✅ 昵称验证通过:', updateData.nickname)
+    console.log('[更新用户信息]  昵称验证通过:', updateData.nickname)
   }
   
   // 验证头像 URL
   if (avatarUrl !== undefined) {
     const avatarResult = validateAvatarUrl(avatarUrl)
     if (!avatarResult.valid) {
-      console.error('[更新用户信息] ❌ 头像 URL 验证失败:', avatarResult.error)
+      console.error('[更新用户信息]  头像 URL 验证失败:', avatarResult.error)
       return {
         success: false,
         error: avatarResult.error,
@@ -220,7 +220,7 @@ exports.main = async (event, context) => {
     }
     updateData.avatar_url = avatarResult.value
     if (avatarResult.value) {
-      console.log('[更新用户信息] ✅ 头像 URL 验证通过')
+      console.log('[更新用户信息]  头像 URL 验证通过')
     }
   }
   
@@ -233,7 +233,7 @@ exports.main = async (event, context) => {
       .get()
     
     if (userResult.data.length === 0) {
-      console.error('[更新用户信息] ❌ 用户不存在:', userId)
+      console.error('[更新用户信息]  用户不存在:', userId)
       return {
         success: false,
         error: '用户不存在',
@@ -242,12 +242,12 @@ exports.main = async (event, context) => {
     }
     
     const user = userResult.data[0]
-    console.log('[更新用户信息] ✅ 用户存在:', userId)
+    console.log('[更新用户信息]  用户存在:', userId)
     
     // 5. 权限验证：只能更新自己的信息
     // 注意：这里通过云函数自动获取的 OPENID 进行验证，确保安全性
     if (user.wechat_openid !== wxContext.OPENID) {
-      console.error('[更新用户信息] ❌ 权限验证失败')
+      console.error('[更新用户信息]  权限验证失败')
       console.error('[更新用户信息] userId:', userId)
       console.error('[更新用户信息] userOpenId:', user.wechat_openid)
       console.error('[更新用户信息] requestOpenId:', wxContext.OPENID)
@@ -259,7 +259,7 @@ exports.main = async (event, context) => {
       }
     }
     
-    console.log('[更新用户信息] ✅ 权限验证通过')
+    console.log('[更新用户信息]  权限验证通过')
     console.log('[更新用户信息] 开始同时更新 users 和 profiles 集合...')
     
     // 6. 同时更新 users 和 profiles 集合
@@ -277,7 +277,7 @@ exports.main = async (event, context) => {
     
     if (anySuccess) {
       console.log('========================================')
-      console.log('[更新用户信息] ✅✅✅ 更新成功！')
+      console.log('[更新用户信息]  更新成功！')
       console.log('[更新用户信息] userId:', userId)
       console.log('[更新用户信息] 更新字段:', Object.keys(updateData))
       console.log('[更新用户信息] 更新内容:', JSON.stringify(updateData))
@@ -300,7 +300,7 @@ exports.main = async (event, context) => {
       }
     } else {
       console.error('========================================')
-      console.error('[更新用户信息] ❌❌ 更新失败！')
+      console.error('[更新用户信息]  更新失败！')
       console.error('[更新用户信息] 两个集合都没有更新成功')
       console.error('[更新用户信息] users 错误:', usersResult.error)
       console.error('[更新用户信息] profiles 错误:', profilesResult.error)
@@ -319,7 +319,7 @@ exports.main = async (event, context) => {
     
   } catch (error) {
     console.error('========================================')
-    console.error('[更新用户信息] ❌❌ 更新失败！')
+    console.error('[更新用户信息]  更新失败！')
     console.error('[更新用户信息] 错误信息:', error.message)
     console.error('[更新用户信息] 错误堆栈:', error.stack)
     console.error('========================================')

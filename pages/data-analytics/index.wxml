@@ -5,7 +5,7 @@
       <view class="card">
         <view class="page-header">
           <view class="header-row">
-            <text class="header-icon">📈</text>
+            <image class="header-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" />
             <text class="page-title">数据分析</text>
           </view>
           <text class="page-subtitle">全面的阅读数据统计</text>
@@ -17,22 +17,22 @@
         <text class="section-title">统计概览</text>
         <view class="metrics-grid">
           <view class="metric-item">
-            <text class="metric-icon">📚</text>
+            <image class="metric-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
             <text class="metric-value">{{totalStories}}</text>
             <text class="metric-label">阅读故事数</text>
           </view>
           <view class="metric-item">
-            <text class="metric-icon">⏱️</text>
+            <image class="metric-icon emoji-icon" src="/assets/icons/23f1.png" mode="aspectFit" />
             <text class="metric-value">{{totalMinutes}}</text>
             <text class="metric-label">阅读分钟</text>
           </view>
           <view class="metric-item">
-            <text class="metric-icon">📅</text>
+            <image class="metric-icon emoji-icon" src="/assets/icons/1f4c5.png" mode="aspectFit" />
             <text class="metric-value">{{activeDays}}</text>
             <text class="metric-label">活跃天数</text>
           </view>
           <view class="metric-item">
-            <text class="metric-icon">🏆</text>
+            <image class="metric-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
             <text class="metric-value">{{badges}}</text>
             <text class="metric-label">获得徽章</text>
           </view>

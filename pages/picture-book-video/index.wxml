@@ -15,7 +15,7 @@
     <!-- 选择绘本 -->
     <view wx:if="{{!bookId && books.length > 0}}" class="panel">
       <view class="panel-head">
-        <text class="panel-title">📚 选择一本绘本</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" /><text class="emoji-line-text">选择一本绘本</text></view>
         <text class="panel-hint">共 {{books.length}} 本</text>
       </view>
       <scroll-view scroll-x class="book-scroll">
@@ -35,13 +35,13 @@
     <!-- 画面引导 -->
     <view wx:if="{{selectedBook}}" class="panel">
       <view class="panel-head">
-        <text class="panel-title">🖼️ 画面引导</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f5bc.png" mode="aspectFit" /><text class="emoji-line-text">画面引导</text></view>
         <text class="panel-hint">用图片引导 AI 生成视频</text>
       </view>
 
       <view class="source-tabs">
-        <view class="source-tab {{guideSource === 'book' ? 'source-tab-active' : ''}}" data-source="book" bindtap="onSwitchGuideSource">📖 绘本插画</view>
-        <view class="source-tab {{guideSource === 'custom' ? 'source-tab-active' : ''}}" data-source="custom" bindtap="onSwitchGuideSource">🖼️ 我的图片</view>
+        <view class="source-tab {{guideSource === 'book' ? 'source-tab-active' : ''}} emoji-line" data-source="book" bindtap="onSwitchGuideSource"><image class="emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" /><text class="emoji-line-text">绘本插画</text></view>
+        <view class="source-tab {{guideSource === 'custom' ? 'source-tab-active' : ''}} emoji-line" data-source="custom" bindtap="onSwitchGuideSource"><image class="emoji-icon" src="/assets/icons/1f5bc.png" mode="aspectFit" /><text class="emoji-line-text">我的图片</text></view>
       </view>
 
       <!-- 绘本插画 -->
@@ -82,7 +82,7 @@
     <!-- 时长选择 -->
     <view class="panel">
       <view class="panel-head">
-        <text class="panel-title">⏱️ 想生成多少秒？</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/23f1.png" mode="aspectFit" /><text class="emoji-line-text">想生成多少秒？</text></view>
         <text class="panel-hint">{{totalSeconds}} 秒 · {{segmentPlan.length}} 个镜头</text>
       </view>
 
@@ -102,16 +102,16 @@
         max="60"
         step="2"
         value="{{totalSeconds}}"
-        activeColor="#FF8A65"
+        activeColor="#c9785a"
         backgroundColor="#FFE3CC"
         block-size="24"
-        block-color="#FF8A65"
+        block-color="#c9785a"
         bindchange="onDurationChange"
       />
       <text class="slider-tip">拖动滑块可自由选择 4-60 秒</text>
 
       <view class="plan-box">
-        <text class="plan-title">🎬 拼接模式</text>
+        <view class="plan-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f3ac.png" mode="aspectFit" /><text class="emoji-line-text">拼接模式</text></view>
         <text class="plan-text">{{planText}}</text>
       </view>
     </view>
@@ -119,7 +119,7 @@
     <!-- 画面比例 -->
     <view class="panel">
       <view class="panel-head">
-        <text class="panel-title">📐 画面比例</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f4d0.png" mode="aspectFit" /><text class="emoji-line-text">画面比例</text></view>
         <text class="panel-hint">{{aspectRatioOptions[aspectRatioIndex]}}</text>
       </view>
       <view class="ratio-row">
@@ -136,7 +136,7 @@
     <!-- 补充描述 -->
     <view class="panel">
       <view class="panel-head">
-        <text class="panel-title">✏️ 补充描述（可选）</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/270f.png" mode="aspectFit" /><text class="emoji-line-text">补充描述（可选）</text></view>
         <text class="panel-hint">告诉 AI 想要的动作或氛围</text>
       </view>
       <textarea
@@ -152,21 +152,21 @@
 
     <!-- 生成按钮 -->
     <view class="generate-btn {{generating ? 'generate-btn-loading' : ''}}" bindtap="handleGenerate">
-      <text class="generate-btn-icon">{{generating ? '🎬' : '🎥'}}</text>
+      <image class="generate-btn-icon emoji-icon" src="{{generating ? '/assets/icons/1f3ac.png' : '/assets/icons/1f3a5.png'}}" mode="aspectFit" />
       <text class="generate-btn-text">{{generating ? '视频生成中，请耐心等待...' : '开始生成绘本动画'}}</text>
     </view>
     <text class="generate-tip">视频生成需要几分钟，可以先把页面放在后台，回来就能看啦</text>
 
     <!-- 错误 -->
     <view wx:if="{{errorMessage}}" class="error-box">
-      <text class="error-icon">⚠️</text>
+      <image class="error-icon emoji-icon" src="/assets/icons/26a0.png" mode="aspectFit" />
       <text class="error-text">{{errorMessage}}</text>
     </view>
 
     <!-- 生成进度 -->
     <view wx:if="{{segments.length > 0}}" class="panel progress-panel">
       <view class="panel-head">
-        <text class="panel-title">🎬 生成进度</text>
+        <view class="panel-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f3ac.png" mode="aspectFit" /><text class="emoji-line-text">生成进度</text></view>
         <text class="panel-hint">{{doneCount}} / {{segments.length}} 个镜头完成</text>
       </view>
 
@@ -187,7 +187,7 @@
     <!-- 结果播放器（拼接播放） -->
     <view wx:if="{{clips.length > 0}}" class="player-card">
       <view class="player-head">
-        <text class="player-title">🎉 绘本动画来啦</text>
+        <view class="player-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f389.png" mode="aspectFit" /><text class="emoji-line-text">绘本动画来啦</text></view>
         <text class="player-badge">拼接播放</text>
       </view>
 
@@ -217,8 +217,8 @@
       </view>
 
       <view class="player-actions">
-        <view class="player-btn player-btn-ghost" bindtap="handleReplay">🔁 从头播放</view>
-        <view class="player-btn player-btn-primary" bindtap="handleSaveVideo">💾 保存到绘本</view>
+        <view class="player-btn player-btn-ghost emoji-line" bindtap="handleReplay"><image class="emoji-icon" src="/assets/icons/1f501.png" mode="aspectFit" /><text class="emoji-line-text">从头播放</text></view>
+        <view class="player-btn player-btn-primary emoji-line" bindtap="handleSaveVideo"><image class="emoji-icon" src="/assets/icons/1f4be.png" mode="aspectFit" /><text class="emoji-line-text">保存到绘本</text></view>
       </view>
 
       <text wx:if="{{savedTip}}" class="saved-tip">{{savedTip}}</text>

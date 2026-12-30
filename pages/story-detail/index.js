@@ -15,14 +15,14 @@ Page({
     playbackSpeed: 1.0,
     voiceStyle: 'standard_female',
     voices: [
-      { id: '冰糖', name: '冰糖', desc: '中文女声 - 甜美', emoji: '👩' },
-      { id: '茉莉', name: '茉莉', desc: '中文女声 - 温柔', emoji: '👩' },
-      { id: '苏打', name: '苏打', desc: '中文男声 - 清爽', emoji: '👨' },
-      { id: '白桦', name: '白桦', desc: '中文男声 - 沉稳', emoji: '👨' },
-      { id: 'Mia', name: 'Mia', desc: '英文女声', emoji: '👩‍🦰' },
-      { id: 'Chloe', name: 'Chloe', desc: '英文女声', emoji: '👩‍🦰' },
-      { id: 'Milo', name: 'Milo', desc: '英文男声', emoji: '👨‍🦰' },
-      { id: 'Dean', name: 'Dean', desc: '英文男声', emoji: '👨‍🦰' }
+      { id: '冰糖', name: '冰糖', desc: '中文女声 - 甜美', emoji: '/assets/icons/1f469.png' },
+      { id: '茉莉', name: '茉莉', desc: '中文女声 - 温柔', emoji: '/assets/icons/1f469.png' },
+      { id: '苏打', name: '苏打', desc: '中文男声 - 清爽', emoji: '/assets/icons/1f468.png' },
+      { id: '白桦', name: '白桦', desc: '中文男声 - 沉稳', emoji: '/assets/icons/1f468.png' },
+      { id: 'Mia', name: 'Mia', desc: '英文女声', emoji: '/assets/icons/1f469-200d-1f9b0.png' },
+      { id: 'Chloe', name: 'Chloe', desc: '英文女声', emoji: '/assets/icons/1f469-200d-1f9b0.png' },
+      { id: 'Milo', name: 'Milo', desc: '英文男声', emoji: '/assets/icons/1f468-200d-1f9b0.png' },
+      { id: 'Dean', name: 'Dean', desc: '英文男声', emoji: '/assets/icons/1f468-200d-1f9b0.png' }
     ],
     selectedVoice: '冰糖',
     showVoicePicker: false,
@@ -460,7 +460,7 @@ Page({
           
           if (result.newTrees && result.newTrees > 0) {
             wx.showModal({
-              title: '🎉 恭喜',
+              title: ' 恭喜',
               content: '阅读完成！您已新增一棵树木！感谢您对环保的贡献！',
               showCancel: false,
               confirmText: '好的'

@@ -21,7 +21,7 @@
           <text class="segment-text">{{item.text}}</text>
           
           <view class="image-hint" wx:if="{{images[index]}}">
-            <text class="hint-label">🎨 配图描述：</text>
+            <view class="hint-label emoji-line"><image class="emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" /><text class="emoji-line-text">配图描述：</text></view>
             <text class="hint-text">{{images[index].description}}</text>
           </view>
         </view>
@@ -29,7 +29,7 @@
     </view>
 
     <view class="tips-section">
-      <text class="tips-title">💡 温馨提示</text>
+      <view class="tips-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">温馨提示</text></view>
       <text class="tips-text">• 点击保存按钮可将故事保存到云端</text>
       <text class="tips-text">• 保存后可在故事详情页查看完整内容</text>
       <text class="tips-text">• 如需重新生成可返回修改</text>

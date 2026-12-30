@@ -8,7 +8,7 @@
     <!-- 游客视图 -->
     <view wx:if="{{!loading && isGuest}}" class="guest-container">
       <view class="guest-card">
-        <text class="guest-icon">👤</text>
+        <image class="guest-icon emoji-icon" src="/assets/icons/1f464.png" mode="aspectFit" />
         <text class="guest-title">游客模式</text>
         <text class="guest-desc">您当前以游客身份浏览，可以查看所有公共故事</text>
         <button class="login-btn" bindtap="handleGoLogin">登录账号</button>
@@ -18,23 +18,23 @@
         <text class="card-title">游客可以做什么？</text>
         <view class="feature-list">
           <view class="feature-item">
-            <text class="feature-icon success">✅</text>
+            <image class="feature-icon success emoji-icon" src="/assets/icons/2705.png" mode="aspectFit" />
             <text class="feature-text">浏览所有公共故事</text>
           </view>
           <view class="feature-item">
-            <text class="feature-icon success">✅</text>
+            <image class="feature-icon success emoji-icon" src="/assets/icons/2705.png" mode="aspectFit" />
             <text class="feature-text">收听故事朗读</text>
           </view>
           <view class="feature-item">
-            <text class="feature-icon disabled">❌</text>
+            <image class="feature-icon disabled emoji-icon" src="/assets/icons/274c.png" mode="aspectFit" />
             <text class="feature-text disabled">创建和管理个人故事</text>
           </view>
           <view class="feature-item">
-            <text class="feature-icon disabled">❌</text>
+            <image class="feature-icon disabled emoji-icon" src="/assets/icons/274c.png" mode="aspectFit" />
             <text class="feature-text disabled">保存阅读历史和偏好</text>
           </view>
           <view class="feature-item">
-            <text class="feature-icon disabled">❌</text>
+            <image class="feature-icon disabled emoji-icon" src="/assets/icons/274c.png" mode="aspectFit" />
             <text class="feature-text disabled">使用AI故事生成功能</text>
           </view>
         </view>
@@ -44,19 +44,19 @@
         <text class="card-title">注册账号的优势</text>
         <view class="feature-list">
           <view class="feature-item">
-            <text class="feature-icon star">⭐</text>
+            <image class="feature-icon star emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
             <text class="feature-text">创建专属于孩子的个性化故事</text>
           </view>
           <view class="feature-item">
-            <text class="feature-icon star">⭐</text>
+            <image class="feature-icon star emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
             <text class="feature-text">使用AI生成独特的故事内容</text>
           </view>
           <view class="feature-item">
-            <text class="feature-icon star">⭐</text>
+            <image class="feature-icon star emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
             <text class="feature-text">保存阅读历史和个人偏好</text>
           </view>
           <view class="feature-item">
-            <text class="feature-icon star">⭐</text>
+            <image class="feature-icon star emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
             <text class="feature-text">录制家长声音进行AI模拟朗读</text>
           </view>
         </view>
@@ -72,7 +72,7 @@
           <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
             <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
             <view wx:else class="avatar-placeholder">
-              <text class="placeholder-text">👤</text>
+              <image class="placeholder-text emoji-icon" src="/assets/icons/1f464.png" mode="aspectFit" />
             </view>
           </button>
           <text class="avatar-hint">点击更换头像</text>
@@ -167,37 +167,37 @@
       <view class="menu-card">
         <text class="card-title">快捷入口</text>
         <view class="menu-item" bindtap="handleMyPictureBooks">
-          <text class="menu-icon">📚</text>
+          <image class="menu-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
           <text class="menu-text">我的绘本</text>
           <text class="menu-arrow">›</text>
         </view>
         <view class="menu-divider"></view>
         <view class="menu-item" bindtap="handleViewReport">
-          <text class="menu-icon">📊</text>
+          <image class="menu-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
           <text class="menu-text">查看阅读报告</text>
           <text class="menu-arrow">›</text>
         </view>
         <view class="menu-divider"></view>
         <view class="menu-item" bindtap="handleViewAchievements">
-          <text class="menu-icon">🏆</text>
+          <image class="menu-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
           <text class="menu-text">查看成就勋章</text>
           <text class="menu-arrow">›</text>
         </view>
         <view class="menu-divider"></view>
         <view class="menu-item" bindtap="handleEcoAchievements">
-          <text class="menu-icon">🌳</text>
+          <image class="menu-icon emoji-icon" src="/assets/icons/1f333.png" mode="aspectFit" />
           <text class="menu-text">环保成就</text>
           <text class="menu-arrow">›</text>
         </view>
         <view class="menu-divider"></view>
         <view class="menu-item" bindtap="handlePrivacyPolicy">
-          <text class="menu-icon">🔒</text>
+          <image class="menu-icon emoji-icon" src="/assets/icons/1f512.png" mode="aspectFit" />
           <text class="menu-text">隐私保护指引</text>
           <text class="menu-arrow">›</text>
         </view>
         <view class="menu-divider"></view>
         <view class="menu-item" bindtap="handleUserAgreement">
-          <text class="menu-icon">📄</text>
+          <image class="menu-icon emoji-icon" src="/assets/icons/1f4c4.png" mode="aspectFit" />
           <text class="menu-text">用户服务协议</text>
           <text class="menu-arrow">›</text>
         </view>

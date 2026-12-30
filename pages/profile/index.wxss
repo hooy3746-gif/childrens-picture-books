@@ -53,7 +53,7 @@
   left: 0;
   right: 0;
   height: 4rpx;
-  background: linear-gradient(90deg, #FFB84D 0%, #FF9500 50%, #FFB84D 100%);
+  background: linear-gradient(90deg, #d9a05f 0%, #c97b4b 50%, #d9a05f 100%);
 }
 
 .guest-icon {
@@ -66,7 +66,7 @@
 .guest-title {
   font-size: 44rpx;
   font-weight: 700;
-  background: linear-gradient(135deg, #FF9500 0%, #FF6B00 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #c97b4b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -86,7 +86,7 @@
 }
 
 .login-btn {
-  background: linear-gradient(135deg, #FF9500 0%, #FFB84D 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #d9a05f 100%);
   color: #FFFFFF;
   border-radius: 40rpx;
   padding: 28rpx 32rpx;
@@ -138,7 +138,7 @@
   transform: translateY(-50%);
   width: 8rpx;
   height: 32rpx;
-  background: linear-gradient(180deg, #FF9500 0%, #FFB84D 100%);
+  background: linear-gradient(180deg, #c97b4b 0%, #d9a05f 100%);
   border-radius: 4rpx;
 }
 
@@ -164,7 +164,7 @@
 }
 
 .feature-icon.success {
-  color: #FF9500;
+  color: #c97b4b;
 }
 
 .feature-icon.disabled {
@@ -172,7 +172,7 @@
 }
 
 .feature-icon.star {
-  color: #FFB84D;
+  color: #d9a05f;
 }
 
 .feature-text {
@@ -212,7 +212,7 @@
   left: 0;
   right: 0;
   height: 4rpx;
-  background: linear-gradient(90deg, #FFB84D 0%, #FF9500 50%, #FFB84D 100%);
+  background: linear-gradient(90deg, #d9a05f 0%, #c97b4b 50%, #d9a05f 100%);
 }
 
 /* 头像区域 */
@@ -367,7 +367,7 @@
 }
 
 .nickname-input:focus {
-  border-color: #FFB84D;
+  border-color: #d9a05f;
   background: #FFFFFF;
   box-shadow: 
     0 8rpx 20rpx -8rpx rgba(255, 153, 0, 0.2),
@@ -460,7 +460,7 @@
 .stat-number {
   font-size: 56rpx;
   font-weight: 700;
-  background: linear-gradient(135deg, #FF9500 0%, #FFB84D 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #d9a05f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -577,7 +577,7 @@
 
 .logout-btn {
   width: 100%;
-  background: linear-gradient(135deg, #FF4444 0%, #FF6666 100%);
+  background: linear-gradient(135deg, #c0503c 0%, #c0503c 100%);
   color: #FFFFFF;
   border-radius: 36rpx;
   padding: 28rpx 32rpx;

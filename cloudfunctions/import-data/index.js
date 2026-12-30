@@ -116,11 +116,11 @@ exports.main = async (event, context) => {
         data: story
       })
       
-      console.log(`✅ 故事 ${story.title} 导入成功`)
+      console.log(` 故事 ${story.title} 导入成功`)
       results.success++
       
     } catch (error) {
-      console.error(`❌ 导入故事 ${story.title} 失败:`, error)
+      console.error(` 导入故事 ${story.title} 失败:`, error)
       results.failed++
       results.errors.push(`${story.title}: ${error.message}`)
     }

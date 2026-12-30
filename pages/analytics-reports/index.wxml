@@ -5,7 +5,7 @@
       <view class="card">
         <view class="page-header">
           <view class="header-row">
-            <view class="header-icon">📊</view>
+            <image class="header-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
             <text class="page-title">分析报告</text>
           </view>
           <text class="page-subtitle">阅读成长记录</text>
@@ -40,7 +40,7 @@
               <text class="report-summary">{{item.summary}}</text>
               <view class="report-footer">
                 <view class="footer-item">
-                  <text class="footer-icon">⏰</text>
+                  <image class="footer-icon emoji-icon" src="/assets/icons/23f0.png" mode="aspectFit" />
                   <text class="footer-text">{{item.date}}</text>
                 </view>
                 <view class="footer-item">

@@ -25,7 +25,7 @@ async function checkCollections() {
     console.log('-------------------')
     
     if (collections.data.length === 0) {
-      console.log('❌ 暂无任何集合，请先创建必要的集合')
+      console.log(' 暂无任何集合，请先创建必要的集合')
     } else {
       collections.data.forEach((collection, index) => {
         console.log(`${index + 1}. ${collection.name}`)
@@ -51,9 +51,9 @@ async function checkCollections() {
     for (const name of requiredCollections) {
       const exists = collections.data.some(c => c.name === name)
       if (exists) {
-        console.log(`✅ ${name} - 已存在`)
+        console.log(` ${name} - 已存在`)
       } else {
-        console.log(`❌ ${name} - 不存在`)
+        console.log(` ${name} - 不存在`)
         missingCollections.push(name)
       }
     }
@@ -61,18 +61,18 @@ async function checkCollections() {
     console.log('\n-------------------')
     
     if (missingCollections.length > 0) {
-      console.log('\n⚠️  以下集合需要创建：')
+      console.log('\n  以下集合需要创建：')
       missingCollections.forEach(name => console.log(`   - ${name}`))
       console.log('\n请在微信开发者工具中：')
       console.log('1. 点击「云开发」按钮')
       console.log('2. 进入「数据库」页面')
       console.log('3. 点击「+」创建上述集合')
     } else {
-      console.log('\n✅ 所有必要集合已创建！')
+      console.log('\n 所有必要集合已创建！')
     }
     
   } catch (error) {
-    console.error('❌ 检查失败:', error)
+    console.error(' 检查失败:', error)
   }
 }
 

@@ -63,7 +63,7 @@
 .new-chat-btn {
   margin: 24rpx 28rpx;
   height: 80rpx;
-  background: linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #d9a05f 100%);
   border-radius: 16rpx;
   display: flex;
   align-items: center;
@@ -124,7 +124,7 @@
 
 .conversation-item.active {
   background: rgba(245, 158, 11, 0.08);
-  border-left: 4rpx solid #F59E0B;
+  border-left: 4rpx solid #c97b4b;
   padding-left: 16rpx;
 }
 
@@ -148,7 +148,7 @@
 }
 
 .conversation-time {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #9CA3AF;
 }
 
@@ -159,7 +159,7 @@
 }
 
 .conversation-action-btn {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #6B7280;
   padding: 4rpx 12rpx;
   border-radius: 8rpx;
@@ -312,7 +312,7 @@
 
 .tip-item:active {
   background: #f5f7fa;
-  border-color: #F59E0B;
+  border-color: #c97b4b;
 }
 
 .tip-icon {
@@ -351,7 +351,7 @@
 }
 
 .message-ai .message-avatar {
-  background: linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #d9a05f 100%);
   color: #ffffff;
 }
 
@@ -374,7 +374,7 @@
 }
 
 .message-user .message-content {
-  background: linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #d9a05f 100%);
   color: #ffffff;
   border-top-right-radius: 4rpx;
   box-shadow: 0 2rpx 8rpx rgba(245, 158, 11, 0.2);
@@ -394,7 +394,7 @@
 }
 
 .streaming-cursor {
-  color: #F59E0B;
+  color: #c97b4b;
   font-weight: bold;
   animation: cursorBlink 0.8s infinite;
 }
@@ -411,7 +411,7 @@
 }
 
 .failed-text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.85);
   text-decoration: underline;
 }
@@ -451,8 +451,8 @@
 }
 
 .voice-label {
-  font-size: 22rpx;
-  color: #F59E0B;
+  font-size: 24rpx;
+  color: #c97b4b;
   font-weight: 500;
 }
 
@@ -466,11 +466,11 @@
 }
 
 .voice-stop-btn .voice-label {
-  color: #EF4444;
+  color: #c0503c;
 }
 
 .tts-status-text {
-  font-size: 22rpx;
+  font-size: 24rpx;
   color: #9CA3AF;
   padding: 4rpx 0;
 }
@@ -486,7 +486,7 @@
   width: 14rpx;
   height: 14rpx;
   border-radius: 50%;
-  background: #F59E0B;
+  background: #c97b4b;
   animation: typingBounce 1.4s infinite ease-in-out;
 }
 
@@ -548,7 +548,7 @@
 .voice-record-btn {
   width: 100%;
   height: 80rpx;
-  background: linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #d9a05f 100%);
   color: #ffffff;
   border: none;
   border-radius: 40rpx;
@@ -570,13 +570,13 @@
 }
 
 .voice-record-btn.recording {
-  background: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+  background: linear-gradient(135deg, #c0503c 0%, #c0503c 100%);
   animation: recordingPulse 1.5s infinite;
   box-shadow: 0 6rpx 20rpx rgba(239, 68, 68, 0.3);
 }
 
 .voice-record-btn.recognizing {
-  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #d9a05f 100%);
 }
 
 .voice-record-btn:active {
@@ -610,7 +610,7 @@
 .voice-wave-bar {
   width: 6rpx;
   height: 16rpx;
-  background: #F59E0B;
+  background: #c97b4b;
   border-radius: 3rpx;
   animation: waveAnimation 1s infinite ease-in-out;
 }
@@ -643,7 +643,7 @@
 }
 
 .send-btn.active {
-  background: linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%);
+  background: linear-gradient(135deg, #c97b4b 0%, #d9a05f 100%);
   box-shadow: 0 4rpx 16rpx rgba(245, 158, 11, 0.3);
 }
 
@@ -707,7 +707,7 @@
 .recording-wave-bar {
   width: 8rpx;
   height: 20rpx;
-  background: #FCD34D;
+  background: #d9a05f;
   border-radius: 4rpx;
   animation: waveAnimation 1s infinite ease-in-out;
 }
@@ -843,8 +843,8 @@
 }
 
 .checkbox-circle.checked {
-  background: #F59E0B;
-  border-color: #F59E0B;
+  background: #c97b4b;
+  border-color: #c97b4b;
   animation: checkboxPop 0.25s ease;
 }
 
@@ -856,11 +856,11 @@
 
 /* 选中消息高亮 */
 .message-item.message-selected .message-content {
-  box-shadow: 0 0 0 3rpx #F59E0B;
+  box-shadow: 0 0 0 3rpx #c97b4b;
 }
 
 .message-item.message-selected.message-user .message-content {
-  box-shadow: 0 0 0 3rpx #FCD34D;
+  box-shadow: 0 0 0 3rpx #d9a05f;
 }
 
 /* 批量选择模式工具栏 */
@@ -908,7 +908,7 @@
 }
 
 .batch-btn-delete {
-  background: #ff4757;
+  background: #c0503c;
 }
 
 .batch-btn-delete.disabled {
@@ -1050,7 +1050,7 @@
 
 .undo-bar-btn-text {
   font-size: 26rpx;
-  color: #FCD34D;
+  color: #d9a05f;
   font-weight: 600;
 }
 

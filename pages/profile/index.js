@@ -120,9 +120,9 @@ Page({
           phone: profile.phone || profile.email || '',
           avatarUrl: profileAvatarUrl
         });
-        console.log('[Profile] ✅ 用户数据加载完成，已设置到页面');
+        console.log('[Profile]  用户数据加载完成，已设置到页面');
       } else {
-        console.log('[Profile] ⚠️ 用户信息不存在');
+        console.log('[Profile]  用户信息不存在');
       }
       
       dbService.getReadingHistory(userId, function(err2, history) {
@@ -136,7 +136,7 @@ Page({
           }
         }
         that.setData({ history: history || [], completedCount: completed, loading: false });
-        console.log('[Profile] ✅ 页面数据加载完成');
+        console.log('[Profile]  页面数据加载完成');
         
         // 数据加载完成后，恢复滚动位置
         if (savedScrollTop > 0) {
@@ -172,7 +172,7 @@ Page({
       cloudPath: cloudPath,
       filePath: tempAvatarUrl,
       success: function(uploadRes) {
-        console.log('[Profile] ✅ 头像上传云存储成功');
+        console.log('[Profile]  头像上传云存储成功');
         console.log('[Profile] 云存储文件 ID:', uploadRes.fileID);
         
         // 获取文件临时链接（或者直接用 fileID）
@@ -193,10 +193,10 @@ Page({
           console.log('[Profile] 成功:', success);
           console.log('========================================');
           if (success) {
-            console.log('[Profile] ✅ 头像已成功保存到云数据库');
+            console.log('[Profile]  头像已成功保存到云数据库');
             wx.showToast({ title: '头像已更新', icon: 'success' });
           } else {
-            console.error('[Profile] ❌ 头像保存到云数据库失败');
+            console.error('[Profile]  头像保存到云数据库失败');
             console.error('[Profile] 失败原因:', err ? err.message || err : '未知错误');
             wx.showToast({ title: '头像保存失败：' + (err ? err.message || err : '未知错误'), icon: 'none', duration: 3000 });
           }
@@ -204,7 +204,7 @@ Page({
       },
       fail: function(uploadErr) {
         wx.hideLoading();
-        console.error('[Profile] ❌ 头像上传云存储失败:', uploadErr);
+        console.error('[Profile]  头像上传云存储失败:', uploadErr);
         wx.showToast({ title: '头像上传失败：' + (uploadErr.errMsg || '未知错误'), icon: 'none', duration: 3000 });
       }
     });
@@ -222,7 +222,7 @@ Page({
     console.log('========================================');
     
     if (!newNickname) {
-      console.log('[Profile] ⚠️ 用户未选择昵称');
+      console.log('[Profile]  用户未选择昵称');
       return;
     }
     
@@ -245,10 +245,10 @@ Page({
       console.log('[Profile] 成功:', success);
       console.log('========================================');
       if (success) {
-        console.log('[Profile] ✅ 昵称已成功保存到云数据库');
+        console.log('[Profile]  昵称已成功保存到云数据库');
         wx.showToast({ title: '昵称已更新', icon: 'success' });
       } else {
-        console.error('[Profile] ❌ 昵称保存到云数据库失败');
+        console.error('[Profile]  昵称保存到云数据库失败');
         console.error('[Profile] 失败原因:', err ? err.message || err : '未知错误');
         wx.showToast({ title: '昵称保存失败：' + (err ? err.message || err : '未知错误'), icon: 'none', duration: 3000 });
       }
@@ -268,7 +268,7 @@ Page({
     console.log('========================================');
     
     if (!trimmedNickname) {
-      console.log('[Profile] ⚠️ 昵称为空，不保存');
+      console.log('[Profile]  昵称为空，不保存');
       if (originalNickname) {
         this.setData({ nickname: originalNickname });
       }
@@ -276,12 +276,12 @@ Page({
     }
     
     if (trimmedNickname === originalNickname) {
-      console.log('[Profile] ℹ️ 昵称未变化，不保存');
+      console.log('[Profile]  昵称未变化，不保存');
       this.setData({ nickname: originalNickname });
       return;
     }
     
-    console.log('[Profile] ✅ 昵称有变化，开始保存到云数据库');
+    console.log('[Profile]  昵称有变化，开始保存到云数据库');
     this.setData({ 
       nickname: trimmedNickname,
       originalNickname: trimmedNickname 
@@ -299,10 +299,10 @@ Page({
       console.log('[Profile] 成功:', success);
       console.log('========================================');
       if (success) {
-        console.log('[Profile] ✅ 昵称已成功保存到云数据库');
+        console.log('[Profile]  昵称已成功保存到云数据库');
         wx.showToast({ title: '昵称已更新', icon: 'success' });
       } else {
-        console.error('[Profile] ❌ 昵称保存到云数据库失败');
+        console.error('[Profile]  昵称保存到云数据库失败');
         console.error('[Profile] 失败原因:', err ? err.message || err : '未知错误');
         console.error('[Profile] 回滚到原始昵称:', originalNickname);
         wx.showToast({ title: '昵称保存失败：' + (err ? err.message || err : '未知错误'), icon: 'none', duration: 3000 });
@@ -336,10 +336,10 @@ Page({
       console.log('[Profile] 成功:', success);
       console.log('========================================');
       if (success) { 
-        console.log('[Profile] ✅ 性别已成功保存到云数据库');
+        console.log('[Profile]  性别已成功保存到云数据库');
         wx.showToast({ title: '性别已更新', icon: 'success' }); 
       } else { 
-        console.error('[Profile] ❌ 性别保存到云数据库失败');
+        console.error('[Profile]  性别保存到云数据库失败');
         console.error('[Profile] 失败原因:', err ? err.message || err : '未知错误');
         wx.showToast({ title: '更新失败：' + (err ? err.message || err : '未知错误'), icon: 'none', duration: 3000 }); 
       }

@@ -123,12 +123,12 @@ App({
           traceUser: true
         });
         this.globalData.cloudInitialized = true;
-        console.log('✅ 云开发初始化完成');
+        console.log(' 云开发初始化完成');
       } else {
-        console.error('❌ 当前基础库版本过低，不支持云开发');
+        console.error(' 当前基础库版本过低，不支持云开发');
       }
     } catch (error) {
-      console.error('❌ 云开发初始化失败:', error);
+      console.error(' 云开发初始化失败:', error);
     }
   },
 
@@ -148,22 +148,22 @@ App({
       if (loginState && loginState.userId && loginState.expireTime && Date.now() < loginState.expireTime) {
         hasValidLogin = true;
         this.globalData.isLoggedIn = true;
-        console.log('✅ 自动登录成功（基于 login_state）');
+        console.log(' 自动登录成功（基于 login_state）');
       } else if (token) {
         var userId = wx.getStorageSync('userId');
         var openId = wx.getStorageSync('openid');
         if (userId || openId) {
           hasValidLogin = true;
           this.globalData.isLoggedIn = true;
-          console.log('✅ 自动登录成功（基于 token）');
+          console.log(' 自动登录成功（基于 token）');
         }
       }
       
       if (!hasValidLogin) {
-        console.log('⚠️ 需要用户登录');
+        console.log(' 需要用户登录');
       }
     } catch (error) {
-      console.error('❌ 自动登录失败:', error);
+      console.error(' 自动登录失败:', error);
     }
   },
 

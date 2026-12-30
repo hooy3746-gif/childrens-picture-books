@@ -20,7 +20,7 @@
   width: 80rpx;
   height: 80rpx;
   border: 6rpx solid #f0f0f0;
-  border-top-color: #FF9800;
+  border-top-color: #c97b4b;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -174,7 +174,7 @@
 
 .control-icon {
   font-size: 32rpx;
-  color: #FF9800;
+  color: #c97b4b;
   font-weight: bold;
 }
 
@@ -196,7 +196,7 @@
   align-items: center;
   justify-content: center;
   gap: 15rpx;
-  background: linear-gradient(135deg, #FF9800, #FFB74D 0%, #FF9800 100%);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f 0%, #c97b4b 100%);
   color: white;
   border: none;
   padding: 28rpx;
@@ -299,7 +299,7 @@
 }
 
 .voice-option.active {
-  background: linear-gradient(135deg, #FF9800, #FFB74D);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
   color: white;
 }
 
@@ -324,7 +324,7 @@
   align-items: center;
   justify-content: center;
   gap: 12rpx;
-  background: linear-gradient(135deg, #8B5CF6, #A855F7);
+  background: linear-gradient(135deg, #8a79b8, #8a79b8);
   padding: 24rpx;
   border-radius: 50rpx;
   box-shadow: 0 4rpx 16rpx rgba(139, 92, 246, 0.3);
@@ -341,7 +341,7 @@
 }
 
 .voice-control-btn.playing {
-  background: linear-gradient(135deg, #FF9800, #FFB74D);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
   box-shadow: 0 4rpx 16rpx rgba(255, 152, 0, 0.3);
   animation: pulse 1.5s ease-in-out infinite;
 }
@@ -435,7 +435,7 @@
   top: 0;
   left: 0;
   height: 100%;
-  background: linear-gradient(90deg, #FFD54F 0%, #FFC107 50%, #FFB300 100%);
+  background: linear-gradient(90deg, #d9a05f 0%, #d9a05f 50%, #c97b4b 100%);
   border-radius: 6rpx;
   box-shadow: 
     0 0 16rpx rgba(255, 193, 7, 0.5),
@@ -466,7 +466,7 @@
   transform: translate(-50%, -50%);
   width: 14rpx;
   height: 14rpx;
-  background: linear-gradient(145deg, #FFC107, #FFA000);
+  background: linear-gradient(145deg, #d9a05f, #c97b4b);
   border-radius: 50%;
   box-shadow: 0 0 8rpx rgba(255, 193, 7, 0.6);
 }
@@ -517,7 +517,7 @@
   width: 144rpx;
   height: 144rpx;
   border-radius: 50%;
-  background: linear-gradient(145deg, #FFD54F 0%, #FFC107 30%, #FFB300 70%, #FFA000 100%);
+  background: linear-gradient(145deg, #d9a05f 0%, #d9a05f 30%, #c97b4b 70%, #c97b4b 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -641,14 +641,14 @@
 
 .voice-selector-current {
   font-size: 28rpx;
-  color: #FF9800;
+  color: #c97b4b;
   font-weight: bold;
   margin-left: 16rpx;
   flex: 1;
 }
 
 .voice-selector-arrow {
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: #999;
   transition: transform 0.3s;
 }
@@ -709,7 +709,7 @@
 
 .voice-item-check {
   font-size: 32rpx;
-  color: #FF9800;
+  color: #c97b4b;
   font-weight: bold;
   flex-shrink: 0;
   margin-left: 12rpx;
@@ -906,7 +906,7 @@
   justify-content: center;
   padding: 28rpx 0;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+  background: linear-gradient(135deg, #8a79b8 0%, #c97a8e 100%);
   box-shadow: 0 16rpx 40rpx rgba(139, 92, 246, 0.32);
 }
 

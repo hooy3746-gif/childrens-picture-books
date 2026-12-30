@@ -5,7 +5,7 @@
       <view class="card">
         <view class="page-header">
           <view class="header-row">
-            <text class="header-icon">📊</text>
+            <image class="header-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
             <text class="page-title">阅读成长报告</text>
           </view>
         </view>
@@ -22,22 +22,22 @@
           <text class="section-title">阅读统计</text>
           <view class="stats-grid">
             <view class="stat-item">
-              <view class="stat-icon">⏰</view>
+              <image class="stat-icon emoji-icon" src="/assets/icons/23f0.png" mode="aspectFit" />
               <text class="stat-label">总阅读时长</text>
               <text class="stat-value">{{formatDuration}}</text>
             </view>
             <view class="stat-item">
-              <view class="stat-icon">✅</view>
+              <image class="stat-icon emoji-icon" src="/assets/icons/2705.png" mode="aspectFit" />
               <text class="stat-label">完成故事</text>
               <text class="stat-value">{{stats.completedCount}}个</text>
             </view>
             <view class="stat-item">
-              <view class="stat-icon">❤️</view>
+              <image class="stat-icon emoji-icon" src="/assets/icons/2764.png" mode="aspectFit" />
               <text class="stat-label">收藏故事</text>
               <text class="stat-value">{{stats.favoriteCount}}个</text>
             </view>
             <view class="stat-item">
-              <view class="stat-icon">⭐</view>
+              <image class="stat-icon emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
               <text class="stat-label">答题正确率</text>
               <text class="stat-value">{{stats.correctAnswerRate}}%</text>
             </view>
@@ -61,7 +61,7 @@
           <text class="section-title">最近阅读</text>
           <block wx:if="{{recentStories.length === 0}}">
             <view class="empty-state">
-              <text class="empty-icon">📖</text>
+              <image class="empty-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
               <text class="empty-text">还没有阅读记录</text>
             </view>
           </block>
@@ -69,7 +69,7 @@
             <view class="recent-list">
               <block wx:for="{{recentStories}}" wx:key="id">
                 <view class="recent-item" bindtap="handleStoryClick" data-id="{{item.id}}">
-                  <view class="recent-icon">📖</view>
+                  <image class="recent-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
                   <view class="recent-info">
                     <text class="recent-title">{{item.title}}</text>
                     <view class="recent-tags">
@@ -91,7 +91,7 @@
         <!-- 鼓励语 -->
         <view class="card card-gradient">
           <view class="encouragement-header">
-            <text class="encouragement-icon">🏆</text>
+            <image class="encouragement-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
             <text class="encouragement-title">继续加油！</text>
           </view>
           <text class="encouragement-text">{{encouragementText}}</text>

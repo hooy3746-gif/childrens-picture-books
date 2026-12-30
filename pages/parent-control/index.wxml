@@ -5,7 +5,7 @@
       <view class="card">
         <view class="page-header">
           <view class="header-row">
-            <view class="header-icon">🛡️</view>
+            <image class="header-icon emoji-icon" src="/assets/icons/1f6e1.png" mode="aspectFit" />
             <text class="page-title">家长控制</text>
           </view>
           <text class="page-subtitle">管理孩子的使用时间和内容</text>
@@ -26,7 +26,7 @@
           </view>
           <view class="config-item config-item-last">
             <text class="config-label">学习时段限制</text>
-            <switch checked="{{studyTimeLimit}}" bindchange="onToggle" data-key="studyTimeLimit" color="#f59e0b" />
+            <switch checked="{{studyTimeLimit}}" bindchange="onToggle" data-key="studyTimeLimit" color="#c97b4b" />
           </view>
         </view>
       </view>
@@ -41,11 +41,11 @@
           </view>
           <view class="config-item">
             <text class="config-label">禁用AI生成</text>
-            <switch checked="{{disableAIGeneration}}" bindchange="onToggle" data-key="disableAIGeneration" color="#f59e0b" />
+            <switch checked="{{disableAIGeneration}}" bindchange="onToggle" data-key="disableAIGeneration" color="#c97b4b" />
           </view>
           <view class="config-item config-item-last">
             <text class="config-label">仅允许收藏内容</text>
-            <switch checked="{{favoritesOnly}}" bindchange="onToggle" data-key="favoritesOnly" color="#f59e0b" />
+            <switch checked="{{favoritesOnly}}" bindchange="onToggle" data-key="favoritesOnly" color="#c97b4b" />
           </view>
         </view>
       </view>
@@ -56,15 +56,15 @@
         <view class="config-list">
           <view class="config-item">
             <text class="config-label">使用时长提醒</text>
-            <switch checked="{{usageReminder}}" bindchange="onToggle" data-key="usageReminder" color="#f59e0b" />
+            <switch checked="{{usageReminder}}" bindchange="onToggle" data-key="usageReminder" color="#c97b4b" />
           </view>
           <view class="config-item">
             <text class="config-label">就寝提醒</text>
-            <switch checked="{{bedtimeReminder}}" bindchange="onToggle" data-key="bedtimeReminder" color="#f59e0b" />
+            <switch checked="{{bedtimeReminder}}" bindchange="onToggle" data-key="bedtimeReminder" color="#c97b4b" />
           </view>
           <view class="config-item config-item-last">
             <text class="config-label">周报推送</text>
-            <switch checked="{{weeklyReport}}" bindchange="onToggle" data-key="weeklyReport" color="#f59e0b" />
+            <switch checked="{{weeklyReport}}" bindchange="onToggle" data-key="weeklyReport" color="#c97b4b" />
           </view>
         </view>
       </view>

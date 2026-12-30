@@ -11,7 +11,7 @@
             <text class="header-subtitle">记录你的每一次进步</text>
           </view>
           <view class="header-icon">
-            <text class="trophy-icon">🏆</text>
+            <image class="trophy-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
           </view>
         </view>
 
@@ -41,7 +41,7 @@
               class="category-item {{selectedCategory === item.key ? 'category-active' : ''}}"
               data-key="{{item.key}}"
               bindtap="onSelectCategory">
-              <text class="category-icon">{{item.icon === 'view-grid' ? '📊' : item.icon === 'book-open-variant' ? '📖' : item.icon === 'magnify' ? '🔍' : item.icon === 'chart-line' ? '📈' : item.icon === 'account-group' ? '👥' : item.icon === 'robot' ? '🤖' : item.icon === 'creation' ? '✨' : item.icon === 'palette-swatch' ? '🎨' : item.icon === 'account-heart' ? '❤️' : item.icon === 'compass' ? '🧭' : item.icon === 'book-multiple' ? '📚' : item.icon === 'share-variant' ? '🔗' : item.icon === 'hand-heart' ? '🤝' : item.icon === 'trophy' ? '🏆' : item.icon === 'crown' ? '👑' : '📊'}}</text>
+              <image class="category-icon emoji-icon" src="{{item.icon === 'view-grid' ? '/assets/icons/1f4ca.png' : item.icon === 'book-open-variant' ? '/assets/icons/1f4d6.png' : item.icon === 'magnify' ? '/assets/icons/1f50d.png' : item.icon === 'chart-line' ? '/assets/icons/1f4c8.png' : item.icon === 'account-group' ? '/assets/icons/1f465.png' : item.icon === 'robot' ? '/assets/icons/1f916.png' : item.icon === 'creation' ? '/assets/icons/2728.png' : item.icon === 'palette-swatch' ? '/assets/icons/1f3a8.png' : item.icon === 'account-heart' ? '/assets/icons/2764.png' : item.icon === 'compass' ? '/assets/icons/1f9ed.png' : item.icon === 'book-multiple' ? '/assets/icons/1f4da.png' : item.icon === 'share-variant' ? '/assets/icons/1f517.png' : item.icon === 'hand-heart' ? '/assets/icons/1f91d.png' : item.icon === 'trophy' ? '/assets/icons/1f3c6.png' : item.icon === 'crown' ? '/assets/icons/1f451.png' : '/assets/icons/1f4ca.png'}}" mode="aspectFit" />
               <text class="category-name {{selectedCategory === item.key ? 'category-name-active' : ''}}">{{item.name}}</text>
             </view>
           </view>
@@ -99,7 +99,7 @@
 
               <!-- 解锁时间（已解锁时显示） -->
               <view wx:if="{{item.is_unlocked && item.unlocked_date}}" class="unlock-time">
-                <text class="time-icon">🕒</text>
+                <image class="time-icon emoji-icon" src="/assets/icons/1f552.png" mode="aspectFit" />
                 <text class="time-text">解锁于 {{item.unlocked_date}}</text>
               </view>
             </view>

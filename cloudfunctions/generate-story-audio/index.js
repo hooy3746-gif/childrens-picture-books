@@ -166,13 +166,13 @@ async function batchGenerateAudio() {
           }
         })
 
-        console.log(`✅ ${story.title} 音频生成成功`)
+        console.log(` ${story.title} 音频生成成功`)
         results.success++
 
         await new Promise(resolve => setTimeout(resolve, 1000))
 
       } catch (error) {
-        console.error(`❌ ${story.title} 音频生成失败:`, error)
+        console.error(` ${story.title} 音频生成失败:`, error)
         results.failed++
         results.errors.push({
           storyId: story.id,
@@ -187,9 +187,9 @@ async function batchGenerateAudio() {
 
   console.log('\n========================================')
   console.log('音频生成完成统计:')
-  console.log(`✅ 成功：${results.success} 个`)
-  console.log(`❌ 失败：${results.failed} 个`)
-  console.log(`⏭️  跳过：${results.skipped} 个`)
+  console.log(` 成功：${results.success} 个`)
+  console.log(` 失败：${results.failed} 个`)
+  console.log(`  跳过：${results.skipped} 个`)
   console.log('========================================')
 
   if (results.errors.length > 0) {

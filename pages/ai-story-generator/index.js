@@ -4,21 +4,21 @@ Page({
   data: {
     // 主题选择
     themes: [
-      { key: 'adventure', name: '冒险', icon: '🏔️' },
-      { key: 'friendship', name: '友谊', icon: '🤝' },
-      { key: 'family', name: '亲情', icon: '👨‍‍👧' },
-      { key: 'dream', name: '梦想', icon: '⭐' },
-      { key: 'nature', name: '自然', icon: '🌿' },
-      { key: 'science', name: '科学', icon: '🔬' },
-      { key: 'fairy_tale', name: '童话', icon: '🏰' },
-      { key: 'animal', name: '动物', icon: '🐾' },
-      { key: 'space', name: '太空', icon: '🚀' },
-      { key: 'magic', name: '魔法', icon: '✨' },
-      { key: 'growth', name: '成长', icon: '🌱' },
-      { key: 'detective', name: '侦探', icon: '🔍' },
-      { key: 'food', name: '美食', icon: '🍳' },
-      { key: 'music', name: '音乐', icon: '🎵' },
-      { key: 'career', name: '职业', icon: '👨‍⚕️' }
+      { key: 'adventure', name: '冒险', icon: '/assets/icons/1f3d4.png' },
+      { key: 'friendship', name: '友谊', icon: '/assets/icons/1f91d.png' },
+      { key: 'family', name: '亲情', icon: '‍‍' },
+      { key: 'dream', name: '梦想', icon: '/assets/icons/2b50.png' },
+      { key: 'nature', name: '自然', icon: '/assets/icons/1f33f.png' },
+      { key: 'science', name: '科学', icon: '/assets/icons/1f52c.png' },
+      { key: 'fairy_tale', name: '童话', icon: '/assets/icons/1f3f0.png' },
+      { key: 'animal', name: '动物', icon: '/assets/icons/1f43e.png' },
+      { key: 'space', name: '太空', icon: '/assets/icons/1f680.png' },
+      { key: 'magic', name: '魔法', icon: '/assets/icons/2728.png' },
+      { key: 'growth', name: '成长', icon: '/assets/icons/1f331.png' },
+      { key: 'detective', name: '侦探', icon: '/assets/icons/1f50d.png' },
+      { key: 'food', name: '美食', icon: '/assets/icons/1f373.png' },
+      { key: 'music', name: '音乐', icon: '/assets/icons/1f3b5.png' },
+      { key: 'career', name: '职业', icon: '/assets/icons/1f468-200d-2695-fe0f.png' }
     ],
     selectedTheme: '',
     

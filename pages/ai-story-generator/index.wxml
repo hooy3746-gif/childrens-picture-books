@@ -15,7 +15,7 @@
           <view class="theme-item {{selectedTheme === item.key ? 'theme-selected' : ''}}" 
                 bindtap="onSelectTheme" 
                 data-theme="{{item}}">
-            <text class="theme-icon">{{item.icon}}</text>
+            <image class="theme-icon emoji-icon" src="{{item.icon}}" mode="aspectFit" />
             <text class="theme-name">{{item.name}}</text>
             <view wx:if="{{selectedTheme === item.key}}" class="theme-check">✓</view>
           </view>
@@ -76,7 +76,7 @@
                  placeholder="例如：小明、小红" 
                  maxlength="10" />
         </view>
-        <text class="config-hint">💡 输入主角名字可以让生成的动漫图片保持人物一致性</text>
+        <view class="config-hint emoji-line"><image class="emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" /><text class="emoji-line-text">输入主角名字可以让生成的动漫图片保持人物一致性</text></view>
       </view>
     </view>
 
@@ -126,7 +126,7 @@
           
           <!-- 配图描述 -->
           <view wx:if="{{storyResult.images && storyResult.images[item.index - 1]}}" class="segment-image-hint">
-            <text class="image-hint-icon">🎨</text>
+            <image class="image-hint-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
             <view class="image-hint-content">
               <text class="image-hint-label">第{{item.index}}幅配图场景：</text>
               <text class="image-hint-text">{{storyResult.images[item.index - 1].description}}</text>

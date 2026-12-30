@@ -6,7 +6,7 @@
   <view wx:if="{{sidebarVisible}}" class="sidebar">
     <view class="sidebar-header">
       <view class="sidebar-logo">
-        <text class="logo-icon">💬</text>
+        <image class="logo-icon emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
         <text class="logo-text">故事精灵</text>
       </view>
       <view class="new-chat-btn" bindtap="createNewConversation">
@@ -17,7 +17,7 @@
 
     <!-- 搜索框 -->
     <view class="search-box">
-      <text class="search-icon">🔍</text>
+      <image class="search-icon emoji-icon" src="/assets/icons/1f50d.png" mode="aspectFit" />
       <input
         class="search-input"
         placeholder="搜索对话..."
@@ -55,7 +55,7 @@
 
       <!-- 空状态 -->
       <view wx:if="{{conversations.length === 0}}" class="sidebar-empty">
-        <text class="empty-icon">📭</text>
+        <image class="empty-icon emoji-icon" src="/assets/icons/1f4ed.png" mode="aspectFit" />
         <text class="empty-text">暂无对话记录</text>
         <text class="empty-hint">点击上方按钮开始新对话</text>
       </view>
@@ -65,7 +65,7 @@
   <!-- 顶部操作栏 -->
   <view class="top-bar">
     <view class="menu-btn" bindtap="toggleSidebar">
-      <text class="menu-icon">☰</text>
+      <image class="menu-icon emoji-icon" src="/assets/icons/menu.svg" mode="aspectFit" />
     </view>
     <text class="chat-title">{{currentConversation.title || 'AI 助手'}}</text>
     <view class="top-new-btn" bindtap="createNewConversation">
@@ -78,21 +78,21 @@
     <!-- 欢迎消息（空对话时显示） -->
     <view wx:if="{{messages.length === 0}}" class="welcome-container">
       <view class="welcome-icon">
-        <text>🤖</text>
+        <image class="emoji-icon" src="/assets/icons/1f916.png" mode="aspectFit" />
       </view>
       <text class="welcome-title">你好，我是故事精灵</text>
       <text class="welcome-desc">有什么我可以帮你的吗？</text>
       <view class="welcome-tips">
         <view class="tip-item" catchtap="onTapSuggestion" data-text="我想创作一个关于小动物的冒险故事">
-          <text class="tip-icon">🐾</text>
+          <image class="tip-icon emoji-icon" src="/assets/icons/1f43e.png" mode="aspectFit" />
           <text class="tip-text">创作一个小动物冒险故事</text>
         </view>
         <view class="tip-item" catchtap="onTapSuggestion" data-text="请帮我写一个温馨的睡前故事">
-          <text class="tip-icon">🌙</text>
+          <image class="tip-icon emoji-icon" src="/assets/icons/1f319.png" mode="aspectFit" />
           <text class="tip-text">写一个温馨的睡前故事</text>
         </view>
         <view class="tip-item" catchtap="onTapSuggestion" data-text="推荐几个适合3到6岁小朋友的绘本主题">
-          <text class="tip-icon">📚</text>
+          <image class="tip-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
           <text class="tip-text">推荐绘本主题</text>
         </view>
       </view>
@@ -115,7 +115,7 @@
 
         <!-- AI头像 -->
         <view wx:if="{{item.role === 'assistant'}}" class="message-avatar">
-          <text>🤖</text>
+          <image class="emoji-icon" src="/assets/icons/1f916.png" mode="aspectFit" />
         </view>
 
         <view class="message-content">
@@ -134,7 +134,7 @@
                 data-msg-id="{{item.id}}"
                 wx:if="{{item.id !== currentPlayingMsgId}}"
               >
-                <text class="voice-icon">🔊</text>
+                <image class="voice-icon emoji-icon" src="/assets/icons/1f50a.png" mode="aspectFit" />
                 <text class="voice-label">朗读</text>
               </view>
               <view
@@ -143,7 +143,7 @@
                 data-msg-id="{{item.id}}"
                 wx:if="{{item.id === currentPlayingMsgId && ttsPlaying && !ttsPaused}}"
               >
-                <text class="voice-icon">⏸️</text>
+                <image class="voice-icon emoji-icon" src="/assets/icons/23f8.png" mode="aspectFit" />
                 <text class="voice-label">暂停</text>
               </view>
               <view
@@ -152,7 +152,7 @@
                 data-msg-id="{{item.id}}"
                 wx:if="{{item.id === currentPlayingMsgId && ttsPlaying && ttsPaused}}"
               >
-                <text class="voice-icon">▶️</text>
+                <image class="voice-icon emoji-icon" src="/assets/icons/25b6.png" mode="aspectFit" />
                 <text class="voice-label">继续</text>
               </view>
               <view
@@ -161,7 +161,7 @@
                 data-msg-id="{{item.id}}"
                 wx:if="{{item.id === currentPlayingMsgId && ttsPlaying}}"
               >
-                <text class="voice-icon">⏹️</text>
+                <image class="voice-icon emoji-icon" src="/assets/icons/23f9.png" mode="aspectFit" />
                 <text class="voice-label">停止</text>
               </view>
             </view>
@@ -175,7 +175,7 @@
 
         <!-- 用户头像 -->
         <view wx:if="{{item.role === 'user'}}" class="message-avatar user-avatar">
-          <text>👤</text>
+          <image class="emoji-icon" src="/assets/icons/1f464.png" mode="aspectFit" />
         </view>
       </view>
     </block>
@@ -183,7 +183,7 @@
     <!-- AI正在输入指示器 -->
     <view wx:if="{{isTyping}}" class="message-item message-ai">
       <view class="message-avatar">
-        <text>🤖</text>
+        <image class="emoji-icon" src="/assets/icons/1f916.png" mode="aspectFit" />
       </view>
       <view class="message-content">
         <view class="typing-indicator">
@@ -199,7 +199,7 @@
   <view class="chat-input-area">
     <!-- 语音/文字切换按钮 -->
     <view class="mode-switch-btn {{inputMode === 'voice' && !recorderSupported ? 'disabled' : ''}}" bindtap="toggleInputMode">
-      <text class="mode-icon">{{inputMode === 'voice' ? '🎤' : '⌨️'}}</text>
+      <image class="mode-icon emoji-icon" src="{{inputMode === 'voice' ? '/assets/icons/1f3a4.png' : '/assets/icons/2328.png'}}" mode="aspectFit" />
     </view>
 
     <!-- 语音模式：录音按钮 -->
@@ -255,14 +255,14 @@
 
   <!-- 录音中弹窗提示 -->
   <view wx:if="{{isRecording}}" class="recording-popup">
-    <view class="recording-popup-icon">🎙️</view>
+    <image class="recording-popup-icon emoji-icon" src="/assets/icons/1f399.png" mode="aspectFit" />
     <text class="recording-popup-timer">{{recordingSeconds}}"</text>
     <text class="recording-popup-text">正在录音，松开结束</text>
   </view>
 
   <!-- 识别中弹窗提示 -->
   <view wx:if="{{isRecognizing}}" class="recording-popup">
-    <view class="recording-popup-icon">💬</view>
+    <image class="recording-popup-icon emoji-icon" src="/assets/icons/1f4ac.png" mode="aspectFit" />
     <text class="recording-popup-timer">识别中</text>
     <text class="recording-popup-text">正在将语音转为文字...</text>
   </view>
@@ -290,15 +290,15 @@
     <view class="action-sheet-panel" catchtap="">
       <view class="action-sheet-title">选择操作</view>
       <view class="action-sheet-item" catchtap="onActionSheetCopy">
-        <text class="action-sheet-icon">📋</text>
+        <image class="action-sheet-icon emoji-icon" src="/assets/icons/1f4cb.png" mode="aspectFit" />
         <text class="action-sheet-label">复制</text>
       </view>
       <view class="action-sheet-item" catchtap="onActionSheetDelete">
-        <text class="action-sheet-icon">🗑️</text>
-        <text class="action-sheet-label" style="color: #ff4757;">删除</text>
+        <image class="action-sheet-icon emoji-icon" src="/assets/icons/1f5d1.png" mode="aspectFit" />
+        <text class="action-sheet-label" style="color: #c0503c;">删除</text>
       </view>
       <view class="action-sheet-item" catchtap="onActionSheetBatchSelect">
-        <text class="action-sheet-icon">☑️</text>
+        <image class="action-sheet-icon emoji-icon" src="/assets/icons/2611.png" mode="aspectFit" />
         <text class="action-sheet-label">多选</text>
       </view>
       <view class="action-sheet-cancel" catchtap="dismissActionSheet">

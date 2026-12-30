@@ -4,67 +4,78 @@
  */
 
 page {
-  --background-h: 48;
+  /* ---------- 底色 / 文字（暖纸底 #FFFBF4，墨色 #3B2F26） ---------- */
+  --background-h: 36;
   --background-s: 100%;
   --background-l: 98%;
-  --background: hsl(48, 100%, 98%);
-  
-  --foreground-h: 30;
-  --foreground-s: 20%;
-  --foreground-l: 20%;
-  --foreground: hsl(30, 20%, 20%);
-  
+  --background: #FFFBF4;
+
+  --foreground-h: 28;
+  --foreground-s: 22%;
+  --foreground-l: 19%;
+  --foreground: #3B2F26;
+
   --card-h: 0;
   --card-s: 0%;
   --card-l: 100%;
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(30, 20%, 20%);
-  
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(30, 20%, 20%);
-  
-  --primary-h: 45;
-  --primary-s: 95%;
-  --primary-l: 65%;
-  --primary: hsl(45, 95%, 65%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --primary-glow: hsl(50, 100%, 75%);
-  
-  --secondary-h: 160;
-  --secondary-s: 50%;
-  --secondary-l: 70%;
-  --secondary: hsl(160, 50%, 70%);
-  --secondary-foreground: hsl(0, 0%, 100%);
-  
-  --muted: hsl(48, 50%, 96%);
-  --muted-foreground: hsl(30, 10%, 55%);
-  
-  --accent: hsl(160, 50%, 70%);
-  --accent-foreground: hsl(0, 0%, 100%);
-  
-  --destructive: hsl(0, 72%, 51%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  
-  --border: hsl(48, 30%, 90%);
-  --input: hsl(0, 0%, 100%);
-  --input-border: hsl(45, 40%, 85%);
-  --input-focus: hsl(45, 95%, 65%);
-  --ring: hsl(45, 95%, 65%);
-  
-  --radius: 16rpx;
-  --gradient-warm: linear-gradient(135deg, hsl(48, 100%, 95%), hsl(45, 100%, 88%));
-  --gradient-primary: linear-gradient(135deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%));
-  --gradient-bg: linear-gradient(180deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%), hsl(48, 100%, 88%));
-  --shadow-soft: 0 8rpx 40rpx -8rpx rgba(245, 158, 11, 0.2);
-  --shadow-card: 0 8rpx 32rpx -4rpx rgba(217, 175, 113, 0.12);
-  --shadow-button: 0 4rpx 16rpx -2rpx rgba(245, 158, 11, 0.3);
+  --card: #FFFFFF;
+  --card-foreground: #3B2F26;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #3B2F26;
+
+  /* ---------- 品牌色：陶土橙（主）+ 蜂蜜金 / 鼠尾草绿 / 天空蓝 / 丁香紫（辅） ---------- */
+  --primary: #C97B4B;
+  --primary-h: 22;
+  --primary-s: 40%;
+  --primary-l: 54%;
+  --primary-foreground: #FFFFFF;
+  --primary-glow: #E2A978;
+
+  --secondary: #5E9C7F;
+  --secondary-h: 150;
+  --secondary-s: 25%;
+  --secondary-l: 49%;
+  --secondary-foreground: #FFFFFF;
+
+  --accent: #5E9C7F;
+  --accent-foreground: #FFFFFF;
+
+  --muted: #F8F1E7;
+  --muted-foreground: #8A7A6B;
+
+  --destructive: #C0503C;
+  --destructive-foreground: #FFF8F5;
+
+  --warning: #B98A2F;
+  --info: #5C86B5;
+  --success: #5E9C7F;
+
+  --border: #EFE2D2;
+  --input: #FFFFFF;
+  --input-border: #E8D6C2;
+  --input-focus: #C97B4B;
+  --ring: #C97B4B;
+
+  --radius: 24rpx;
+  --gradient-warm: linear-gradient(135deg, #FFF6EA, #FDEBD9);
+  --gradient-primary: linear-gradient(135deg, #C97B4B, #D9A05F);
+  --gradient-bg: linear-gradient(180deg, #FFF6EA, #FFFBF4 60%, #FFF4E8);
+  --shadow-soft: 0 8rpx 32rpx -8rpx rgba(140, 96, 56, 0.16);
+  --shadow-card: 0 12rpx 36rpx -8rpx rgba(140, 96, 56, 0.14);
+  --shadow-button: 0 8rpx 22rpx -4rpx rgba(201, 123, 75, 0.32);
+
+  /* ---------- 字体 / 行高（系统可商用中文字体，正文 30rpx / 1.6 倍行高） ---------- */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-size-body: 30rpx;
+  --line-height-body: 1.6;
 
   background-color: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 28rpx;
-  line-height: 1.5;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
 }
 
 view, text, image {
@@ -85,7 +96,7 @@ button::after {
 
 /* 渐变文字效果 */
 .gradient-text {
-  background: linear-gradient(135deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%));
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -450,20 +461,34 @@ button::after {
 
 /* 主按钮样式 */
 .btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
   background: var(--gradient-primary);
   color: var(--primary-foreground);
-  border-radius: 16rpx;
+  border-radius: 999rpx;
   padding: 24rpx 48rpx;
   font-size: 32rpx;
   font-weight: 600;
   text-align: center;
   box-shadow: var(--shadow-button);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+  opacity: 0.92;
 }
 
 .btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
   background: var(--muted);
   color: var(--foreground);
-  border-radius: 16rpx;
+  border-radius: 999rpx;
   padding: 24rpx 48rpx;
   font-size: 32rpx;
   font-weight: 600;
@@ -540,7 +565,7 @@ button::after {
 
 .privacy-modal-header {
   padding: 64rpx 64rpx 48rpx;
-  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
 }
 
 .privacy-modal-title {
@@ -567,7 +592,7 @@ button::after {
 
 .privacy-modal-highlight {
   background: #FEF3C7;
-  border-left: 8rpx solid #F59E0B;
+  border-left: 8rpx solid #c97b4b;
   border-radius: 24rpx;
   padding: 48rpx;
   margin: 48rpx 0;
@@ -576,7 +601,7 @@ button::after {
 .privacy-modal-highlight-title {
   font-size: 32rpx;
   font-weight: 600;
-  color: #F59E0B;
+  color: #c97b4b;
   display: block;
   margin-bottom: 32rpx;
 }
@@ -599,7 +624,7 @@ button::after {
 
 .privacy-modal-link-text {
   font-size: 28rpx;
-  color: #F59E0B;
+  color: #c97b4b;
   font-weight: 600;
 }
 
@@ -627,7 +652,7 @@ button::after {
 }
 
 .privacy-modal-btn-agree {
-  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  background: linear-gradient(135deg, #c97b4b, #d9a05f);
   color: #ffffff;
   box-shadow: 0 8rpx 24rpx rgba(245, 158, 11, 0.4);
 }
@@ -765,3 +790,55 @@ button::after {
     max-height: 1200rpx;
   }
 }
+
+/* ============================================================
+ * Design System v2 · 温暖绘本馆（全页面共享基础件）
+ * 层级：ds-h1 / ds-h2 / ds-h3 / ds-body / ds-caption
+ * 触控：按钮 min-height 88rpx；正文 30rpx / 行高 1.6
+ * ============================================================ */
+
+.ds-h1 { font-size: 44rpx; font-weight: 800; line-height: 1.3; color: var(--foreground); letter-spacing: 1rpx; }
+.ds-h2 { font-size: 34rpx; font-weight: 700; line-height: 1.35; color: var(--foreground); }
+.ds-h3 { font-size: 30rpx; font-weight: 600; line-height: 1.4; color: var(--foreground); }
+.ds-body { font-size: 30rpx; line-height: 1.6; color: var(--foreground); }
+.ds-caption { font-size: 24rpx; line-height: 1.5; color: var(--muted-foreground); }
+.ds-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ds-card { background: var(--card); border-radius: 28rpx; padding: 32rpx; box-shadow: var(--shadow-card); border: 2rpx solid var(--border); }
+.ds-card-flat { background: var(--card); border-radius: 28rpx; padding: 32rpx; border: 2rpx solid var(--border); }
+
+.ds-btn { display: flex; align-items: center; justify-content: center; min-height: 88rpx; padding: 0 44rpx; border-radius: 999rpx; font-size: 30rpx; font-weight: 600; line-height: 1.2; transition: transform 0.15s ease, opacity 0.15s ease; }
+.ds-btn:active, .ds-btn-hover { transform: scale(0.985); opacity: 0.92; }
+.ds-btn-primary { background: var(--gradient-primary); color: var(--primary-foreground); box-shadow: var(--shadow-button); }
+.ds-btn-secondary { background: var(--muted); color: var(--foreground); }
+.ds-btn-ghost { background: #FBEDE2; color: var(--primary); }
+
+.ds-tag { display: inline-flex; align-items: center; padding: 6rpx 18rpx; border-radius: 999rpx; font-size: 24rpx; line-height: 1.4; background: var(--muted); color: var(--muted-foreground); }
+.ds-tag-accent { background: #FBEDE2; color: var(--primary); }
+
+.ds-empty { display: flex; flex-direction: column; align-items: center; padding: 72rpx 40rpx; text-align: center; }
+.ds-empty-icon { font-size: 84rpx; line-height: 1; margin-bottom: 20rpx; opacity: 0.9; }
+.ds-empty-title { font-size: 32rpx; font-weight: 600; color: var(--foreground); }
+.ds-empty-desc { margin-top: 10rpx; font-size: 26rpx; line-height: 1.6; color: var(--muted-foreground); }
+
+.ds-skeleton { background: linear-gradient(90deg, #F3EADF 25%, #FBF5EC 37%, #F3EADF 63%); background-size: 400% 100%; animation: ds-skeleton-shimmer 1.4s ease infinite; border-radius: 16rpx; }
+.ds-skeleton-line { height: 28rpx; margin-bottom: 16rpx; }
+.ds-skeleton-block { height: 220rpx; }
+@keyframes ds-skeleton-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+.ds-tap { transition: transform 0.15s ease, opacity 0.15s ease; }
+.ds-tap-active { transform: scale(0.98); opacity: 0.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton { animation: none; }
+}
+
+/* ============================================================
+ * Design System v2 · 平板适配补充（保持既有断点）
+ * ============================================================ */
+/* ============================================================
+ * 图标：原 emoji 已全部替换为 assets/icons 下的 PNG / SVG 图标
+ * ============================================================ */
+.emoji-icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex-shrink: 0; }
+.emoji-line { display: flex; align-items: center; }
+.emoji-line-text { flex: 1; min-width: 0; }

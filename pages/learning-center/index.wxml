@@ -6,7 +6,7 @@
       <!-- 页面标题 -->
       <view class="header-card">
         <view class="header-icon-row">
-          <text class="header-icon">🎓</text>
+          <image class="header-icon emoji-icon" src="/assets/icons/1f393.png" mode="aspectFit" />
           <text class="page-title">学习中心</text>
         </view>
         <text class="page-subtitle">记录成长每一步，发现更多可能</text>
@@ -16,7 +16,7 @@
       <view class="section-card" bindtap="goToAbilityTest">
         <view class="card-inner">
           <view class="card-left">
-            <text class="card-icon">🎯</text>
+            <image class="card-icon emoji-icon" src="/assets/icons/1f3af.png" mode="aspectFit" />
             <view class="card-text-area">
               <text class="card-title">阅读能力测试</text>
               <text class="card-desc">多维度评估阅读理解能力</text>
@@ -30,7 +30,7 @@
       <view class="section-card" bindtap="goToAbilityReport">
         <view class="card-inner">
           <view class="card-left">
-            <text class="card-icon">📈</text>
+            <image class="card-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" />
             <view class="card-text-area">
               <text class="card-title">能力分析报告</text>
               <text class="card-desc">查看详细能力雷达与建议</text>
@@ -44,7 +44,7 @@
       <view class="section-card" bindtap="goToDataAnalytics">
         <view class="card-inner">
           <view class="card-left">
-            <text class="card-icon">📉</text>
+            <image class="card-icon emoji-icon" src="/assets/icons/1f4c9.png" mode="aspectFit" />
             <view class="card-text-area">
               <text class="card-title">数据分析</text>
               <text class="card-desc">量化评估与成长追踪</text>
@@ -58,7 +58,7 @@
       <view class="section-card" bindtap="goToReadingReport">
         <view class="card-inner">
           <view class="card-left">
-            <text class="card-icon">📚</text>
+            <image class="card-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
             <view class="card-text-area">
               <text class="card-title">阅读报告</text>
               <text class="card-desc">阅读习惯与偏好分析</text>
@@ -72,7 +72,7 @@
       <view class="section-card" bindtap="goToAchievements">
         <view class="card-inner">
           <view class="card-left">
-            <text class="card-icon">🏆</text>
+            <image class="card-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
             <view class="card-text-area">
               <text class="card-title">成就中心</text>
               <text class="card-desc">查看学习成就与徽章</text>
@@ -86,7 +86,7 @@
       <view class="section-card" bindtap="goToFavorites">
         <view class="card-inner">
           <view class="card-left">
-            <text class="card-icon">⭐</text>
+            <image class="card-icon emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
             <view class="card-text-area">
               <text class="card-title">我的收藏</text>
               <text class="card-desc">收藏的故事与绘本</text>
@@ -100,7 +100,7 @@
       <view class="section-card">
         <view class="card-inner">
           <view class="timeline-header">
-            <text class="card-icon">📅</text>
+            <image class="card-icon emoji-icon" src="/assets/icons/1f4c5.png" mode="aspectFit" />
             <text class="card-title">成长时间轴</text>
           </view>
           <view class="timeline-content" wx:if="{{timelineEvents.length > 0}}">
