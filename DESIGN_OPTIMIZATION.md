@@ -250,3 +250,15 @@ page {
 - 结构：暖光氛围底（3 团弥散光）→ 220rpx 品牌 Logo 卡片（白色渐变 + 柔光阴影，内嵌 `/assets/icons/1f4d6.png`）→ 「灵犀绘梦」68rpx 渐变标题 → 副标题「AI 陪伴，绘出童年梦想」→ 底部「和孩子一起，读一个温暖的小故事」→ 右上「跳过」胶囊
 - 动效：入场 0.5s 淡入 + 轻微上浮（一次性，非循环装饰）；约 2.2s 后 `wx.switchTab` 进首页（失败回退 `reLaunch`），点「跳过」立即进入
 - `index.json`: `navigationStyle: custom` + `disableScroll: true` + `backgroundColor: #FFFBF4`；跳过按钮用 `env(safe-area-inset-top)` 适配刘海
+
+---
+
+## 十四、个人中心 v3 + 编辑个人信息页 + 学习中心 v3
+
+**个人中心 `pages/profile`**
+- 顶部改为「头像横条」：头像 + 昵称 + 手机号 + ›，整条可点 → 跳转新页面 `pages/profile-edit/index`（编辑头像/昵称/性别/联系方式，`chooseAvatar` / `type="nickname"` / `gender` picker，沿用 `dbService.updateProfile` 即时保存）
+- 快捷入口改为 **金刚区 4×2**（我的绘本 / 阅读报告 / 成就勋章 / 环保成就 / 每日签到 / 我的收藏 / 家长中心 / 意见反馈）
+- 保留：阅读统计、阅读偏好、退出登录
+
+**学习中心 `pages/learning-center`**
+- 去掉纵向列表（`section-card` 列表），改为：推荐测评主 CTA 大卡（阅读能力测试）+ 「测评与报告」2 列卡片网格（能力分析报告 / 数据分析 / 阅读报告）+ 「我的收获」2 列（我的收藏 / 成就中心）+ 成长时间轴卡片

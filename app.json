@@ -7,6 +7,7 @@
     "pages/story-detail/index",
     "pages/parent-center/index",
     "pages/profile/index",
+    "pages/profile-edit/index",
     "pages/reading-report/index",
     "pages/favorites/index",
     "pages/achievements/index",

@@ -386,5 +386,13 @@ Page({
   handleMyPictureBooks: function() { wx.navigateTo({ url: '/pages/my-picture-books/index' }); },
   handleEcoAchievements: function() { wx.navigateTo({ url: '/pages/eco-achievements/index' }); },
   handlePrivacyPolicy: function() { wx.navigateTo({ url: '/pages/privacy-policy/index' }); },
-  handleUserAgreement: function() { wx.navigateTo({ url: '/pages/user-agreement/index' }); }
+  handleUserAgreement: function() { wx.navigateTo({ url: '/pages/user-agreement/index' }); },
+
+  // 头像横条 -> 编辑个人信息
+  handleEditProfile: function() { wx.navigateTo({ url: '/pages/profile-edit/index' }); },
+  // 金刚区
+  handleDailyCheckin: function() { wx.navigateTo({ url: '/pages/daily-checkin/index' }); },
+  handleFavorites: function() { wx.navigateTo({ url: '/pages/favorites/index' }); },
+  handleParentCenter: function() { wx.switchTab({ url: '/pages/parent-center/index' }); },
+  handleFeedback: function() { wx.navigateTo({ url: '/pages/feedback/index' }); }
 });

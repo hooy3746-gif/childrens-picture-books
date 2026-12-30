@@ -65,40 +65,52 @@
 
     <!-- 登录用户视图 -->
     <view wx:if="{{!loading && !isGuest}}" class="user-container">
-      <!-- 用户信息卡片 -->
-      <view class="user-card">
-        <!-- 头像 -->
-        <view class="avatar-section">
-          <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-            <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
-            <view wx:else class="avatar-placeholder">
-              <image class="placeholder-text emoji-icon" src="/assets/icons/1f464.png" mode="aspectFit" />
-            </view>
-          </button>
-          <text class="avatar-hint">点击更换头像</text>
+      <!-- 顶部：头像横条（点击进入编辑个人信息） -->
+      <view class="profile-avatar-strip" bindtap="handleEditProfile" hover-class="ds-tap-active">
+        <image wx:if="{{avatarUrl}}" class="strip-avatar" src="{{avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="strip-avatar strip-avatar-empty">
+          <image class="strip-avatar-icon emoji-icon" src="/assets/icons/1f464.png" mode="aspectFit" />
         </view>
-
-        <!-- 昵称 -->
-        <view class="nickname-section">
-          <text class="section-label">昵称</text>
-          <input class="nickname-input" type="nickname" placeholder="请选择您的昵称" value="{{nickname}}" bindchange="onChooseNickname" />
+        <view class="strip-body">
+          <text class="strip-name">{{nickname || '点击设置昵称'}}</text>
+          <text class="strip-sub">{{phone ? phone : '点击编辑个人信息'}}</text>
         </view>
+        <text class="strip-arrow">›</text>
+      </view>
 
-        <!-- 性别 -->
-        <view class="info-section">
-          <text class="section-label">性别</text>
-          <picker mode="selector" range="{{genders}}" value="{{selectedGender}}" bindchange="handleGenderChange">
-            <view class="picker-box">
-              <text class="picker-text">{{genders[selectedGender]}}</text>
-              <text class="picker-arrow">▼</text>
-            </view>
-          </picker>
+      <!-- 金刚区：常用功能 4×2 -->
+      <view class="profile-kk">
+        <view class="kk-item" bindtap="handleMyPictureBooks" hover-class="ds-tap-active">
+          <image class="kk-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
+          <text class="kk-name">我的绘本</text>
         </view>
-
-        <!-- 联系方式 -->
-        <view class="info-section">
-          <text class="section-label">联系方式</text>
-          <text class="info-text">{{phone || '未设置'}}</text>
+        <view class="kk-item" bindtap="handleViewReport" hover-class="ds-tap-active">
+          <image class="kk-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
+          <text class="kk-name">阅读报告</text>
+        </view>
+        <view class="kk-item" bindtap="handleViewAchievements" hover-class="ds-tap-active">
+          <image class="kk-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
+          <text class="kk-name">成就勋章</text>
+        </view>
+        <view class="kk-item" bindtap="handleEcoAchievements" hover-class="ds-tap-active">
+          <image class="kk-icon emoji-icon" src="/assets/icons/1f333.png" mode="aspectFit" />
+          <text class="kk-name">环保成就</text>
+        </view>
+        <view class="kk-item" bindtap="handleDailyCheckin" hover-class="ds-tap-active">
+          <image class="kk-icon emoji-icon" src="/assets/icons/1f4c5.png" mode="aspectFit" />
+          <text class="kk-name">每日签到</text>
+        </view>
+        <view class="kk-item" bindtap="handleFavorites" hover-class="ds-tap-active">
+          <image class="kk-icon emoji-icon" src="/assets/icons/2764.png" mode="aspectFit" />
+          <text class="kk-name">我的收藏</text>
+        </view>
+        <view class="kk-item" bindtap="handleParentCenter" hover-class="ds-tap-active">
+          <image class="kk-icon emoji-icon" src="/assets/icons/1f469-200d-1f3eb.png" mode="aspectFit" />
+          <text class="kk-name">家长中心</text>
+        </view>
+        <view class="kk-item" bindtap="handleFeedback" hover-class="ds-tap-active">
+          <image class="kk-icon emoji-icon" src="/assets/icons/1f4dd.png" mode="aspectFit" />
+          <text class="kk-name">意见反馈</text>
         </view>
       </view>
 
@@ -160,46 +172,6 @@
               <text class="picker-arrow">▼</text>
             </view>
           </picker>
-        </view>
-      </view>
-
-      <!-- 快捷入口 -->
-      <view class="menu-card">
-        <text class="card-title">快捷入口</text>
-        <view class="menu-item" bindtap="handleMyPictureBooks">
-          <image class="menu-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
-          <text class="menu-text">我的绘本</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-divider"></view>
-        <view class="menu-item" bindtap="handleViewReport">
-          <image class="menu-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
-          <text class="menu-text">查看阅读报告</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-divider"></view>
-        <view class="menu-item" bindtap="handleViewAchievements">
-          <image class="menu-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
-          <text class="menu-text">查看成就勋章</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-divider"></view>
-        <view class="menu-item" bindtap="handleEcoAchievements">
-          <image class="menu-icon emoji-icon" src="/assets/icons/1f333.png" mode="aspectFit" />
-          <text class="menu-text">环保成就</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-divider"></view>
-        <view class="menu-item" bindtap="handlePrivacyPolicy">
-          <image class="menu-icon emoji-icon" src="/assets/icons/1f512.png" mode="aspectFit" />
-          <text class="menu-text">隐私保护指引</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-divider"></view>
-        <view class="menu-item" bindtap="handleUserAgreement">
-          <image class="menu-icon emoji-icon" src="/assets/icons/1f4c4.png" mode="aspectFit" />
-          <text class="menu-text">用户服务协议</text>
-          <text class="menu-arrow">›</text>
         </view>
       </view>
 
