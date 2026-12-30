@@ -1,5 +1,5 @@
 {
-  "name": "wcode-proxy",
+  "name": "ai-proxy",
   "version": "1.0.0",
   "description": "微信云函数 AI 代理，转发绘本和对话请求到外部 AI 服务",
   "main": "index.js",

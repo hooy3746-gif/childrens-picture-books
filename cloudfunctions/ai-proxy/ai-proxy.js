@@ -14,7 +14,6 @@ const {
   MIMO_TEXT_CHUNK_SIZE,
   MIMO_CONCURRENCY,
   getMimoApiKey,
-  getWcodeApiKey,
   mapMimoError,
   isMimoRetryableError,
   getRetryDelay,
@@ -33,9 +32,8 @@ cloud.init({
 
 const db = cloud.database()
 
-const API_KEY = getWcodeApiKey()
 const MIMO_KEY = getMimoApiKey()
-console.log('[ai-proxy] 模块加载完成，万码云密钥:', API_KEY ? '已配置' : '缺失', '，MiMo密钥:', MIMO_KEY ? '已配置' : '缺失', '，Agnes密钥:', agnesClient.maskKey(agnesConfig.getAgnesApiKey()))
+console.log('[ai-proxy] 模块加载完成，MiMo密钥:', MIMO_KEY ? '已配置' : '缺失', '，Agnes密钥:', agnesClient.maskKey(agnesConfig.getAgnesApiKey()))
 const REQUIRED_VISION_SOURCE_BYTES = Math.floor(4.5 * 1024 * 1024)
 const MIN_VISION_SOURCE_BYTES = 80 * 1024
 const CLOUD_OPERATION_TIMEOUT_MS = 45000
@@ -49,24 +47,10 @@ const CONVERSATION_MESSAGES_COLLECTION = 'ai_conversation_messages'
 // 文本（agnes-3.0-flash）、图片（agnes-image-2.5-flash）统一走 Agnes AI 官方接口：
 //   文本 https://api.agnes-ai.cn/v1/chat/completions
 //   图片 https://api.agnes-ai.cn/v1/images/generations（文生图 / 图生图 / 多图合成共用）
-// audioToText（语音识别）仍使用万码云；textToAudio（TTS）使用小米 MiMo。
-const ACTION_CONFIG = {
-  chatCompletions: {
-    url: agnesConfig.AGNES_ENDPOINTS.chat
-  },
-  visionTransform: {
-    url: agnesConfig.AGNES_ENDPOINTS.image
-  },
-  textToImageGenerate: {
-    url: agnesConfig.AGNES_ENDPOINTS.image
-  },
-  audioToText: {
-    url: 'https://wcode.net/api/audio/gpt/audio-to-text/v3/transcription'
-  },
-  textToAudio: {
-    url: MIMO_TTS_ENDPOINT
-  }
-}
+// 语音（TTS 合成 textToAudio / ASR 识别 audioToText）走小米 MiMo：https://api.xiaomimimo.com/v1/chat/completions
+const MIMO_CHAT_ENDPOINT = MIMO_TTS_ENDPOINT
+// MiMo 语音识别模型（中英双语 + 多方言，OpenAI 兼容 chat/completions，input_audio 内容块传音频）
+const MIMO_ASR_MODEL = 'mimo-v2.5-asr'
 
 function buildAssetId(prefix = 'img') {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
@@ -398,7 +382,7 @@ function toTimestamp(value) {
 }
 
 /**
- * 调用 Agnes Image 2.5 Flash，并转换成旧版 wcode 图片响应的结构
+ * 调用 Agnes Image 2.5 Flash，并转换成旧版图片响应的结构
  * （旧代码读取的是 response.data.status === 'success' 且 response.data.data.image_urls）
  */
 async function requestAgnesImageAsLegacyResponse(options) {
@@ -625,7 +609,7 @@ function createAiProxyHandlers(options = {}) {
         file_size: null,
         width: null,
         height: null,
-        provider: 'wcode',
+        provider: 'agnes',
         source_file_id: options.sourceFileId || null,
         source_url: remoteUrl,
         prompt: options.prompt || null,
@@ -652,7 +636,7 @@ function createAiProxyHandlers(options = {}) {
         file_size: null,
         width: null,
         height: null,
-        provider: 'wcode',
+        provider: 'agnes',
         source_file_id: options.sourceFileId || null,
         source_url: remoteUrl,
         prompt: options.prompt || null,
@@ -806,7 +790,7 @@ function createAiProxyHandlers(options = {}) {
           metadata: {
             ...metadata,
             pageIndex: typeof metadata.pageIndex === 'number' ? metadata.pageIndex : null,
-            provider: 'wcode',
+            provider: 'agnes',
             action: 'visionTransformFromCloud'
           }
         })
@@ -935,7 +919,7 @@ function createAiProxyHandlers(options = {}) {
           prompt: data && data.prompt,
           metadata: {
             ...metadata,
-            provider: 'wcode',
+            provider: 'agnes',
             action: 'textToImageGenerateToCloud'
           }
         })
@@ -1031,7 +1015,7 @@ function createAiProxyHandlers(options = {}) {
       result_headers: {},
       error_message: '',
       status_code: ASYNC_IMAGE_JOB_STATUS_CODE,
-      provider: 'wcode',
+      provider: 'agnes',
       created_at: db.serverDate(),
       updated_at: db.serverDate(),
       started_at: null,
@@ -1401,75 +1385,16 @@ function createAiProxyHandlers(options = {}) {
       return handleTextToImageGenerateToCloud(data)
     }
 
-    return (async () => {
-      if (!action || !ACTION_CONFIG[action]) {
-        const error = `不支持的代理动作: ${action || 'empty'}`
-        return {
-          success: false,
-          statusCode: 400,
-          error,
-          data: {
-            error_message: error
-          },
-          headers: {}
-        }
-      }
-
-      if (!API_KEY) {
-        const error = 'AI API 密钥缺失'
-        return {
-          success: false,
-          statusCode: 500,
-          error,
-          data: {
-            error_message: error
-          },
-          headers: {}
-        }
-      }
-
-      try {
-        const config = ACTION_CONFIG[action]
-        const response = await requestJson(
-          config.url,
-          data,
-          {
-            Authorization: `Bearer ${API_KEY}`
-          },
-          tag
-        )
-
-        const success = response.statusCode >= 200 && response.statusCode < 300
-        const errorMessage = success ? '' : extractErrorMessage(response.data, 'AI 代理请求失败')
-
-        console.log(`[${tag}] 请求完成:`, {
-          action,
-          statusCode: response.statusCode,
-          success
-        })
-
-        return {
-          success,
-          statusCode: response.statusCode,
-          data: response.data,
-          headers: response.headers,
-          error: errorMessage
-        }
-      } catch (error) {
-        const errorMessage = error && error.message ? error.message : 'AI 代理请求异常'
-        console.error(`[${tag}] 请求失败:`, action, errorMessage)
-
-        return {
-          success: false,
-          statusCode: 500,
-          error: errorMessage,
-          data: {
-            error_message: errorMessage
-          },
-          headers: {}
-        }
-      }
-    })()
+    const error = `不支持的代理动作: ${action || 'empty'}`
+    return {
+      success: false,
+      statusCode: 400,
+      error,
+      data: {
+        error_message: error
+      },
+      headers: {}
+    }
   }
 
   async function handleSubmitTtsJob(data) {
@@ -2225,11 +2150,94 @@ function createAiProxyHandlers(options = {}) {
     }
   }
 
+  /* ==================== 小米 MiMo 语音识别（ASR） ==================== */
+  // 文档：https://mimo.mi.com/models/zh-CN/mimo-v2.5-asr
+  // 与 TTS 共用 chat/completions 端点：messages 里用 input_audio 内容块传音频 Data URI
+
+  function inferAudioMime(fileIdOrName) {
+    const lower = String(fileIdOrName || '').toLowerCase()
+    if (lower.indexOf('.wav') > -1) return 'audio/wav'
+    if (lower.indexOf('.m4a') > -1) return 'audio/mp4'
+    if (lower.indexOf('.aac') > -1) return 'audio/aac'
+    if (lower.indexOf('.ogg') > -1) return 'audio/ogg'
+    if (lower.indexOf('.pcm') > -1) return 'audio/pcm'
+    return 'audio/mpeg' // 小程序录音默认 mp3
+  }
+
+  function buildAudioDataUri(base64, fileNameOrId) {
+    return 'data:' + inferAudioMime(fileNameOrId) + ';base64,' + base64
+  }
+
+  function extractAsrText(data) {
+    const choice = data && data.choices && data.choices[0]
+    const message = choice && choice.message
+    if (!message) return ''
+    const content = message.content
+    if (typeof content === 'string') return content.trim()
+    if (Array.isArray(content)) {
+      return content
+        .map((part) => (typeof part === 'string' ? part : part && part.text ? part.text : ''))
+        .join('')
+        .trim()
+    }
+    return ''
+  }
+
+  /**
+   * 调用小米 MiMo 语音识别（mimo-v2.5-asr）
+   * 返回 { success, statusCode, text, error, raw }
+   */
+  async function callMimoAsr(audioDataUri, options) {
+    const opts = options || {}
+    var mimoApiKey = getMimoApiKey()
+    if (!mimoApiKey) {
+      return { success: false, statusCode: 500, text: '', error: 'MiMo API Key 未配置，请在云开发环境变量或 tts-config.json 中配置 MIMO_API_KEY', raw: null }
+    }
+
+    const requestData = {
+      model: MIMO_ASR_MODEL,
+      messages: [
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'input_audio',
+              input_audio: { data: audioDataUri }
+            }
+          ]
+        }
+      ],
+      asr_options: { language: opts.language || 'auto' }
+    }
+
+    try {
+      const response = await requestJson(MIMO_CHAT_ENDPOINT, requestData, { 'api-key': mimoApiKey }, tag, opts.timeoutMs || 120000)
+
+      const success = response.statusCode >= 200 && response.statusCode < 300
+      if (!success) {
+        let errorMessage = extractErrorMessage(response.data, '语音识别失败（' + response.statusCode + '）')
+        if (response.statusCode === 402) {
+          errorMessage = '语音识别服务余额不足（小米 MiMo ASR 按小时计费，请先充值）'
+        }
+        return { success: false, statusCode: response.statusCode, text: '', error: errorMessage, raw: response.data }
+      }
+
+      const text = extractAsrText(response.data)
+      if (!text) {
+        return { success: false, statusCode: 502, text: '', error: '未识别到有效语音内容', raw: response.data }
+      }
+
+      return { success: true, statusCode: 200, text: text, error: '', raw: response.data }
+    } catch (error) {
+      return { success: false, statusCode: 500, text: '', error: error && error.message ? error.message : '语音识别请求异常', raw: null }
+    }
+  }
+
   async function handleRecognizeVoiceWithFileID(data) {
-    const { fileID, model = 'paraformer-v2', fileFormat } = data
-    
-    console.log(`[${tag}] 开始通过 fileID 进行语音识别，模型:`, model)
-    
+    const { fileID } = data || {}
+
+    console.log(`[${tag}] 开始通过 fileID 进行语音识别（MiMo ${MIMO_ASR_MODEL}）`)
+
     if (!fileID) {
       return {
         success: false,
@@ -2240,52 +2248,24 @@ function createAiProxyHandlers(options = {}) {
         }
       }
     }
-    
+
     try {
-      // 1. 通过 fileID 获取临时下载链接
-      console.log(`[${tag}] 获取云存储临时链接，fileID:`, fileID)
-      const tempUrlResult = await withTimeout(
-        cloud.getTempFileURL({
-          fileList: [fileID]
-        }),
+      // 1. 下载云存储里的录音文件
+      const downloadRes = await withTimeout(
+        cloud.downloadFile({ fileID: fileID }),
         CLOUD_OPERATION_TIMEOUT_MS,
-        '获取云存储临时链接超时'
+        '下载录音文件超时'
       )
-      
-      const file = tempUrlResult.fileList && tempUrlResult.fileList[0]
-      if (!file || file.status !== 0 || !file.tempFileURL) {
-        throw new Error('获取云存储临时链接失败: ' + (file && file.statusMessage ? file.statusMessage : '未知错误'))
+      const audioBuffer = downloadRes.fileContent
+      if (!audioBuffer || !audioBuffer.length) {
+        throw new Error('录音文件为空')
       }
-      
-      const tempFileURL = file.tempFileURL
-      console.log(`[${tag}] 获取临时链接成功，开始调用 ASR API`)
-      
-      // 2. 调用 ASR API
-      const requestData = {
-        file: tempFileURL,
-        model: model
-      }
-      
-      if (fileFormat) {
-        requestData.file_format = fileFormat
-      }
-      
-      const response = await requestJson(
-        ACTION_CONFIG.audioToText.url,
-        requestData,
-        {
-          Authorization: `Bearer ${API_KEY}`
-        },
-        tag,
-        120000
-      )
-      
-      const success = response.statusCode >= 200 && response.statusCode < 300 && response.data && response.data.status === 'success'
-      const errorMessage = success ? '' : extractErrorMessage(response.data, '语音识别失败')
-      
-      console.log(`[${tag}] ASR API 调用完成:`, { success, statusCode: response.statusCode })
-      
-      // 3. 清理云存储文件（可选）
+
+      // 2. 转为 Data URI 调用 MiMo ASR
+      const audioDataUri = buildAudioDataUri(audioBuffer.toString('base64'), fileID)
+      const asrResult = await callMimoAsr(audioDataUri, { timeoutMs: 120000 })
+
+      // 3. 清理云存储里的临时音频文件（可选，不影响识别结果）
       try {
         await cloud.deleteFile({
           fileList: [fileID]
@@ -2294,18 +2274,32 @@ function createAiProxyHandlers(options = {}) {
       } catch (cleanupErr) {
         console.warn(`[${tag}] 清理临时文件失败（不影响识别结果）:`, cleanupErr.message)
       }
-      
+
+      if (!asrResult.success) {
+        return {
+          success: false,
+          statusCode: asrResult.statusCode,
+          error: asrResult.error,
+          data: { status: 'failed', error_message: asrResult.error },
+          headers: {}
+        }
+      }
+
       return {
-        success,
-        statusCode: response.statusCode,
-        data: response.data || { status: 'failed', error_message: errorMessage },
-        headers: response.headers || {},
-        error: errorMessage
+        success: true,
+        statusCode: 200,
+        data: {
+          status: 'success',
+          text: asrResult.text,
+          data: { text: asrResult.text, model: MIMO_ASR_MODEL }
+        },
+        headers: {},
+        error: ''
       }
     } catch (error) {
       const errorMessage = error && error.message ? error.message : '语音识别请求异常'
       console.error(`[${tag}] 语音识别失败:`, errorMessage)
-      
+
       return {
         success: false,
         statusCode: 500,
@@ -2318,10 +2312,10 @@ function createAiProxyHandlers(options = {}) {
   }
 
   async function handleAudioToText(data) {
-    const { file, model = 'paraformer-v2', file_format } = data
-    
-    console.log(`[${tag}] 开始语音识别，模型:`, model, ', 文件格式:', file_format || '自动检测')
-    
+    const { file } = data || {}
+
+    console.log(`[${tag}] 开始语音识别（MiMo ${MIMO_ASR_MODEL}）`)
+
     if (!file) {
       return {
         success: false,
@@ -2332,44 +2326,47 @@ function createAiProxyHandlers(options = {}) {
         }
       }
     }
-    
+
     try {
-      const requestData = {
-        file: file,
-        model: model
+      let audioDataUri = ''
+
+      if (String(file).indexOf('data:audio') === 0) {
+        audioDataUri = String(file)
+      } else {
+        // file 是音频 URL：下载后转 Data URI
+        const downloaded = await requestBinary(file)
+        const contentType = (downloaded.contentType || '').split(';')[0].trim()
+        const mime = contentType && contentType.indexOf('audio') === 0 ? contentType : inferAudioMime(file)
+        audioDataUri = 'data:' + mime + ';base64,' + downloaded.buffer.toString('base64')
       }
-      
-      if (file_format) {
-        requestData.file_format = file_format
+
+      const asrResult = await callMimoAsr(audioDataUri, { timeoutMs: 120000 })
+
+      if (!asrResult.success) {
+        return {
+          success: false,
+          statusCode: asrResult.statusCode,
+          error: asrResult.error,
+          data: { status: 'failed', error_message: asrResult.error },
+          headers: {}
+        }
       }
-      
-      console.log(`[${tag}] 调用 ASR API...`)
-      const response = await requestJson(
-        ACTION_CONFIG.audioToText.url,
-        requestData,
-        {
-          Authorization: `Bearer ${API_KEY}`
-        },
-        tag,
-        120000
-      )
-      
-      const success = response.statusCode >= 200 && response.statusCode < 300 && response.data && response.data.status === 'success'
-      const errorMessage = success ? '' : extractErrorMessage(response.data, '语音识别失败')
-      
-      console.log(`[${tag}] ASR API 调用完成:`, { success, statusCode: response.statusCode })
-      
+
       return {
-        success,
-        statusCode: response.statusCode,
-        data: response.data || { status: 'failed', error_message: errorMessage },
-        headers: response.headers || {},
-        error: errorMessage
+        success: true,
+        statusCode: 200,
+        data: {
+          status: 'success',
+          text: asrResult.text,
+          data: { text: asrResult.text, model: MIMO_ASR_MODEL }
+        },
+        headers: {},
+        error: ''
       }
     } catch (error) {
       const errorMessage = error && error.message ? error.message : '语音识别请求异常'
       console.error(`[${tag}] 语音识别失败:`, errorMessage)
-      
+
       return {
         success: false,
         statusCode: 500,
@@ -2456,7 +2453,7 @@ function createAiProxyHandlers(options = {}) {
       try {
         console.log('[mimoTtsRequest] 第 ' + (attempt + 1) + '/' + MIMO_MAX_RETRIES + ' 次请求, requestId:', requestId)
         var response = await requestJson(
-          ACTION_CONFIG.textToAudio.url,
+          MIMO_TTS_ENDPOINT,
           requestData,
           { 'api-key': mimoApiKey },
           tag,
@@ -3352,75 +3349,16 @@ function createAiProxyHandlers(options = {}) {
       return handleUploadAudioToCloud(data)
     }
 
-    return (async () => {
-      if (!action || !ACTION_CONFIG[action]) {
-        const error = `不支持的代理动作: ${action || 'empty'}`
-        return {
-          success: false,
-          statusCode: 400,
-          error,
-          data: {
-            error_message: error
-          },
-          headers: {}
-        }
-      }
-
-      if (!API_KEY) {
-        const error = 'AI API 密钥缺失'
-        return {
-          success: false,
-          statusCode: 500,
-          error,
-          data: {
-            error_message: error
-          },
-          headers: {}
-        }
-      }
-
-      try {
-        const config = ACTION_CONFIG[action]
-        const response = await requestJson(
-          config.url,
-          data,
-          {
-            Authorization: `Bearer ${API_KEY}`
-          },
-          tag
-        )
-
-        const success = response.statusCode >= 200 && response.statusCode < 300
-        const errorMessage = success ? '' : extractErrorMessage(response.data, 'AI 代理请求失败')
-
-        console.log(`[${tag}] 请求完成:`, {
-          action,
-          statusCode: response.statusCode,
-          success
-        })
-
-        return {
-          success,
-          statusCode: response.statusCode,
-          data: response.data,
-          headers: response.headers,
-          error: errorMessage
-        }
-      } catch (error) {
-        const errorMessage = error && error.message ? error.message : 'AI 代理请求异常'
-        console.error(`[${tag}] 请求失败:`, action, errorMessage)
-
-        return {
-          success: false,
-          statusCode: 500,
-          error: errorMessage,
-          data: {
-            error_message: errorMessage
-          },
-          headers: {}
-        }
-      }
-    })()
+    const error = `不支持的代理动作: ${action || 'empty'}`
+    return {
+      success: false,
+      statusCode: 400,
+      error,
+      data: {
+        error_message: error
+      },
+      headers: {}
+    }
   }
 
   return {

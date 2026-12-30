@@ -1,5 +1,5 @@
 {
-  "name": "wcode-proxy",
+  "name": "ai-proxy",
   "version": "1.0.0",
   "description": "AI 代理云函数配置",
   "timeout": 600,
@@ -8,8 +8,7 @@
   "memorySize": 1024,
   "envVariables": {
     "AGNES_API_KEY": "",
-    "MIMO_API_KEY": "",
-    "WCODE_API_KEY": ""
+    "MIMO_API_KEY": ""
   },
   "triggers": [],
   "permissions": {

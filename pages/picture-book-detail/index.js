@@ -181,7 +181,7 @@ Page({
     
     // 调用云函数进行TTS合成（带云存储缓存）
     wx.cloud.callFunction({
-      name: 'wcode-proxy',
+      name: 'ai-proxy',
       data: {
         action: 'textToAudio',
         data: {

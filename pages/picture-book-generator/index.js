@@ -1,4 +1,4 @@
-const wcodeApi = require('../../utils/wcode-api.js');
+const aiApi = require('../../utils/ai-api.js');
 const dbService = require('../../utils/db-service.js');
 
 Page({
@@ -230,14 +230,14 @@ Page({
 
       const childAge = that.getAgeFromAgeGroup(that.data.childAgeIndex);
 
-      console.log('[绘本生成] 开始调用万码云API生成Q版形象');
+      console.log('[绘本生成] 开始调用 Agnes 图生图生成Q版形象');
       console.log('[绘本生成] 参数:', {
         imageUrl: uploadResult.fileID,
         childName: that.data.childName,
         childAge: childAge
       });
 
-      return wcodeApi.generateQVersion({
+      return aiApi.generateQVersion({
         imageUrl: uploadResult.fileID,
         childName: that.data.childName,
         childAge: childAge
@@ -376,7 +376,7 @@ Page({
 
     // 调用API生成完整故事
     setTimeout(function() {
-      wcodeApi.generateStoryPages({
+      aiApi.generateStoryPages({
         theme: themeToUse,
         childName: that.data.childName,
         childAge: childAge
@@ -474,7 +474,7 @@ Page({
     }
 
     // 调用API优化图片，用Q版图片链接作为源
-    wcodeApi.transformImageForStory({
+    aiApi.transformImageForStory({
       sourceUrl: that.data.qVersionImage, // 用Q版第三方链接作为源
       prompt: imagePrompt,
       context: '这是绘本《' + (that.data.storyTitle || '我的绘本') + '》第' + pageNum + '页的插画，主角是同一个Q版小朋友，请保持角色形象、画风和构图一致',

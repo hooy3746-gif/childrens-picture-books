@@ -1,4 +1,4 @@
-var CLOUD_FUNCTION_NAME = 'wcode-proxy'
+var CLOUD_FUNCTION_NAME = 'ai-proxy'
 
 var TTS_POLL_INTERVAL_MS = 3000
 var TTS_MAX_POLL_ATTEMPTS = 60

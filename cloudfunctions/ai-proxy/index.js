@@ -1,7 +1,7 @@
 const {createAiProxyHandlers} = require('./ai-proxy')
 
 const proxyHandlers = createAiProxyHandlers({
-  tag: 'wcode-proxy'
+  tag: 'ai-proxy'
 })
 
 exports.main = (event) => {

@@ -6,7 +6,6 @@ try {
 }
 
 var mimoConf = (ttsConfig && ttsConfig.mimo) || {}
-var wcodeConf = (ttsConfig && ttsConfig.wcode) || {}
 
 var MIMO_API_BASE = mimoConf.apiBase || 'https://api.xiaomimimo.com/v1'
 var MIMO_TTS_ENDPOINT = MIMO_API_BASE + '/chat/completions'
@@ -118,19 +117,6 @@ function getMimoApiKey() {
 
   if (mimoConf.apiKey) {
     return mimoConf.apiKey
-  }
-
-  return ''
-}
-
-function getWcodeApiKey() {
-  var apiKey = getEnvValue('WCODE_API_KEY', 'DOUBAO_API_KEY', 'TARO_APP_DOUBAO_API_KEY')
-  if (apiKey) {
-    return apiKey
-  }
-
-  if (wcodeConf.apiKey) {
-    return wcodeConf.apiKey
   }
 
   return ''
@@ -408,7 +394,6 @@ module.exports = {
   MIMO_ERROR_CATEGORIES: MIMO_ERROR_CATEGORIES,
   MIMO_TEXT_CHUNK_SIZE: MIMO_TEXT_CHUNK_SIZE,
   getMimoApiKey: getMimoApiKey,
-  getWcodeApiKey: getWcodeApiKey,
   mapMimoError: mapMimoError,
   extractApiErrorMessage: extractApiErrorMessage,
   isMimoRetryableError: isMimoRetryableError,

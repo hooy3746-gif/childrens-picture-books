@@ -8,7 +8,7 @@ App({
     userInfo: null,
     isLoggedIn: false,
     cloudInitialized: false,
-    doubaoConfigChecked: false
+    aiConfigChecked: false
   },
 
   onLaunch: function () {
@@ -21,7 +21,7 @@ App({
     this.initWechatCloud();
 
     // 检查 AI 配置
-    this.checkDoubaoConfig();
+    this.checkAiConfig();
 
     // 自动登录
     this.autoLogin();
@@ -132,19 +132,10 @@ App({
     }
   },
 
-  // 检查 AI 配置
-  checkDoubaoConfig: function () {
-    const API_KEY = ''; // API Key 已迁移至云函数环境变量管理，请勿在客户端代码中硬编码密钥
-
-    if (API_KEY) {
-      const keyPrefix = API_KEY.substring(0, 15);
-      const keySuffix = API_KEY.substring(API_KEY.length - 4);
-      console.log('[配置] 当前API密钥: ' + keyPrefix + '...' + keySuffix);
-      console.log('[配置] 密钥长度: ' + API_KEY.length);
-      this.globalData.doubaoConfigChecked = true;
-    } else {
-      console.error('[配置] API_KEY 未设置');
-    }
+  // 检查 AI 配置（API Key 统一由云函数环境变量管理，客户端不保存任何密钥）
+  checkAiConfig: function () {
+    console.log('[配置] AI 请求统一由云函数 ai-proxy 代理，API Key 请在云函数环境变量中配置');
+    this.globalData.aiConfigChecked = true;
   },
 
   // 自动登录

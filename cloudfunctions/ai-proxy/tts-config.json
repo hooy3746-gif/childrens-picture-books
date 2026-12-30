@@ -9,8 +9,5 @@
     "textChunkSize": 2000,
     "maxConcurrentRequests": 5,
     "queueTimeout": 300000
-  },
-  "wcode": {
-    "apiKey": ""
   }
 }

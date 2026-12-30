@@ -2,18 +2,18 @@
 
 > 本次改动涉及：文本模型 / 图片模型 / 视频接口 / 提示词引导 / 每日签到 / 家长中心声音克隆与音色设计。
 
-## 一、模型与接口替换（云端 `wcode-proxy`）
+## 一、模型与接口替换（云端 `ai-proxy`）
 
 | 能力 | 之前 | 现在 | 模型 |
 | - | - | - | - |
-| 文本（聊天、故事生成、提示词优化） | `https://wcode.net/api/gpt/v1/chat/completions` | `https://api.agnes-ai.cn/v1/chat/completions` | `agnes-3.0-flash` |
-| 文生图 | `https://wcode.net/api/vision/gpt/text-to-image/v3/generate` | `https://api.agnes-ai.cn/v1/images/generations` | `agnes-image-2.5-flash` |
-| 图生图 / 多图合成 | `https://wcode.net/api/vision/gpt/cvse/v2/transform` | 同上（`extra_body.image`） | `agnes-image-2.5-flash` |
+| 文本（聊天、故事生成、提示词优化） | 旧第三方代理 | `https://api.agnes-ai.cn/v1/chat/completions` | `agnes-3.0-flash` |
+| 文生图 | 旧第三方代理 | `https://api.agnes-ai.cn/v1/images/generations` | `agnes-image-2.5-flash` |
+| 图生图 / 多图合成 | 旧第三方代理 | 同上（`extra_body.image`） | `agnes-image-2.5-flash` |
 | 视频（新增） | — | 创建 `POST /v1/videos`，查询 `GET /agnesapi?video_id=&model_name=` | `agnes-video-2.5-flash` |
-| 语音识别 | wcode（保留） | 不变 | paraformer-v2 |
+| 语音识别 | 旧第三方代理 | 小米 MiMo：`POST https://api.xiaomimimo.com/v1/chat/completions`（`input_audio` 内容块） | `mimo-v2.5-asr` |
 | TTS | 小米 MiMo（新密钥） | 不变 | mimo-v2.5-tts / -voiceclone / -voicedesign |
 
-新增文件（`cloudfunctions/wcode-proxy/`）：
+新增文件（`cloudfunctions/ai-proxy/`）：
 
 - `agnes-config.js`：Agnes 端点、模型名、尺寸/比例约束、视频分段算法 `planVideoSegments`、提示词优化 system prompt（按文档推荐结构）。
 - `agnes-client.js`：文本 / 图片 / 视频 / 提示词优化的 HTTPS 客户端。
@@ -21,7 +21,9 @@
 
 `ai-proxy.js` 的改动：
 
-- `ACTION_CONFIG` 的 chatCompletions / visionTransform / textToImageGenerate 指向 Agnes；
+- 文本动作 `chatCompletions` / `streamChat` 走 `handleAgnesChatCompletions` / `handleStreamChat`（`agnes-3.0-flash`）；图片动作走 `handleVisionTransformFromCloud` / `handleTextToImageGenerateToCloud`（`agnes-image-2.5-flash`）；
+- 旧第三方代理的通用转发分支、相关 API Key 环境变量与配置已全部移除（旧平台的 key 读取函数、配置段、旧平台诊断文档一并清理）；
+- 语音识别 `audioToText` / `recognizeVoiceWithFileID` 改走小米 MiMo `mimo-v2.5-asr`：录音下载 → Data URI → `chat/completions` 的 `input_audio` 内容块；
 - `handleVisionTransformFromCloud`（图生图）改为 Agnes 图片接口 + `extra_body.image`，云存储图片下载后转 Data URI Base64 传入；
 - `handleTextToImageGenerateToCloud`（文生图 / 图生图 / 多图合成）改为 Agnes 图片接口（`size` 档位 + `ratio`，`response_format` 放进 `extra_body`，不再传 `tags:["img2img"]`）；
 - `handleStreamChat`、新增 `handleAgnesChatCompletions` 走 `agnes-3.0-flash`；
@@ -33,14 +35,14 @@
 
 密钥：
 
-- Agnes：`AGNES_API_KEY`（wcode-proxy / ai-image-job-worker / wechat-login 的 `config.json` + `agnes-config.json`）。
+- Agnes：`AGNES_API_KEY`（ai-proxy / ai-image-job-worker / wechat-login 的 `config.json` + `agnes-config.json`）。
 - MiMo：`MIMO_API_KEY`、`tts-config.json.mimo.apiKey` 已换成新密钥（通过云函数环境变量 `MIMO_API_KEY` 配置）。
 
 ## 二、前端（小程序）
 
-### 1. `utils/wcode-api.js`
+### 1. `utils/ai-api.js`
 
-- `WCODE_CONFIG.LLM_MODEL = 'agnes-3.0-flash'`、`IMAGE_MODEL = 'agnes-image-2.5-flash'`、`VIDEO_MODEL = 'agnes-video-2.5-flash'`；
+- `AI_CONFIG.LLM_MODEL = 'agnes-3.0-flash'`、`IMAGE_MODEL = 'agnes-image-2.5-flash'`、`VIDEO_MODEL = 'agnes-video-2.5-flash'`；
 - 新增 `optimizeImagePrompt()`（提示词润色，失败回退原提示词）、`generateImage()`（文生图 / 图生图 / 多图合成）、`createVideoTask()`、`queryVideoTask()`、`planVideoSegments()`；
 - `generateQVersion()`、`transformImageForStory()` 先润色提示词再走 Agnes 图生图（`size:1K, ratio:1:1`）。
 
@@ -92,7 +94,7 @@
 
 ## 四、部署注意
 
-1. 重新上传云函数：`wcode-proxy`（新增 agnes-*.js / agnes-config.json）、`ai-image-job-worker`、`wechat-login`；
+1. 重新上传云函数：`ai-proxy`（新增 agnes-*.js / agnes-config.json）、`ai-image-job-worker`、`wechat-login`；
 2. 新增并上传云函数：`daily-checkin`（`cloudfunctions/daily-checkin`）；
 3. 集合 `daily_checkins`、`ai_video_jobs` 会在首次调用时自动创建（`init-database` 的 COLLECTIONS 也已加入）；
 4. 若云开发控制台环境变量里旧值还在，请确认 `AGNES_API_KEY`、`MIMO_API_KEY` 为新值（配置文件已写好）。

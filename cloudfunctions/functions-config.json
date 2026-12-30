@@ -75,7 +75,7 @@
       "envVariables": {},
       "triggers": []
     },
-    "wcode-proxy": {
+    "ai-proxy": {
       "name": "AI 代理云函数",
       "timeout": 600,
       "runtime": "Nodejs16.13",

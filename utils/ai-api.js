@@ -1,16 +1,16 @@
 /**
- * AI 服务调用封装（通过云函数 wcode-proxy 转发，避免微信小程序域名白名单问题）
+ * AI 服务调用封装（通过云函数 ai-proxy 转发，避免微信小程序域名白名单问题）
  *
  * 文本模型：agnes-3.0-flash        （提示词优化 / 故事生成 / AI 聊天）
  * 图片模型：agnes-image-2.5-flash  （文生图 / 图生图 / 多图合成）
  * 视频模型：agnes-video-2.5-flash  （绘本动画视频，按镜头分段生成后拼接播放）
  */
 
-const WCODE_CONFIG = {
+const AI_CONFIG = {
   LLM_MODEL: 'agnes-3.0-flash',
   IMAGE_MODEL: 'agnes-image-2.5-flash',
   VIDEO_MODEL: 'agnes-video-2.5-flash',
-  CLOUD_FUNCTION_NAME: 'wcode-proxy',
+  CLOUD_FUNCTION_NAME: 'ai-proxy',
   // 图片尺寸档位与宽高比（Agnes Image 2.5 Flash 文档）
   IMAGE_SIZES: ['1K', '2K', '3K', '4K'],
   IMAGE_RATIOS: ['1:1', '3:4', '4:3', '16:9', '9:16', '2:3', '3:2', '21:9'],
@@ -25,10 +25,10 @@ function callCloudFunction(action, data, options) {
   var opts = options || {}
   var timeoutMs = opts.timeout || 60000
 
-  console.log('[万码云API] 调用云函数:', {
+  console.log('[AI服务] 调用云函数:', {
     action: action,
     hasData: !!data,
-    cloudFunctionName: WCODE_CONFIG.CLOUD_FUNCTION_NAME,
+    cloudFunctionName: AI_CONFIG.CLOUD_FUNCTION_NAME,
     timeout: timeoutMs
   })
 
@@ -38,14 +38,14 @@ function callCloudFunction(action, data, options) {
     }, timeoutMs)
 
     wx.cloud.callFunction({
-      name: WCODE_CONFIG.CLOUD_FUNCTION_NAME,
+      name: AI_CONFIG.CLOUD_FUNCTION_NAME,
       data: {
         action: action,
         data: data
       },
       success: function(response) {
         clearTimeout(timerId)
-        console.log('[万码云API] 云函数返回:', {
+        console.log('[AI服务] 云函数返回:', {
           action: action,
           result: response.result
         })
@@ -56,13 +56,13 @@ function callCloudFunction(action, data, options) {
           resolve(result)
         } else {
           var errorMessage = result.error || '云函数调用失败'
-          console.error('[万码云API] 云函数失败:', errorMessage)
+          console.error('[AI服务] 云函数失败:', errorMessage)
           reject(new Error(errorMessage))
         }
       },
       fail: function(error) {
         clearTimeout(timerId)
-        console.error('[万码云API] 云函数调用异常:', error)
+        console.error('[AI服务] 云函数调用异常:', error)
         var errorMessage = (error && error.errMsg) || '云函数调用失败'
         reject(new Error(errorMessage))
       }
@@ -77,23 +77,23 @@ function callCloudFunctionWithRetry(action, data, retryCount) {
     let retryIndex = 0
 
     function tryCall() {
-      console.log('[万码云API] 第', retryIndex + 1, '次尝试调用云函数:', action)
+      console.log('[AI服务] 第', retryIndex + 1, '次尝试调用云函数:', action)
 
       callCloudFunction(action, data)
         .then(function(result) {
-          console.log('[万码云API] 第', retryIndex + 1, '次尝试成功')
+          console.log('[AI服务] 第', retryIndex + 1, '次尝试成功')
           resolve(result)
         })
         .catch(function(error) {
-          console.error('[万码云API] 第', retryIndex + 1, '次尝试失败:', error)
+          console.error('[AI服务] 第', retryIndex + 1, '次尝试失败:', error)
 
           retryIndex++
 
           if (retryIndex >= maxRetries) {
-            console.error('[万码云API] 重试', maxRetries, '次后仍然失败')
+            console.error('[AI服务] 重试', maxRetries, '次后仍然失败')
             reject(error)
           } else {
-            console.log('[万码云API] 等待', 1000 * retryIndex, '毫秒后重试...')
+            console.log('[AI服务] 等待', 1000 * retryIndex, '毫秒后重试...')
             setTimeout(tryCall, 1000 * retryIndex)
           }
         })
@@ -107,7 +107,7 @@ function pollAsyncJob(jobId, maxAttempts, interval) {
   maxAttempts = maxAttempts || 120
   interval = interval || 1000
 
-  console.log('[万码云API] 开始轮询任务状态:', jobId)
+  console.log('[AI服务] 开始轮询任务状态:', jobId)
 
   return new Promise(function(resolve, reject) {
     let attempts = 0
@@ -124,19 +124,19 @@ function pollAsyncJob(jobId, maxAttempts, interval) {
         const data = result.data || {}
 
         if (data.status === 'success') {
-          console.log('[万码云API] 任务完成!')
+          console.log('[AI服务] 任务完成!')
           resolve(result)
           return
         }
 
         if (data.status === 'failed') {
-          console.error('[万码云API] 任务失败')
+          console.error('[AI服务] 任务失败')
           const errorMsg = (data.data && data.data.error_message) || '任务失败'
           reject(new Error(errorMsg))
           return
         }
 
-        console.log('[万码云API] 任务状态:', data.status, '进度:', attempts, '/', maxAttempts)
+        console.log('[AI服务] 任务状态:', data.status, '进度:', attempts, '/', maxAttempts)
 
         if (attempts >= maxAttempts) {
           reject(new Error('任务超时，请稍后查看'))
@@ -145,7 +145,7 @@ function pollAsyncJob(jobId, maxAttempts, interval) {
 
         setTimeout(checkStatus, interval)
       }).catch(function(error) {
-        console.error('[万码云API] 检查任务状态出错:', error)
+        console.error('[AI服务] 检查任务状态出错:', error)
 
         if (attempts >= maxAttempts) {
           reject(error)
@@ -165,18 +165,18 @@ function chatCompletions(messages, options) {
   const temperature = options.temperature || 0.7
   const maxTokens = options.maxTokens || 2000
 
-  console.log('[万码云API] 聊天请求（通过云函数）:', {
-    model: WCODE_CONFIG.LLM_MODEL,
+  console.log('[AI服务] 聊天请求（通过云函数）:', {
+    model: AI_CONFIG.LLM_MODEL,
     messageCount: messages.length
   })
 
   return callCloudFunction('chatCompletions', {
-    model: WCODE_CONFIG.LLM_MODEL,
+    model: AI_CONFIG.LLM_MODEL,
     messages: messages,
     temperature: temperature,
     max_tokens: maxTokens
   }).then(function(result) {
-    console.log('[万码云API] 聊天返回:', {
+    console.log('[AI服务] 聊天返回:', {
       success: result.success
     })
 
@@ -197,7 +197,7 @@ function chatCompletions(messages, options) {
 }
 
 function generateStory(params) {
-  console.log('[万码云API] 生成故事（通过云函数）:', params)
+  console.log('[AI服务] 生成故事（通过云函数）:', params)
 
   const systemPrompt = buildStoryPrompt(params)
   let userContent = '请为' + params.ageGroup + '的孩子创作一个关于"' + params.theme + '"的' + (params.storyType === 'featured' ? '精选' : '互动') + '故事。'
@@ -242,7 +242,7 @@ function generateStory(params) {
       throw new Error(response.error || '生成故事失败')
     }
   }).catch(function(error) {
-    console.error('[万码云API] 生成故事失败:', error)
+    console.error('[AI服务] 生成故事失败:', error)
     return {
       success: false,
       error: error.message || '生成故事失败'
@@ -301,7 +301,7 @@ function extractImageFromJobResult(jobResult) {
   const imageUrls = innerData.provider_image_urls || innerData.image_urls || []
   const storedAssets = innerData.stored_assets || []
 
-  console.log('[万码云API] 提取图片信息，第三方链接:', imageUrls)
+  console.log('[AI服务] 提取图片信息，第三方链接:', imageUrls)
 
   if (imageUrls.length > 0) {
     return {
@@ -380,7 +380,7 @@ function buildQVersionPrompt(childName, childAge) {
 }
 
 function saveImageAssetRecord(assetData) {
-  console.log('[万码云API] 保存图片资产记录:', assetData)
+  console.log('[AI服务] 保存图片资产记录:', assetData)
 
   return callCloudFunction('saveImageAssetRecord', assetData)
 }
@@ -394,7 +394,7 @@ function processAsyncImageJob(jobId) {
 }
 
 function generatePictureBook(params) {
-  console.log('[万码云API] 生成绘本（通过云函数）:', params)
+  console.log('[AI服务] 生成绘本（通过云函数）:', params)
 
   return new Promise(function(resolve, reject) {
     try {
@@ -412,7 +412,7 @@ function generatePictureBook(params) {
 }
 
 function generateStoryPages(params) {
-  console.log('[万码云API] 生成绘本故事:', params)
+  console.log('[AI服务] 生成绘本故事:', params)
 
   const theme = params.theme || '冒险'
   const childName = params.childName || '小朋友'
@@ -421,7 +421,7 @@ function generateStoryPages(params) {
   const prompt = '给' + childAge + '的孩子' + childName + '，写关于"' + theme + '"的5个故事片段。每个片段50字左右，配场景描述。返回JSON格式：{"title":"标题","pages":[{"text":"内容","scene":"场景"},...]}'
 
   const data = {
-    model: WCODE_CONFIG.LLM_MODEL,
+    model: AI_CONFIG.LLM_MODEL,
     messages: [
       {
         role: 'user',
@@ -438,7 +438,7 @@ function generateStoryPages(params) {
       throw new Error(result.error || '故事生成失败')
     }
 
-    console.log('[万码云API] 故事生成结果:', result)
+    console.log('[AI服务] 故事生成结果:', result)
 
     var storyData
 
@@ -448,11 +448,11 @@ function generateStoryPages(params) {
         storyData = JSON.parse(content)
       }
     } catch (e) {
-      console.error('[万码云API] 解析故事失败:', e)
+      console.error('[AI服务] 解析故事失败:', e)
     }
 
     if (!storyData || !storyData.pages || storyData.pages.length < 5) {
-      console.log('[万码云API] 使用备用故事生成')
+      console.log('[AI服务] 使用备用故事生成')
       storyData = generateFallbackStoryPages(theme, childName, childAge)
     }
 
@@ -462,7 +462,7 @@ function generateStoryPages(params) {
       pages: storyData.pages
     }
   }).catch(function(error) {
-    console.error('[万码云API] 故事生成失败:', error)
+    console.error('[AI服务] 故事生成失败:', error)
     return {
       success: false,
       error: error.message || '故事生成失败，请重试',
@@ -568,7 +568,7 @@ function callCloudFunctionRaw(action, data, options) {
     }, timeoutMs)
 
     wx.cloud.callFunction({
-      name: WCODE_CONFIG.CLOUD_FUNCTION_NAME,
+      name: AI_CONFIG.CLOUD_FUNCTION_NAME,
       data: {
         action: action,
         data: data
@@ -708,9 +708,9 @@ function queryVideoTask(videoId) {
  * 例：20 秒 → [10, 10]；30 秒 → [10, 10, 10]；16 秒 → [8, 8]；12 秒 → [12]
  */
 function planVideoSegments(totalSeconds) {
-  var min = WCODE_CONFIG.VIDEO_SECONDS_MIN
-  var max = WCODE_CONFIG.VIDEO_SECONDS_MAX
-  var maxTotal = WCODE_CONFIG.VIDEO_MAX_TOTAL_SECONDS
+  var min = AI_CONFIG.VIDEO_SECONDS_MIN
+  var max = AI_CONFIG.VIDEO_SECONDS_MAX
+  var maxTotal = AI_CONFIG.VIDEO_MAX_TOTAL_SECONDS
   var total = Math.round(Number(totalSeconds) || 0)
   if (isNaN(total) || total <= 0) total = min
   total = Math.min(maxTotal, Math.max(min, total))
@@ -727,7 +727,7 @@ function planVideoSegments(totalSeconds) {
 }
 
 module.exports = {
-  WCODE_CONFIG: WCODE_CONFIG,
+  AI_CONFIG: AI_CONFIG,
   chatCompletions: chatCompletions,
   generateStory: generateStory,
   generateQVersion: generateQVersion,

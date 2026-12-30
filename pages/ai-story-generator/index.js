@@ -1,4 +1,4 @@
-var wcodeApi = require('../../utils/wcode-api.js');
+var aiApi = require('../../utils/ai-api.js');
 
 Page({
   data: {
@@ -291,7 +291,7 @@ Page({
       prompt += ' 故事主角名字叫"' + childName + '"。';
     }
 
-    return wcodeApi.chatCompletions([
+    return aiApi.chatCompletions([
       {
         role: 'system',
         content: '你是一位专业的儿童故事作家。请用简单、温暖、富有想象力的语言创作儿童故事片段。每段约100字。'
@@ -325,7 +325,7 @@ Page({
       ' 风格要求：可爱的动漫风格，色彩明亮温馨，线条简洁流畅，适合4-6岁儿童。' +
       ' 画面要求：清晰展示主角形象，背景简洁但富有细节，突出故事场景和氛围。';
 
-    return wcodeApi.chatCompletions([
+    return aiApi.chatCompletions([
       {
         role: 'system',
         content: '你是一位专业的儿童绘本插画师。请根据故事内容，用简洁的语言描述一幅适合儿童绘本的配图场景，约50字。请描述画面中的人物动作、表情、背景和氛围。'
@@ -403,7 +403,7 @@ Page({
     
     wx.showLoading({ title: '正在生成绘本...', mask: true });
     
-    wcodeApi.generateStoryPages({
+    aiApi.generateStoryPages({
       theme: this.getThemeName(theme),
       childName: this.data.childName || '小朋友',
       childAge: this.data.childAge || '4-6岁'

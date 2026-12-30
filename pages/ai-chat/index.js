@@ -1,4 +1,4 @@
-var CLOUD_FUNCTION_NAME = 'wcode-proxy'
+var CLOUD_FUNCTION_NAME = 'ai-proxy'
 
 function simpleHash(str) {
   var hash = 0
@@ -710,7 +710,7 @@ Page({
 
       return callCloudFunction('recognizeVoiceWithFileID', {
         fileID: fileID,
-        model: 'paraformer-v2'
+        model: 'mimo-v2.5-asr'
       })
     }).then(function (recognizeRes) {
       wx.hideLoading()

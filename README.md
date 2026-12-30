@@ -20,7 +20,7 @@
 ├─ utils/                          API / 数据库 / 语音服务封装
 ├─ assets/                         静态资源
 └─ cloudfunctions/                 微信云函数（Node.js）
-   ├─ wcode-proxy/                 AI 代理：文本 / 图片 / 视频 / TTS / 聊天
+   ├─ ai-proxy/                 AI 代理：文本 / 图片 / 视频 / TTS / 聊天
    ├─ daily-checkin/               每日签到
    ├─ ai-image-job-worker/         图片异步任务处理
    └─ ...                          其他业务云函数
@@ -34,7 +34,7 @@
 | 图片（文生图 / 图生图 / 多图合成） | `agnes-image-2.5-flash` | Agnes AI |
 | 视频（文生视频 / 参考图生视频） | `agnes-video-2.5-flash` | Agnes AI |
 | 语音合成 / 声音克隆 / 音色设计 | `mimo-v2.5-tts` / `-voiceclone` / `-voicedesign` | 小米 MiMo |
-| 语音识别 | `paraformer-v2` | wcode |
+| 语音识别 | `mimo-v2.5-asr` | 小米 MiMo |
 
 ## 配置（重要）
 
@@ -43,11 +43,10 @@
 | 环境变量 | 说明 |
 | - | - |
 | `AGNES_API_KEY` | Agnes AI API Key（文本 / 图片 / 视频） |
-| `MIMO_API_KEY` | 小米 MiMo TTS API Key |
-| `WCODE_API_KEY` | wcode.net API Key（语音识别） |
+| `MIMO_API_KEY` | 小米 MiMo API Key（TTS 语音合成 / 声音克隆 / 音色设计 / 语音识别） |
 | `WX_SECRET` | 微信小程序 AppSecret（wechat-login 云函数） |
 
-对应配置文件：`cloudfunctions/wcode-proxy/config.json`、`agnes-config.json`、`tts-config.json`，`cloudfunctions/ai-image-job-worker/config.json`，`cloudfunctions/wechat-login/config.json`，以及 `cloudfunctions/functions-config.json`。
+对应配置文件：`cloudfunctions/ai-proxy/config.json`、`agnes-config.json`、`tts-config.json`，`cloudfunctions/ai-image-job-worker/config.json`，`cloudfunctions/wechat-login/config.json`，以及 `cloudfunctions/functions-config.json`。
 
 ## 本地运行
 

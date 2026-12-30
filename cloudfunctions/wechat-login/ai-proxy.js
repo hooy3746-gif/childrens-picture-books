@@ -11,7 +11,6 @@ cloud.init({
 const db = cloud.database()
 
 console.log('[ai-proxy] Agnes 密钥:', agnesClient.maskKey(agnesConfig.getAgnesApiKey()))
-const API_KEY = process.env.DOUBAO_API_KEY || process.env.WCODE_API_KEY || process.env.TARO_APP_DOUBAO_API_KEY || ''
 const REQUIRED_VISION_SOURCE_BYTES = Math.floor(4.5 * 1024 * 1024)
 const MIN_VISION_SOURCE_BYTES = 80 * 1024
 const CLOUD_OPERATION_TIMEOUT_MS = 45000
@@ -20,21 +19,9 @@ const ASYNC_IMAGE_JOB_COLLECTION = 'ai_image_jobs'
 const ASYNC_IMAGE_JOB_STATUS_CODE = 202
 const ASYNC_IMAGE_JOB_STALE_PROCESSING_MS = 120000
 
-// 文本（agnes-3.0-flash）与图片（agnes-image-2.5-flash）统一走 Agnes AI 官方接口
-const ACTION_CONFIG = {
-  chatCompletions: {
-    url: agnesConfig.AGNES_ENDPOINTS.chat
-  },
-  visionTransform: {
-    url: agnesConfig.AGNES_ENDPOINTS.image
-  },
-  textToImageGenerate: {
-    url: agnesConfig.AGNES_ENDPOINTS.image
-  }
-}
 
 /**
- * 调用 Agnes Image 2.5 Flash，并转换成旧版 wcode 图片响应的结构
+ * 调用 Agnes Image 2.5 Flash，并转换成旧版图片响应的结构
  * （旧代码读取的是 response.data.status === 'success' 且 response.data.data.image_urls）
  */
 async function requestAgnesImageAsLegacyResponse(options) {
@@ -507,7 +494,7 @@ function createAiProxyHandlers(options = {}) {
       file_size: null,
       width: null,
       height: null,
-      provider: 'wcode',
+      provider: 'agnes',
       source_file_id: options.sourceFileId || null,
       source_url: remoteUrl,
       prompt: options.prompt || null,
@@ -638,7 +625,7 @@ function createAiProxyHandlers(options = {}) {
           metadata: {
             ...metadata,
             pageIndex: typeof metadata.pageIndex === 'number' ? metadata.pageIndex : null,
-            provider: 'wcode',
+            provider: 'agnes',
             action: 'visionTransformFromCloud'
           }
         })
@@ -746,7 +733,7 @@ function createAiProxyHandlers(options = {}) {
           prompt: data && data.prompt,
           metadata: {
             ...metadata,
-            provider: 'wcode',
+            provider: 'agnes',
             action: 'textToImageGenerateToCloud'
           }
         })
@@ -842,7 +829,7 @@ function createAiProxyHandlers(options = {}) {
       result_headers: {},
       error_message: '',
       status_code: ASYNC_IMAGE_JOB_STATUS_CODE,
-      provider: 'wcode',
+      provider: 'agnes',
       created_at: db.serverDate(),
       updated_at: db.serverDate(),
       started_at: null,
@@ -1213,75 +1200,16 @@ function createAiProxyHandlers(options = {}) {
       return handleTextToImageGenerateToCloud(data)
     }
 
-    return (async () => {
-      if (!action || !ACTION_CONFIG[action]) {
-        const error = `不支持的代理动作: ${action || 'empty'}`
-        return {
-          success: false,
-          statusCode: 400,
-          error,
-          data: {
-            error_message: error
-          },
-          headers: {}
-        }
-      }
-
-      if (!API_KEY) {
-        const error = 'AI API 密钥缺失'
-        return {
-          success: false,
-          statusCode: 500,
-          error,
-          data: {
-            error_message: error
-          },
-          headers: {}
-        }
-      }
-
-      try {
-        const config = ACTION_CONFIG[action]
-        const response = await requestJson(
-          config.url,
-          data,
-          {
-            Authorization: `Bearer ${API_KEY}`
-          },
-          tag
-        )
-
-        const success = response.statusCode >= 200 && response.statusCode < 300
-        const errorMessage = success ? '' : extractErrorMessage(response.data, 'AI 代理请求失败')
-
-        console.log(`[${tag}] 请求完成:`, {
-          action,
-          statusCode: response.statusCode,
-          success
-        })
-
-        return {
-          success,
-          statusCode: response.statusCode,
-          data: response.data,
-          headers: response.headers,
-          error: errorMessage
-        }
-      } catch (error) {
-        const errorMessage = error && error.message ? error.message : 'AI 代理请求异常'
-        console.error(`[${tag}] 请求失败:`, action, errorMessage)
-
-        return {
-          success: false,
-          statusCode: 500,
-          error: errorMessage,
-          data: {
-            error_message: errorMessage
-          },
-          headers: {}
-        }
-      }
-    })()
+    const error = `不支持的代理动作: ${action || 'empty'}`
+    return {
+      success: false,
+      statusCode: 400,
+      error,
+      data: {
+        error_message: error
+      },
+      headers: {}
+    }
   }
 
   function handleEvent(event) {

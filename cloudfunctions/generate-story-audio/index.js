@@ -1,6 +1,6 @@
 /**
  * 为故事批量生成 MiMo TTS 音频并更新数据库
- * 通过 wcode-proxy 云函数调用小米 MiMo-V2.5-TTS 语音合成服务
+ * 通过 ai-proxy 云函数调用小米 MiMo-V2.5-TTS 语音合成服务
  */
 
 const cloud = require('wx-server-sdk')
@@ -21,7 +21,7 @@ async function generateAudio(text, voiceId) {
     console.log('MiMo TTS 生成音频...', { textLength: text.length, voice: voiceId })
 
     const result = await cloud.callFunction({
-      name: 'wcode-proxy',
+      name: 'ai-proxy',
       data: {
         action: 'textToAudio',
         data: {

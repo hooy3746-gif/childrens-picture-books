@@ -7,7 +7,7 @@
     <view class="sidebar-header">
       <view class="sidebar-logo">
         <text class="logo-icon">💬</text>
-        <text class="logo-text">豆包AI</text>
+        <text class="logo-text">故事精灵</text>
       </view>
       <view class="new-chat-btn" bindtap="createNewConversation">
         <text class="new-chat-icon">＋</text>

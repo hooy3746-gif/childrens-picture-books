@@ -2,7 +2,7 @@
  * AI 创意画板 —— 文生图 / 图生图（Agnes Image 2.5 Flash）
  * 支持：提示词 AI 润色（agnes-3.0-flash）、比例/清晰度选择、上传参考图做图生图、保存到相册
  */
-const wcodeApi = require('../../utils/wcode-api.js');
+const aiApi = require('../../utils/ai-api.js');
 
 Page({
   data: {
@@ -134,7 +134,7 @@ Page({
 
     that.setData({ optimizing: true, optimizingTip: 'AI 正在润色提示词...' });
 
-    wcodeApi.optimizeImagePrompt({
+    aiApi.optimizeImagePrompt({
       prompt: prompt,
       mode: that.data.mode === 'image' ? 'img2img' : 'text2img',
       context: '面向 3-8 岁儿童绘本，请把提示词补充得更完整、更有画面感'
@@ -184,7 +184,7 @@ Page({
     // 1) 先优化提示词：没有手动润色过时，自动润色一次（失败则使用原提示词）
     const promptPromise = that.data.optimizedPrompt
       ? Promise.resolve({ prompt: that.data.optimizedPrompt })
-      : wcodeApi.optimizeImagePrompt({
+      : aiApi.optimizeImagePrompt({
           prompt: rawPrompt,
           mode: isImg2Img ? 'img2img' : 'text2img',
           context: '面向 3-8 岁儿童绘本，请把提示词补充得更完整、更有画面感'
@@ -197,7 +197,7 @@ Page({
       that.setData({ optimizedPrompt: finalPrompt, generatingStatus: 'AI 正在画画，请稍等片刻...' });
 
       // 2) 调用 Agnes Image 2.5 Flash：有参考图 → 图生图；无参考图 → 文生图
-      return wcodeApi.generateImage({
+      return aiApi.generateImage({
         prompt: finalPrompt,
         ratio: ratio,
         size: size,

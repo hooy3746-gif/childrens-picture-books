@@ -8,7 +8,7 @@
  *  4. 全部完成后按镜头顺序自动连续播放，就是「拼接」后的绘本动画；
  *  5. 结果可保存到绘本，在绘本详情里回看。
  */
-const wcodeApi = require('../../utils/wcode-api.js');
+const aiApi = require('../../utils/ai-api.js');
 const dbService = require('../../utils/db-service.js');
 
 const VIDEO_CAMERA_MOTIONS = [
@@ -215,7 +215,7 @@ Page({
    * 根据总时长计算镜头拆分方案（与云端 planVideoSegments 一致）
    */
   updatePlan(totalSeconds) {
-    const plan = wcodeApi.planVideoSegments(totalSeconds);
+    const plan = aiApi.planVideoSegments(totalSeconds);
     const total = plan.reduce(function(sum, item) { return sum + item; }, 0);
     const planText = plan.length > 1
       ? '共 ' + plan.length + ' 个镜头：' + plan.map(function(s) { return s + ' 秒'; }).join(' + ') + ' = ' + total + ' 秒，生成后自动拼接连播'
@@ -351,7 +351,7 @@ Page({
       params.images = [guide]
     }
 
-    return wcodeApi.createVideoTask(params).then(function(result) {
+    return aiApi.createVideoTask(params).then(function(result) {
       if (!result.success) {
         that.updateSegment(index, { status: 'failed', statusText: '创建失败', error: result.error || '任务创建失败' })
         return
@@ -381,7 +381,7 @@ Page({
     }
 
     active.forEach(function(seg) {
-      wcodeApi.queryVideoTask(seg.videoId).then(function(result) {
+      aiApi.queryVideoTask(seg.videoId).then(function(result) {
         if (!result || !result.success) {
           // 查询失败不直接判失败，等下一轮再试
           return
