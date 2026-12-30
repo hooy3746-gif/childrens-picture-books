@@ -9,56 +9,73 @@
         <text class="page-subtitle">记录成长每一步，发现更多可能</text>
       </view>
 
-      <!-- 推荐测评：阅读能力测试（主 CTA） -->
-      <view class="lc-hero" bindtap="goToAbilityTest" hover-class="lc-hero-hover">
-        <view class="lc-hero-body">
-          <text class="lc-hero-kicker">推荐测评</text>
-          <text class="lc-hero-title">阅读能力测试</text>
-          <text class="lc-hero-desc">多维度评估阅读理解能力</text>
-        </view>
-        <image class="lc-hero-icon emoji-icon" src="/assets/icons/1f3af.png" mode="aspectFit" />
-        <view class="lc-hero-btn">
-          <text class="lc-hero-btn-text">去测试</text>
-          <text class="lc-hero-btn-arrow">›</text>
-        </view>
-      </view>
+      <!-- 轮播推荐：3 张推荐大卡自动播放 -->
+      <swiper class="lc-slider" autoplay="{{true}}" circular="{{true}}" interval="4200" duration="420" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,.45)" indicator-active-color="#ffffff">
+        <swiper-item>
+          <view class="lc-slide lc-slide-1" bindtap="goToAbilityTest" hover-class="lc-slide-hover">
+            <view class="lc-slide-body">
+              <text class="lc-slide-kicker">推荐测评</text>
+              <text class="lc-slide-title">阅读能力测试</text>
+              <text class="lc-slide-desc">多维度评估阅读理解能力</text>
+              <view class="lc-slide-btn">
+                <text class="lc-slide-btn-text">去测试</text>
+                <text class="lc-slide-btn-arrow">›</text>
+              </view>
+            </view>
+            <image class="lc-slide-icon emoji-icon" src="/assets/icons/1f3af.png" mode="aspectFit" />
+          </view>
+        </swiper-item>
 
-      <!-- 测评与报告：2×2 卡片网格 -->
-      <view class="lc-section-head">
-        <text class="lc-section-title">测评与报告</text>
-      </view>
-      <view class="lc-grid">
-        <view class="lc-tile" bindtap="goToAbilityReport" hover-class="ds-tap-active">
-          <image class="lc-tile-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" />
-          <text class="lc-tile-title">能力分析报告</text>
-          <text class="lc-tile-desc">查看详细能力雷达与建议</text>
-        </view>
-        <view class="lc-tile" bindtap="goToDataAnalytics" hover-class="ds-tap-active">
-          <image class="lc-tile-icon emoji-icon" src="/assets/icons/1f4c9.png" mode="aspectFit" />
-          <text class="lc-tile-title">数据分析</text>
-          <text class="lc-tile-desc">量化评估与成长追踪</text>
-        </view>
-        <view class="lc-tile" bindtap="goToReadingReport" hover-class="ds-tap-active">
-          <image class="lc-tile-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
-          <text class="lc-tile-title">阅读报告</text>
-          <text class="lc-tile-desc">阅读习惯与偏好分析</text>
-        </view>
-      </view>
+        <swiper-item>
+          <view class="lc-slide lc-slide-2" bindtap="goToAbilityReport" hover-class="lc-slide-hover">
+            <view class="lc-slide-body">
+              <text class="lc-slide-kicker">能力雷达</text>
+              <text class="lc-slide-title">能力分析报告</text>
+              <text class="lc-slide-desc">查看详细能力雷达与建议</text>
+              <view class="lc-slide-btn">
+                <text class="lc-slide-btn-text">去看看</text>
+                <text class="lc-slide-btn-arrow">›</text>
+              </view>
+            </view>
+            <image class="lc-slide-icon emoji-icon" src="/assets/icons/1f4c8.png" mode="aspectFit" />
+          </view>
+        </swiper-item>
 
-      <!-- 我的收获 -->
+        <swiper-item>
+          <view class="lc-slide lc-slide-3" bindtap="goToReadingReport" hover-class="lc-slide-hover">
+            <view class="lc-slide-body">
+              <text class="lc-slide-kicker">阅读记录</text>
+              <text class="lc-slide-title">阅读报告</text>
+              <text class="lc-slide-desc">阅读习惯与偏好分析</text>
+              <view class="lc-slide-btn">
+                <text class="lc-slide-btn-text">去看看</text>
+                <text class="lc-slide-btn-arrow">›</text>
+              </view>
+            </view>
+            <image class="lc-slide-icon emoji-icon" src="/assets/icons/1f4da.png" mode="aspectFit" />
+          </view>
+        </swiper-item>
+      </swiper>
+
+      <!-- 便当盒 Bento：左大卡 + 右两小卡 -->
       <view class="lc-section-head">
-        <text class="lc-section-title">我的收获</text>
+        <text class="lc-section-title">更多功能</text>
       </view>
-      <view class="lc-grid lc-grid-2">
-        <view class="lc-tile lc-tile-wide" bindtap="goToFavorites" hover-class="ds-tap-active">
-          <image class="lc-tile-icon emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
-          <text class="lc-tile-title">我的收藏</text>
-          <text class="lc-tile-desc">收藏的故事与绘本</text>
+      <view class="lc-bento">
+        <view class="lc-bento-big lc-tint-sky" bindtap="goToDataAnalytics" hover-class="ds-tap-active">
+          <image class="lc-bento-icon emoji-icon" src="/assets/icons/1f4c9.png" mode="aspectFit" />
+          <text class="lc-bento-title">数据分析</text>
+          <text class="lc-bento-desc">量化评估与成长追踪</text>
         </view>
-        <view class="lc-tile lc-tile-wide" bindtap="goToAchievements" hover-class="ds-tap-active">
-          <image class="lc-tile-icon emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
-          <text class="lc-tile-title">成就中心</text>
-          <text class="lc-tile-desc">查看学习成就与徽章</text>
+        <view class="lc-bento-col">
+          <view class="lc-bento-small lc-tint-amber" bindtap="goToAchievements" hover-class="ds-tap-active">
+            <image class="lc-bento-icon-sm emoji-icon" src="/assets/icons/1f3c6.png" mode="aspectFit" />
+            <text class="lc-bento-title-sm">成就中心</text>
+          </view>
+          <view class="lc-bento-small lc-tint-rose" bindtap="goToFavorites" hover-class="ds-tap-active">
+            <image class="lc-bento-icon-sm emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" />
+            <text class="lc-bento-title-sm">我的收藏</text>
+          </view>
         </view>
       </view>
 
