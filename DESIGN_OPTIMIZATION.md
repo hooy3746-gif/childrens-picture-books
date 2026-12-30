@@ -241,3 +241,12 @@ page {
 - **卡片**：`.card` 统一 28rpx 圆角 + 2rpx 描边 + `--shadow-card`
 - **加载 / 空态**：`.loading-container`、`.loading-text`、`.empty-icon`、`.empty-text` 统一字号与色值
 - 与首页 v3（顶部品牌+签到胶囊 → 主 CTA → 2×2 快捷网格 → 成长陪伴 → 故事网格）保持同一套层级与留白节奏
+
+---
+
+## 十三、启动页 Splash（新增）
+
+- 新页面 `pages/splash/`（wxml/js/json/wxss），已注册为 `app.json` 的**第一页（启动入口）**，共 39 页
+- 结构：暖光氛围底（3 团弥散光）→ 220rpx 品牌 Logo 卡片（白色渐变 + 柔光阴影，内嵌 `/assets/icons/1f4d6.png`）→ 「灵犀绘梦」68rpx 渐变标题 → 副标题「AI 陪伴，绘出童年梦想」→ 底部「和孩子一起，读一个温暖的小故事」→ 右上「跳过」胶囊
+- 动效：入场 0.5s 淡入 + 轻微上浮（一次性，非循环装饰）；约 2.2s 后 `wx.switchTab` 进首页（失败回退 `reLaunch`），点「跳过」立即进入
+- `index.json`: `navigationStyle: custom` + `disableScroll: true` + `backgroundColor: #FFFBF4`；跳过按钮用 `env(safe-area-inset-top)` 适配刘海

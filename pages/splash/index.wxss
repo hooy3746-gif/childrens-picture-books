@@ -1,0 +1,121 @@
+/* 启动页 Splash —— 暖光氛围 + 品牌 Logo 卡片 + 渐变标题 */
+
+.splash {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF7EC 50%, #FBEFE0 100%);
+}
+
+.splash-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.glow-1 {
+  width: 620rpx;
+  height: 620rpx;
+  top: -200rpx;
+  right: -200rpx;
+  background: radial-gradient(circle at 35% 35%, rgba(236, 178, 120, 0.55) 0%, rgba(236, 178, 120, 0) 70%);
+}
+
+.glow-2 {
+  width: 520rpx;
+  height: 520rpx;
+  bottom: -140rpx;
+  left: -180rpx;
+  background: radial-gradient(circle at 40% 40%, rgba(160, 148, 214, 0.34) 0%, rgba(160, 148, 214, 0) 70%);
+}
+
+.glow-3 {
+  width: 440rpx;
+  height: 440rpx;
+  top: 46%;
+  left: 56%;
+  background: radial-gradient(circle at 50% 50%, rgba(120, 178, 150, 0.22) 0%, rgba(120, 178, 150, 0) 70%);
+}
+
+.splash-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(24rpx) scale(0.96);
+}
+
+.splash-enter {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.splash-logo {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFF1DE 100%);
+  box-shadow: 0 30rpx 64rpx -20rpx rgba(201, 123, 75, 0.5), 0 0 0 12rpx rgba(255, 255, 255, 0.55);
+}
+
+.splash-logo-icon {
+  width: 112rpx;
+  height: 112rpx;
+}
+
+.splash-title {
+  margin-top: 40rpx;
+  font-size: 68rpx;
+  font-weight: 800;
+  letter-spacing: 8rpx;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #C97B4B 0%, #D9A05F 60%, #7DB79C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.splash-slogan {
+  margin-top: 14rpx;
+  font-size: 28rpx;
+  letter-spacing: 2rpx;
+  color: #8A7A6B;
+}
+
+.splash-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100rpx;
+  text-align: center;
+}
+
+.splash-foot-text {
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+  color: #B4A28F;
+}
+
+.splash-skip {
+  position: absolute;
+  top: 88rpx;
+  top: calc(env(safe-area-inset-top) + 24rpx);
+  right: 40rpx;
+  padding: 12rpx 30rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2rpx solid #F0E1CD;
+}
+
+.splash-skip-text {
+  font-size: 24rpx;
+  color: #8A7A6B;
+}

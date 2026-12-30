@@ -1,0 +1,22 @@
+<!-- 灵犀绘梦 · 启动页 Splash -->
+<view class="splash">
+  <view class="splash-glow glow-1"></view>
+  <view class="splash-glow glow-2"></view>
+  <view class="splash-glow glow-3"></view>
+
+  <view class="splash-center {{enter ? 'splash-enter' : ''}}">
+    <view class="splash-logo">
+      <image class="splash-logo-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
+    </view>
+    <text class="splash-title">灵犀绘梦</text>
+    <text class="splash-slogan">AI 陪伴，绘出童年梦想</text>
+  </view>
+
+  <view class="splash-foot">
+    <text class="splash-foot-text">和孩子一起，读一个温暖的小故事</text>
+  </view>
+
+  <view class="splash-skip" catchtap="handleSkip">
+    <text class="splash-skip-text">跳过</text>
+  </view>
+</view>
