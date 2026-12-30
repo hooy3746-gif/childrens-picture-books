@@ -7,7 +7,7 @@
 .edit-scroll {
   height: 100vh;
   box-sizing: border-box;
-  padding: 24rpx 32rpx 120rpx;
+  padding: 24rpx 40rpx 120rpx;
 }
 
 .edit-avatar-block {

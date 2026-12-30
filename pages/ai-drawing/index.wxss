@@ -11,7 +11,7 @@
   height: 100vh;
   position: relative;
   z-index: 2;
-  padding: 0 28rpx;
+  padding: 0 40rpx;
   box-sizing: border-box;
 }
 

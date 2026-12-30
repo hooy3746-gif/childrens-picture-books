@@ -936,5 +936,5 @@ page {
 .empty-text { font-size: 28rpx !important; color: var(--muted-foreground) !important; }
 
 /* 5) 页面容器统一留白：左右 32rpx 页边距（与首页 40rpx 节奏一致）+ 底部留白 */
-.page-content { padding: 16rpx 32rpx 120rpx !important; box-sizing: border-box; }
+.page-content { padding: 16rpx 40rpx 120rpx !important; box-sizing: border-box; }
 .page-container { padding-bottom: 24rpx; }

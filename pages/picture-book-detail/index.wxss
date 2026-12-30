@@ -40,7 +40,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 30rpx;
+  padding: 40rpx;
 }
 
 /* 绘本头部 */
@@ -249,7 +249,7 @@
 .voice-control-card {
   background: white;
   border-radius: 24rpx;
-  padding: 30rpx;
+  padding: 40rpx;
   margin-top: 30rpx;
   margin-bottom: 20rpx;
   box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);

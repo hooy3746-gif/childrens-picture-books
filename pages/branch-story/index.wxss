@@ -6,7 +6,7 @@
 }
 
 .page-container {
-  padding: 40rpx 48rpx;
+  padding: 40rpx 40rpx;
   padding-bottom: 160rpx;
 }
 

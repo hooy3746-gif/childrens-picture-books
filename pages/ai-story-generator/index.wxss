@@ -36,7 +36,7 @@
 /* ==================== 区块通用 ==================== */
 
 .section {
-  padding: 0 32rpx;
+  padding: 0 40rpx;
   margin-bottom: 48rpx;
 }
 
@@ -51,7 +51,7 @@
 /* ==================== 主题选择 ==================== */
 
 .section {
-  padding: 0 32rpx;
+  padding: 0 40rpx;
   margin-bottom: 48rpx;
 }
 
@@ -320,7 +320,7 @@
 /* ==================== 生成进度 ==================== */
 
 .progress-section {
-  padding: 0 32rpx;
+  padding: 0 40rpx;
   margin-bottom: 48rpx;
 }
 
@@ -388,7 +388,7 @@
 /* ==================== 故事结果展示 ==================== */
 
 .story-result {
-  padding: 0 32rpx;
+  padding: 0 40rpx;
   margin-bottom: 48rpx;
 }
 

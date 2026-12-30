@@ -98,3 +98,7 @@
   height: 100vh;
   box-sizing: border-box;
 }
+
+/* 页边距统一 40rpx */
+.page-content .rd-stats,
+.page-content .rd-card { margin-left: 0 !important; margin-right: 0 !important; }

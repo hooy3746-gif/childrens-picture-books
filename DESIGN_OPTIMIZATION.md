@@ -337,3 +337,12 @@ page {
 - `reading-report` / `data-analytics` / `report-detail`：`.stats-grid .stat-item` / `.metrics-grid .metric-item` 由 2 列大卡（min-width 45%）→ 4 列紧凑卡（flex-basis calc(25% - 18rpx)、padding 20rpx、圆角 24rpx）
 - `eco-achievements`：`.stats-grid .stat-card`、`.achievement-grid .achievement-item` 由 2/3 列 → 4 列紧凑卡
 - 与家长中心 4 列金刚区同一密度，解决「有的页面卡片大、有的页面卡片小」
+
+---
+
+## 二十二、统一页边距为 40rpx（对齐家长中心）
+
+- 全局 `.page-content` padding 32rpx → **40rpx**（ability-report / ability-test / analytics-reports / data-analytics / eco-achievements / learning-center / reading-data / reading-report / report-detail 等 9 页）
+- 学习中心 / 阅读数据：去掉 page-content 内部块自身 40rpx margin（原 32+40=72rpx → 40rpx）
+- 48rpx 页边距 → 40rpx：feedback / tts-demo / voice-call / branch-story / data-migration / register / forgot-password / family-voice-invite / family-voice-record
+- 其它：achievements 32→40、profile-edit 32→40、daily-checkin 30→40、ai-drawing 28→40、picture-book-video 28→40、story-detail / picture-book-detail 30→40、ai-story-generator 32→40
