@@ -307,3 +307,14 @@ page {
 - `pages/parent-center` 精简化：页头 + 声音克隆 Hero（点击进 voice-clone）+ 家长工具金刚区（AI 音色设计 / 我的声音配置 / 家长控制 / 数据分析 / 分析配置 / 邀请码录音）+ 使用提示 + 邀请码弹窗
 - `app.json` 新增 2 页（共 43 页）；`voice-clone` / `voice-design` 复用 parent-center 的 js / wxss
 - 验证：三个页面 class 全覆盖、view 35/35 · 81/81 · 15/15 配平、`node --check` 通过
+
+---
+
+## 十九、去掉页面内重复的「页面标题 / 副标题」（首页除外）
+
+顶部导航栏（`navigationBarTitleText`）已有标题，正文里重复的 `page-header` 标题块（page-title + page-subtitle）已移除，共 13 个页面：
+
+- 整张标题卡删除（7）：ability-report / ability-test / analytics-config / analytics-reports / data-analytics / parent-control / reading-report
+- 仅删标题块（6）：ai-story-generator / learning-center / parent-center / reading-data / voice-clone / voice-design
+
+保留：home（按要求不动）；story-detail 的「第 N 页」是页码；my-picture-books 的「添加绘本 +」是添加操作行。

@@ -1,11 +1,7 @@
 <!-- AI 音色设计 -->
 <view class="parent-center-container">
   <scroll-view scroll-y class="scroll-view">
-    <!-- 页面标题 -->
-    <view class="page-header">
-      <text class="page-title">AI 音色设计</text>
-      <text class="page-subtitle">一句话描述，AI 就能创造全新音色</text>
-    </view>
+
 
 <!-- 游客提示 -->
     <view class="guest-alert" wx:if="{{isGuest}}">

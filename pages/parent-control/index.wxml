@@ -1,16 +1,7 @@
 <view class="parent-control-page">
   <scroll-view scroll-y class="scroll-container">
     <view class="page-container">
-      <!-- 页面标题 -->
-      <view class="card">
-        <view class="page-header">
-          <view class="header-row">
-            <image class="header-icon emoji-icon" src="/assets/icons/1f6e1.png" mode="aspectFit" />
-            <text class="page-title">家长控制</text>
-          </view>
-          <text class="page-subtitle">管理孩子的使用时间和内容</text>
-        </view>
-      </view>
+
 
       <!-- 时间管理 -->
       <view class="card">

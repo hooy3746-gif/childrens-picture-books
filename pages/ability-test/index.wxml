@@ -1,16 +1,7 @@
 <view class="ability-test-container">
   <scroll-view scroll-y class="scroll-view">
     <view class="page-content">
-      <!-- 页面标题卡片 -->
-      <view class="card">
-        <view class="page-header">
-          <view class="header-row">
-            <image class="header-icon emoji-icon" src="/assets/icons/2705.png" mode="aspectFit" />
-            <text class="page-title">阅读能力测试</text>
-          </view>
-          <text class="page-subtitle">了解孩子的阅读水平</text>
-        </view>
-      </view>
+
 
       <!-- 未开始测试 -->
       <block wx:if="{{!isTesting && !testCompleted}}">

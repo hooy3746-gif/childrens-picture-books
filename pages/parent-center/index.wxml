@@ -1,11 +1,7 @@
 <!--pages/parent-center/index.wxml-->
 <view class="parent-center-container">
   <scroll-view scroll-y class="scroll-view">
-    <!-- 页面标题 -->
-    <view class="page-header">
-      <text class="page-title">家长中心</text>
-      <text class="page-subtitle">录制您的声音，为孩子创造专属的朗读体验</text>
-    </view>
+
 
 <!-- 游客提示 -->
     <view class="guest-alert" wx:if="{{isGuest}}">

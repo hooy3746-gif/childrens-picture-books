@@ -3,11 +3,7 @@
   <scroll-view scroll-y class="scroll-view">
     <view class="page-content">
 
-      <!-- 页面标题 -->
-      <view class="page-header">
-        <text class="page-title">阅读数据与偏好</text>
-        <text class="page-subtitle">看看孩子的阅读足迹，调一调阅读偏好</text>
-      </view>
+
 
       <!-- 阅读统计 -->
       <view class="rd-stats">

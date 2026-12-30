@@ -1,16 +1,7 @@
 <view class="ability-report-container">
   <scroll-view scroll-y class="scroll-view">
     <view class="page-content">
-      <!-- 页面标题卡片 -->
-      <view class="card">
-        <view class="page-header">
-          <view class="header-row">
-            <image class="header-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
-            <text class="page-title">阅读能力报告</text>
-          </view>
-          <text class="page-subtitle">{{childName}}的阅读能力分析</text>
-        </view>
-      </view>
+
 
       <!-- 能力雷达图区域 -->
       <view class="card">

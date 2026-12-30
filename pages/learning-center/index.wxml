@@ -3,11 +3,7 @@
   <scroll-view scroll-y class="scroll-view">
     <view class="page-content">
 
-      <!-- 页面标题 -->
-      <view class="page-header">
-        <text class="page-title">学习中心</text>
-        <text class="page-subtitle">记录成长每一步，发现更多可能</text>
-      </view>
+
 
       <!-- 轮播推荐：3 张推荐大卡自动播放 -->
       <swiper class="lc-slider" autoplay="{{true}}" circular="{{true}}" interval="4200" duration="420" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,.45)" indicator-active-color="#ffffff">

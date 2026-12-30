@@ -1,11 +1,7 @@
 <!--pages/ai-story-generator/index.wxml-->
 <view class="container">
   <scroll-view scroll-y class="scroll-view">
-    <!-- 页面标题 -->
-    <view class="page-header">
-      <text class="page-title">AI故事生成</text>
-      <text class="page-subtitle">选择主题，让AI为你创作精彩的儿童故事</text>
-    </view>
+
 
     <!-- 主题选择 -->
     <view class="section">

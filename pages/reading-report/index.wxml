@@ -1,15 +1,7 @@
 <view class="reading-report-container">
   <scroll-view scroll-y class="scroll-view">
     <view class="page-content">
-      <!-- 页面标题卡片 -->
-      <view class="card">
-        <view class="page-header">
-          <view class="header-row">
-            <image class="header-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
-            <text class="page-title">阅读成长报告</text>
-          </view>
-        </view>
-      </view>
+
 
       <!-- 加载中 -->
       <view class="loading-container" wx:if="{{loading}}">
