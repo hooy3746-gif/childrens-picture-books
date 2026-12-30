@@ -464,3 +464,7 @@
     margin: 12rpx;
   }
 }
+
+/* ===== v3 统一标准：指标卡 4 列紧凑（与家长中心金刚区同一密度） ===== */
+.stats-grid .stat-card { width: calc(25% - 32rpx) !important; padding: 20rpx 8rpx !important; border-radius: 24rpx !important; }
+.achievement-grid .achievement-item { width: calc(25% - 32rpx) !important; padding: 20rpx 8rpx !important; border-radius: 24rpx !important; }

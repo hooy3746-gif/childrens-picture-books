@@ -329,3 +329,11 @@ page {
 - **首页**：2×2 大卡快捷入口 → 同款 4 列金刚区（AI 故事生成 / Q版绘本生成 / AI 创意画板 / 绘本动画视频）
 - `pc-hero` / `pc-tools-*` 标准样式从 parent-center 复用到 learning-center、home 的 wxss
 - 其余：家长中心 / 个人中心 / 声音克隆 / AI 音色设计的金刚区已是同一标准
+
+---
+
+## 二十一、其余数据/报告页面指标卡统一（4 列紧凑标准）
+
+- `reading-report` / `data-analytics` / `report-detail`：`.stats-grid .stat-item` / `.metrics-grid .metric-item` 由 2 列大卡（min-width 45%）→ 4 列紧凑卡（flex-basis calc(25% - 18rpx)、padding 20rpx、圆角 24rpx）
+- `eco-achievements`：`.stats-grid .stat-card`、`.achievement-grid .achievement-item` 由 2/3 列 → 4 列紧凑卡
+- 与家长中心 4 列金刚区同一密度，解决「有的页面卡片大、有的页面卡片小」
