@@ -47,6 +47,7 @@ Page({
     lyricLines: [],              // 歌词行（滚动阅读）
     lyricIndex: 0,               // 当前朗读到的行
     lyricIntoId: '',             // scroll-into-view 目标
+    showLyric: false,            // 是否显示歌词层（点唱片切换）
     lyricAuto: true
   },
 
@@ -758,6 +759,11 @@ Page({
     if (pick !== this.data.lyricIndex) {
       this.setData({ lyricIndex: pick, lyricIntoId: lines[pick].id });
     }
+  },
+
+  // 点唱片 <-> 歌词 切换
+  toggleLyric: function() {
+    this.setData({ showLyric: !this.data.showLyric });
   },
 
   onLyricTap: function(e) {

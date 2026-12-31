@@ -1,5 +1,5 @@
-<!-- 故事详情页 -->
-<view class="page-container" >
+<!-- 故事详情 · 全屏音乐播放器（点唱片 → 歌词，点歌词 → 唱片） -->
+<view class="player-page">
 
   <!-- 加载状态 -->
   <view wx:if="{{loading}}" class="loading-container">
@@ -7,107 +7,122 @@
     <text class="loading-text">加载中...</text>
   </view>
 
-  <!-- 故事内容 -->
-  <view wx:elif="{{story}}" class="story-container">
-    <!-- 故事标题 -->
-    <view class="story-header">
-      <text class="story-title">{{story.title}}</text>
-      <view class="story-meta">
-        <text class="meta-item">{{story.ageGroup || '4-6岁'}}</text>
-        <text class="meta-item">{{story.theme || '故事'}}</text>
-        <text class="meta-item">{{story.language || '中文'}}</text>
+  <block wx:elif="{{story}}">
+    <!-- 全屏背景 -->
+    <view class="player-bg"></view>
+    <view class="player-bg-glow player-bg-glow-1"></view>
+    <view class="player-bg-glow player-bg-glow-2"></view>
+    <view class="player-bg-glow player-bg-glow-3"></view>
+
+    <!-- 顶部：标题 + 标签 -->
+    <view class="player-top">
+      <text class="player-title">{{story.title}}</text>
+      <view class="player-meta">
+        <text class="player-meta-item">{{story.ageGroup || '4-6岁'}}</text>
+        <text class="player-meta-item">{{story.theme || '故事'}}</text>
+        <text class="player-meta-item">{{story.language || '中文'}}</text>
       </view>
     </view>
 
-    <!-- 歌词式滚动阅读（音乐软件风格：读到哪、滚到哪） -->
-    <view class="lyric-wrap">
-      <scroll-view class="lyric-scroll" scroll-y scroll-into-view="{{lyricIntoId}}" scroll-with-animation>
-        <view class="lyric-pad"></view>
-        <block wx:for="{{lyricLines}}" wx:key="id">
-          <view id="{{item.id}}" class="lyric-line {{index === lyricIndex ? 'lyric-line-active' : ''}}" bindtap="onLyricTap" data-index="{{index}}">
-            <text class="lyric-text">{{item.text}}</text>
+    <!-- 舞台：唱片 / 歌词 二选一（tap 来回切换） -->
+    <view class="player-stage">
+
+      <!-- 唱片视图 -->
+      <view wx:if="{{!showLyric}}" class="disc-stage" bindtap="toggleLyric">
+        <view class="disc-aura"></view>
+        <view class="disc {{isPlaying ? 'disc-spin' : ''}}">
+          <image wx:if="{{story.cover_image}}" class="disc-cover" src="{{story.cover_image}}" mode="aspectFill" />
+          <view wx:else class="disc-cover disc-cover-empty">
+            <image class="disc-cover-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
           </view>
-        </block>
-        <view class="lyric-pad"></view>
-      </scroll-view>
-    </view>
-    <!-- 专业媒体播放器 - 3D立体效果 -->
-    <view class="media-player-container">
-      <!-- 时间显示 -->
-      <view class="time-display">
-        <text class="current-time">{{displayCurrentTime}}</text>
-        <text class="total-time">{{displayDuration}}</text>
-      </view>
-
-      <!-- 进度条 - 使用slider组件支持拖动 -->
-      <view class="progress-container">
-        <slider 
-          class="audio-slider" 
-          value="{{progress}}" 
-          min="0" 
-          max="100" 
-          step="1"
-          activeColor="#c97b4b"
-          backgroundColor="#E0E0E0"
-          block-size="20"
-          block-color="#c97b4b"
-          bindchanging="onProgressChanging"
-          bindchange="onProgressChanged"
-        />
-      </view>
-
-      <!-- 播放控制 -->
-      <view class="controls-wrapper">
-        <!-- 后退按钮 -->
-        <view class="control-btn prev-btn" bindtap="stopPlay">
-          <image class="btn-icon emoji-icon" src="/assets/icons/23ea.png" mode="aspectFit" />
+          <view class="disc-hole"></view>
         </view>
-
-        <!-- 主播放按钮 -->
-        <view class="main-play-btn {{isPlaying ? 'playing' : ''}}" bindtap="togglePlay">
-          <image wx:if="{{!isPlaying}}" class="play-icon emoji-icon" src="/assets/icons/25b6.png" mode="aspectFit" />
-          <image wx:else class="pause-icon emoji-icon" src="/assets/icons/23f8.png" mode="aspectFit" />
-        </view>
-
-        <!-- 前进按钮 -->
-        <view class="control-btn next-btn" bindtap="stopPlay">
-          <image class="btn-icon emoji-icon" src="/assets/icons/23e9.png" mode="aspectFit" />
+        <view class="disc-hint">
+          <text class="disc-hint-text">轻点唱片 · 看歌词</text>
         </view>
       </view>
 
-      <!-- 播放速度 -->
-      <view class="speed-display">
-        <text class="speed-text">播放速度: {{playbackSpeed === 0.75 ? '0.75x' : playbackSpeed === 1.25 ? '1.25x' : '1x'}}</text>
-      </view>
-
-      <!-- 音色选择 -->
-      <view class="voice-selector">
-        <view class="voice-selector-header" bindtap="toggleVoicePicker">
-          <view class="voice-selector-label emoji-line"><image class="emoji-icon" src="/assets/icons/1f3a4.png" mode="aspectFit" /><text class="emoji-line-text">音色</text></view>
-          <text class="voice-selector-current">{{selectedVoice}}</text>
-          <text class="voice-selector-arrow {{showVoicePicker ? 'arrow-up' : ''}}">▼</text>
-        </view>
-        <view wx:if="{{showVoicePicker}}" class="voice-picker-list">
-          <view 
-            class="voice-picker-item {{item.id === selectedVoice ? 'active' : ''}}" 
-            wx:for="{{voices}}" 
-            wx:key="id" 
-            data-voice="{{item.id}}" 
-            bindtap="selectVoice"
-          >
-            <image class="voice-item-emoji emoji-icon" src="{{item.emoji}}" mode="aspectFit" />
-            <view class="voice-item-info">
-              <text class="voice-item-name">{{item.name}}</text>
-              <text class="voice-item-desc">{{item.desc}}</text>
+      <!-- 歌词视图 -->
+      <view wx:if="{{showLyric}}" class="lyric-layer" bindtap="toggleLyric">
+        <scroll-view class="lyric-scroll" scroll-y scroll-into-view="{{lyricIntoId}}" scroll-with-animation>
+          <view class="lyric-pad"></view>
+          <block wx:for="{{lyricLines}}" wx:key="id">
+            <view id="{{item.id}}" class="lyric-line {{index === lyricIndex ? 'lyric-line-active' : ''}}">
+              <text class="lyric-text">{{item.text}}</text>
             </view>
-            <text wx:if="{{item.id === selectedVoice}}" class="voice-item-check">✓</text>
+          </block>
+          <view class="lyric-pad"></view>
+        </scroll-view>
+        <view class="lyric-hint">
+          <text class="lyric-hint-text">轻点歌词 · 回到唱片</text>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 进度条 -->
+    <view class="player-progress">
+      <text class="player-time">{{displayCurrentTime}}</text>
+      <slider class="player-slider" value="{{progress}}" min="0" max="100" step="1"
+        activeColor="#c97b4b" backgroundColor="rgba(59,47,38,0.15)" block-size="18" block-color="#c97b4b"
+        bindchanging="onProgressChanging" bindchange="onProgressChanged" />
+      <text class="player-time">{{displayDuration}}</text>
+    </view>
+
+    <!-- 播放控制 -->
+    <view class="player-controls">
+      <view class="player-ctrl" bindtap="prevPage">
+        <image class="player-ctrl-icon emoji-icon" src="/assets/icons/23ea.png" mode="aspectFit" />
+      </view>
+      <view class="player-main-btn {{isPlaying ? 'player-main-btn-playing' : ''}}" bindtap="togglePlay">
+        <image wx:if="{{!isPlaying}}" class="player-main-icon emoji-icon" src="/assets/icons/25b6.png" mode="aspectFit" />
+        <image wx:else class="player-main-icon emoji-icon" src="/assets/icons/23f8.png" mode="aspectFit" />
+      </view>
+      <view class="player-ctrl" bindtap="nextPage">
+        <image class="player-ctrl-icon emoji-icon" src="/assets/icons/23e9.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <!-- 播放速度 -->
+    <view class="player-tools">
+      <view class="player-speed-pill {{playbackSpeed === 0.75 ? 'player-speed-pill-active' : ''}}" bindtap="changePlaybackSpeed" data-speed="0.75">
+        <text class="player-speed-text">0.75x</text>
+      </view>
+      <view class="player-speed-pill {{playbackSpeed === 1 ? 'player-speed-pill-active' : ''}}" bindtap="changePlaybackSpeed" data-speed="1">
+        <text class="player-speed-text">1x</text>
+      </view>
+      <view class="player-speed-pill {{playbackSpeed === 1.25 ? 'player-speed-pill-active' : ''}}" bindtap="changePlaybackSpeed" data-speed="1.25">
+        <text class="player-speed-text">1.25x</text>
+      </view>
+    </view>
+
+    <!-- 音色选择 -->
+    <view class="voice-selector">
+      <view class="voice-selector-header" bindtap="toggleVoicePicker">
+        <view class="voice-selector-label emoji-line"><image class="emoji-icon" src="/assets/icons/1f3a4.png" mode="aspectFit" /><text class="emoji-line-text">音色</text></view>
+        <text class="voice-selector-current">{{selectedVoice}}</text>
+        <text class="voice-selector-arrow {{showVoicePicker ? 'arrow-up' : ''}}">▼</text>
+      </view>
+      <view wx:if="{{showVoicePicker}}" class="voice-picker-list">
+        <view
+          class="voice-picker-item {{item.id === selectedVoice ? 'active' : ''}}"
+          wx:for="{{voices}}"
+          wx:key="id"
+          data-voice="{{item.id}}"
+          bindtap="selectVoice"
+        >
+          <image class="voice-item-emoji emoji-icon" src="{{item.emoji}}" mode="aspectFit" />
+          <view class="voice-item-info">
+            <text class="voice-item-name">{{item.name}}</text>
+            <text class="voice-item-desc">{{item.desc}}</text>
           </view>
+          <text wx:if="{{item.id === selectedVoice}}" class="voice-item-check">✓</text>
         </view>
       </view>
     </view>
 
     <!-- 温馨提示 -->
-    <view wx:if="{{!showPageMode || storyPages.length === 0}}" class="tips-card">
+    <view class="tips-card">
       <view class="tips-header">
         <image class="tips-icon emoji-icon" src="/assets/icons/1f4a1.png" mode="aspectFit" />
         <text class="tips-title">温馨提示</text>
@@ -128,7 +143,7 @@
         <text class="home-text">返回首页</text>
       </button>
     </view>
-  </view>
+  </block>
 
   <!-- 错误/空状态 -->
   <view wx:else class="empty-container">

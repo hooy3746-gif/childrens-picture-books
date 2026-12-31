@@ -436,3 +436,21 @@ page {
 - 当前行：放大 36rpx 加粗、底色浅陶；其它行 30rpx 淡色
 - 切页（onSwiperChange / prevPage / nextPage / playNextPage）→ `syncLyricToPage()`；点歌词行可跳转（`onLyricTap`）
 - 去掉 swiper 图文/分页模式、模式切换与翻页控制（歌词滚动替代）
+
+---
+
+## 三十一、故事详情：全屏音乐播放器（唱片 ↔ 歌词 渐变切换）
+
+采用并行分工：Lead 写 WXML 结构 + JS 状态，teammate `css-player`（共享任务 task-1，write scope: `pages/story-detail/index.wxss`）写 WXSS。
+
+- **全屏**：`.player-page` min-height 100vh，暖色渐变底（#FFFDF8→#FFF3E3→#F7E4CE）+ 3 团弥散光晕
+- **顶部**：标题（40rpx/800，2 行截断）+ 年龄段 / 主题 / 语言胶囊
+- **舞台 `.player-stage`（flex:1）**：
+  - **唱片视图** `.disc-stage`：460rpx 黑胶（径向渐变 + 内环纹路 + 外阴影 + `.disc-aura` 外圈柔光），中间 300rpx 封面（无封面则 icon 占位）+ 中心孔；播放时 `disc-spin`（20s 线性旋转，暂停时 animation-play-state: paused）
+  - **歌词视图** `.lyric-layer`：沿用 lyricLines（scroll-into-view 自动滚动 + 当前行高亮），入层 `lyric-fade` 0.35s 淡入
+  - 轻点唱片 → `toggleLyric` 淡入歌词；轻点歌词 → 回唱片（同一页）
+- **进度**：当前时间 · slider · 总时长（`displayCurrentTime/displayDuration/progress`）
+- **控制**：上一页（prevPage）/ 128rpx 渐变主按钮（togglePlay）/ 下一页（nextPage）
+- **速度**：0.75x / 1x / 1.25x 胶囊（`changePlaybackSpeed` data-speed）
+- **音色选择**：沿用原 `.voice-selector`；温馨提示与分享/返回首页按钮保留
+- JS 新增 `showLyric: false` + `toggleLyric()`
