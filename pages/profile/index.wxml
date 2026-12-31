@@ -65,7 +65,7 @@
 
     <!-- 登录用户视图 -->
     <view wx:if="{{!loading && !isGuest}}" class="user-container">
-      <!-- 顶部 Hero：头像横条（点击进入编辑个人信息） -->
+      <!-- 顶部 Hero：头像 + 昵称（点击进入编辑个人信息） -->
       <view class="profile-hero">
         <view class="profile-hero-glow"></view>
         <view class="profile-hero-deco profile-hero-deco-1"></view>
@@ -84,7 +84,25 @@
         </view>
       </view>
 
-      <!-- 金刚区：常用功能 -->
+      <!-- 数据概览 -->
+      <view class="profile-stats">
+        <view class="profile-stat">
+          <text class="profile-stat-num">{{history.length}}</text>
+          <text class="profile-stat-label">已读故事</text>
+        </view>
+        <view class="profile-stat-divider"></view>
+        <view class="profile-stat">
+          <text class="profile-stat-num">{{completedCount}}</text>
+          <text class="profile-stat-label">完成故事</text>
+        </view>
+        <view class="profile-stat-divider"></view>
+        <view class="profile-stat" bindtap="handleDailyCheckin" hover-class="ds-tap-active">
+          <text class="profile-stat-num">{{checkinStreak}}</text>
+          <text class="profile-stat-label">连续签到</text>
+        </view>
+      </view>
+
+      <!-- 常用功能：金刚区 -->
       <view class="profile-kk-card">
         <view class="profile-kk-head">
           <text class="profile-kk-title">常用功能</text>
@@ -126,16 +144,30 @@
         </view>
       </view>
 
-      <!-- 阅读数据与偏好 入口 -->
-      <view class="profile-link-row" bindtap="handleReadingData" hover-class="ds-tap-active">
-        <view class="profile-link-left">
-          <image class="profile-link-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
-          <view class="profile-link-text">
-            <text class="profile-link-title">阅读数据与偏好</text>
-            <text class="profile-link-desc">阅读统计 · 语言 / 语速 / 语音风格</text>
+      <!-- 设置与更多 -->
+      <view class="profile-menu">
+        <view class="profile-menu-item" bindtap="handleReadingData" hover-class="ds-tap-active">
+          <image class="profile-menu-icon emoji-icon" src="/assets/icons/1f4ca.png" mode="aspectFit" />
+          <view class="profile-menu-body">
+            <text class="profile-menu-title">阅读数据与偏好</text>
+            <text class="profile-menu-desc">阅读统计 · 语言 / 语速 / 语音风格</text>
           </view>
+          <text class="profile-menu-arrow">›</text>
         </view>
-        <text class="profile-link-arrow">›</text>
+        <view class="profile-menu-item" bindtap="handlePrivacyPolicy" hover-class="ds-tap-active">
+          <image class="profile-menu-icon emoji-icon" src="/assets/icons/1f512.png" mode="aspectFit" />
+          <view class="profile-menu-body">
+            <text class="profile-menu-title">隐私保护指引</text>
+          </view>
+          <text class="profile-menu-arrow">›</text>
+        </view>
+        <view class="profile-menu-item" bindtap="handleUserAgreement" hover-class="ds-tap-active">
+          <image class="profile-menu-icon emoji-icon" src="/assets/icons/1f4c4.png" mode="aspectFit" />
+          <view class="profile-menu-body">
+            <text class="profile-menu-title">用户服务协议</text>
+          </view>
+          <text class="profile-menu-arrow">›</text>
+        </view>
       </view>
 
       <!-- 退出登录 -->

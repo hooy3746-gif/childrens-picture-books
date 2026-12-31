@@ -665,3 +665,21 @@
 .profile-hero,
 .profile-kk-card,
 .profile-link-row { margin-left: 0 !important; margin-right: 0 !important; }
+/* ============================================================
+ * 个人中心 v5：数据概览条 + 设置与更多列表
+ * ============================================================ */
+.profile-stats { display: flex; flex-direction: row; align-items: center; margin: 0 0 24rpx; padding: 26rpx 12rpx;
+  border-radius: 30rpx; background: rgba(255,255,255,.92); border: 2rpx solid var(--border); box-shadow: var(--shadow-card); }
+.profile-stat { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.profile-stat-num { font-size: 44rpx; font-weight: 800; line-height: 1.2; color: var(--foreground); }
+.profile-stat-label { margin-top: 4rpx; font-size: 24rpx; color: var(--muted-foreground); }
+.profile-stat-divider { width: 2rpx; height: 56rpx; background: var(--border); }
+
+.profile-menu { margin: 0 0 24rpx; border-radius: 30rpx; background: rgba(255,255,255,.92); border: 2rpx solid var(--border); box-shadow: var(--shadow-card); overflow: hidden; }
+.profile-menu-item { display: flex; flex-direction: row; align-items: center; padding: 26rpx 28rpx; border-bottom: 2rpx solid var(--border); }
+.profile-menu-item:last-child { border-bottom: none; }
+.profile-menu-icon { width: 44rpx; height: 44rpx; margin-right: 18rpx; flex-shrink: 0; }
+.profile-menu-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.profile-menu-title { font-size: 30rpx; font-weight: 600; color: var(--foreground); }
+.profile-menu-desc { margin-top: 2rpx; font-size: 24rpx; color: var(--muted-foreground); }
+.profile-menu-arrow { margin-left: 10rpx; font-size: 36rpx; color: #C9A88A; line-height: 1; }

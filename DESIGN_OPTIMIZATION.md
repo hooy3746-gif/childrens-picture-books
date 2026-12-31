@@ -353,3 +353,15 @@ page {
 
 - 原因：`.user-container` 左右 padding 32rpx + 各块 margin 0 40rpx = 72rpx；`logout-section` 无 margin 只有 32rpx → 上下宽度不一致
 - 修复：`.user-container { padding: 24rpx 40rpx 80rpx }`，`.profile-hero` / `.profile-kk-card` / `.profile-link-row` 的左右 margin 归零 → 所有块同宽（左右各 40rpx，与家长中心一致）
+
+---
+
+## 二十四、「我的」页面 v5 布局重构
+
+布局顺序（个人中心最佳实践：头图 → 数据概览 → 金刚区 → 设置列表 → 退出）：
+1. **Hero** 渐变头图（头像 + 昵称 + 手机号，点击进编辑个人信息）
+2. **数据概览条** 3 格：已读故事 / 完成故事 / 连续签到（新增 checkinStreak，接 checkin-service）
+3. **常用功能 金刚区** 4×2
+4. **设置与更多** 列表：阅读数据与偏好 / 隐私保护指引 / 用户服务协议
+5. 退出登录
+- 全部块同一宽度（user-container 左右 40rpx）

@@ -1,4 +1,5 @@
 const dbService = require('../../utils/db-service.js');
+const checkinService = require('../../utils/checkin-service.js');
 
 Page({
   data: {
@@ -21,6 +22,7 @@ Page({
     selectedOS: 0,
     voiceStyles: ['温和', '活泼', '沉稳'],
     selectedVoiceStyle: 0,
+    checkinStreak: 0, // 连续签到天数
     scrollTop: 0 // scroll-view 滚动位置
   },
 
@@ -136,6 +138,11 @@ Page({
           }
         }
         that.setData({ history: history || [], completedCount: completed, loading: false });
+
+        // 连续签到天数（数据概览条）
+        checkinService.getCheckinStatus(userId).then(function(status) {
+          that.setData({ checkinStreak: (status && status.currentStreak) || 0 });
+        }).catch(function() {});
         console.log('[Profile]  页面数据加载完成');
         
         // 数据加载完成后，恢复滚动位置
