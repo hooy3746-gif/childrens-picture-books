@@ -486,3 +486,14 @@ page {
   - `goToAllStories` 加 `_navigatingMore` 锁（navigateTo complete 后 800ms 解锁），杜绝重复跳转
   - 新增 `bindscroll="onHomeScroll"`：滚离底部（scrollTop 回退 >30rpx）重置 `_bottomArmed` 与提示
   - `onShow` 重置 `_navigatingMore` / `_bottomArmed` / `moreStoriesHint`
+
+---
+
+## 三十五、首页触底上拉动效（仿下拉刷新、无 loading 动画）
+
+- 触底（`scrolltolower`）后 `_bottomArmed = true`，提示文案变「再滑一下 · 查看全部故事」；此时**不跳转**
+- 再上拉：新增 `bindtouchstart / bindtouchmove / bindtouchend` → `onHomeTouchStart / Move / End`，按手指上移距离把 `.pull-up` 指示区从 0 渐变到最多 60px（`transition: height .18s`）
+  - 未达阈值：`↑ 继续上拉，查看全部故事`（箭头 `pull-up-bounce` 上下浮动）
+  - 超过 36px：`pullUpRelease` → 文案变「松开，查看全部故事」，箭头翻转 180°
+  - 松手：还原高度，达到阈值则 `goToAllStories()`（带 `_navigatingMore` 锁）
+- 无 loading 转圈动效（没做 spinner）；滚回上方（scrollTop 回退 30rpx）重置 armed / 高度 / 提示

@@ -1258,3 +1258,11 @@
 .more-stories { display: flex; flex-direction: row; justify-content: center; align-items: center; padding: 16rpx 0 24rpx; }
 .more-stories-text { font-size: 26rpx; color: #A08B77; letter-spacing: 1rpx; }
 .more-stories-arrow { margin-left: 8rpx; font-size: 28rpx; color: #A08B77; }
+
+/* 触底后再上拉：仿「下拉刷新」的上拉动效（无 loading 动画） */
+.pull-up { height: 0; overflow: hidden; display: flex; flex-direction: row; align-items: center; justify-content: center; transition: height 0.18s ease; }
+.pull-up-row { display: flex; flex-direction: row; align-items: center; }
+.pull-up-arrow { font-size: 28rpx; line-height: 1; color: #C97B4B; margin-right: 10rpx; animation: pull-up-bounce 1s ease-in-out infinite; }
+.pull-up-arrow-release { transform: rotate(180deg); animation: none; }
+.pull-up-text { font-size: 24rpx; color: #A08B77; }
+@keyframes pull-up-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6rpx); } }

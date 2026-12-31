@@ -16,6 +16,8 @@ Page({
     filteredStories: [],
     displayStories: [],
     moreStoriesHint: false,
+    pullUpHeight: 0,
+    pullUpRelease: false,
     refresherTriggered: false,
     sectionTitle: '全部故事',
     userPictureBooks: [],
@@ -59,7 +61,9 @@ Page({
     this._navigatingMore = false;
     this._bottomArmed = false;
     this._bottomArmedAt = 0;
-    if (this.data.moreStoriesHint) this.setData({ moreStoriesHint: false });
+    if (this.data.moreStoriesHint || this.data.pullUpHeight) {
+      this.setData({ moreStoriesHint: false, pullUpHeight: 0, pullUpRelease: false });
+    }
   },
 
   // 加载每日签到状态（首页签到横幅）
@@ -673,17 +677,12 @@ Page({
   // 上拉触底：第一次到底只提示，再滑一下才跳转
   onReachBottom: function () {
     if (this._navigatingMore) return;
-    var now = Date.now();
     if (!this._bottomArmed) {
       // 刚到最底：只显示提示，不跳转
       this._bottomArmed = true;
-      this._bottomArmedAt = now;
       if (!this.data.moreStoriesHint) this.setData({ moreStoriesHint: true });
-      return;
     }
-    // 已在底部后再滑一下（忽略惯性连发的重复事件）→ 跳转
-    if (now - this._bottomArmedAt < 600) return;
-    this.goToAllStories();
+    // 已到底：等用户「再上拉」（touchmove 驱动上拉动效）松手后再跳转
   },
 
   // 滚动监听：离开底部后重新待命（再到底部需要再滑一下）
@@ -696,9 +695,39 @@ Page({
     if (top < this._lastScrollTop - 30) {
       this._bottomArmed = false;
       this._bottomArmedAt = 0;
-      if (this.data.moreStoriesHint) this.setData({ moreStoriesHint: false });
+      this.setData({ moreStoriesHint: false, pullUpHeight: 0, pullUpRelease: false });
     }
     this._lastScrollTop = top;
+  },
+
+  // 触底后再上拉：仿「下拉刷新」的上拉动效（只有提示 + 箭头，没有 loading 动画）
+  onHomeTouchStart: function (e) {
+    if (!e.touches || !e.touches.length) return;
+    this._touchStartY = e.touches[0].clientY;
+    this._pullingUp = false;
+  },
+
+  onHomeTouchMove: function (e) {
+    if (!this._bottomArmed || !e.touches || !e.touches.length) return;
+    var dy = this._touchStartY - e.touches[0].clientY;
+    if (dy <= 0) {
+      if (this.data.pullUpHeight) this.setData({ pullUpHeight: 0, pullUpRelease: false });
+      return;
+    }
+    var h = Math.min(60, dy * 0.5);
+    this._pullingUp = true;
+    this.setData({ pullUpHeight: Math.round(h), pullUpRelease: h >= 36 });
+  },
+
+  onHomeTouchEnd: function () {
+    if (!this._pullingUp) return;
+    var go = this.data.pullUpRelease;
+    this._pullingUp = false;
+    this.setData({ pullUpHeight: 0, pullUpRelease: false });
+    if (go) {
+      this._bottomArmed = false;
+      this.goToAllStories();
+    }
   },
 
   // 计算属性 - 卡片样式

@@ -42,7 +42,7 @@
     </view>
   </view>
 
-<scroll-view scroll-y class="scroll-container" refresher-enabled="{{true}}" refresher-triggered="{{refresherTriggered}}" bindrefresherrefresh="onRefresh" bindscrolltolower="onReachBottom" bindscroll="onHomeScroll" lower-threshold="0">
+<scroll-view scroll-y class="scroll-container" refresher-enabled="{{true}}" refresher-triggered="{{refresherTriggered}}" bindrefresherrefresh="onRefresh" bindscrolltolower="onReachBottom" bindscroll="onHomeScroll" bindtouchstart="onHomeTouchStart" bindtouchmove="onHomeTouchMove" bindtouchend="onHomeTouchEnd" lower-threshold="0">
     <!-- 顶部：品牌 + 签到胶囊 -->
     <view class="home-head">
       <view class="home-head-left">
@@ -255,6 +255,14 @@
     <view wx:if="{{filteredStories.length > 6}}" class="more-stories" bindtap="goToAllStories">
       <text class="more-stories-text">{{moreStoriesHint ? '再滑一下 · 查看全部故事' : '更多故事'}}</text>
       <text class="more-stories-arrow">›</text>
+    </view>
+
+    <!-- 触底再上拉：仿「下拉刷新」的上拉动效（只有提示 + 箭头，无 loading 动画） -->
+    <view class="pull-up" style="height: {{pullUpHeight}}px;">
+      <view wx:if="{{pullUpHeight > 0}}" class="pull-up-row">
+        <text class="pull-up-arrow {{pullUpRelease ? 'pull-up-arrow-release' : ''}}">↑</text>
+        <text class="pull-up-text">{{pullUpRelease ? '松开，查看全部故事' : '继续上拉，查看全部故事'}}</text>
+      </view>
     </view>
 
     <!-- 底部安全区域 -->
