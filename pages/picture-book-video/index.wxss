@@ -76,7 +76,7 @@
   font-size: 60rpx;
   font-weight: 800;
   letter-spacing: 6rpx;
-  background: linear-gradient(135deg, #8994cc 0%, #9e90c4 45%, #c9785a 100%);
+  background: linear-gradient(135deg, #6FAE9A 0%, #7DB79C 45%, #c9785a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -137,7 +137,7 @@
 }
 
 .book-option-active {
-  border-color: #8994cc;
+  border-color: #6FAE9A;
   background: #f1f3ff;
 }
 
@@ -180,7 +180,7 @@
 }
 
 .source-tab-active {
-  background: linear-gradient(135deg, #8994cc 0%, #9e90c4 100%);
+  background: linear-gradient(135deg, #6FAE9A 0%, #7DB79C 100%);
   color: #ffffff;
   box-shadow: 0 10rpx 24rpx rgba(140, 140, 255, 0.32);
 }
@@ -376,7 +376,7 @@
 }
 
 .ratio-chip-active {
-  background: linear-gradient(135deg, #8994cc 0%, #9e90c4 100%);
+  background: linear-gradient(135deg, #6FAE9A 0%, #7DB79C 100%);
   border-color: transparent;
   color: #ffffff;
   box-shadow: 0 10rpx 24rpx rgba(140, 140, 255, 0.32);
@@ -409,7 +409,7 @@
   padding: 34rpx 0;
   margin-top: 12rpx;
   border-radius: 999rpx;
-  background: linear-gradient(135deg, #8994cc 0%, #9e90c4 50%, #c9785a 100%);
+  background: linear-gradient(135deg, #6FAE9A 0%, #7DB79C 50%, #c9785a 100%);
   box-shadow: 0 18rpx 44rpx rgba(140, 140, 255, 0.4);
   animation: videoBtnBreathe 2.6s ease-in-out infinite;
 }
@@ -543,7 +543,7 @@
 .seg-bar-fill {
   height: 100%;
   border-radius: 999rpx;
-  background: linear-gradient(90deg, #8994cc, #d9a05f);
+  background: linear-gradient(90deg, #6FAE9A, #d9a05f);
   transition: width 0.4s ease;
 }
 
@@ -609,7 +609,7 @@
 }
 
 .clip-dot-active {
-  background: linear-gradient(135deg, #8994cc 0%, #9e90c4 100%);
+  background: linear-gradient(135deg, #6FAE9A 0%, #7DB79C 100%);
   border-color: transparent;
   box-shadow: 0 8rpx 20rpx rgba(140, 140, 255, 0.32);
 }
@@ -646,7 +646,7 @@
 }
 
 .player-btn-primary {
-  background: linear-gradient(135deg, #8994cc 0%, #9e90c4 100%);
+  background: linear-gradient(135deg, #6FAE9A 0%, #7DB79C 100%);
   color: #ffffff;
   box-shadow: 0 12rpx 30rpx rgba(140, 140, 255, 0.35);
 }

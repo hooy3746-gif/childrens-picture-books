@@ -145,7 +145,7 @@
   border-radius: 20rpx;
   padding: 24rpx;
   margin: 20rpx 0;
-  border: 2rpx solid #c7b8e4;
+  border: 2rpx solid #CFE8DA;
 }
 
 .image-desc-header {
@@ -162,7 +162,7 @@
 .image-desc-title {
   font-size: 28rpx;
   font-weight: bold;
-  color: #8a79b8;
+  color: #5E9C7F;
 }
 
 .image-desc-text {
@@ -557,7 +557,7 @@
   align-items: center;
   justify-content: center;
   gap: 15rpx;
-  background: linear-gradient(135deg, #8a79b8, #8a79b8);
+  background: linear-gradient(135deg, #5E9C7F, #5E9C7F);
   color: white;
   border: none;
   padding: 28rpx;

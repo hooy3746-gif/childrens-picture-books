@@ -25,7 +25,7 @@
         <block wx:for="{{favorites}}" wx:key="id">
           <view style="width: calc(50% - 16rpx); background: white; border-radius: 32rpx; overflow: hidden; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.08);" bindtap="handleStoryClick" data-id="{{item.id}}">
             <view style="position: relative; width: 100%; height: 256rpx; background: hsl(var(--muted)); display: flex; align-items: center; justify-content: center;">
-              <image style="font-size: 80rpx; color: hsl(45, 95%, 65%, 0.4);" class="emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
+              <image style="font-size: 80rpx; color: rgba(201, 123, 75, 0.4);" class="emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
               <view style="position: absolute; top: 8rpx; right: 8rpx; width: 64rpx; height: 64rpx; background: hsl(160, 50%, 65%); border-radius: 50%; display: flex; align-items: center; justify-content: center;" catchtap="handleRemoveFavorite" data-id="{{item.id}}">
                 <image style="font-size: 28rpx; color: white;" class="emoji-icon" src="/assets/icons/2764.png" mode="aspectFit" />
               </view>
@@ -33,11 +33,11 @@
             <view style="padding: 24rpx;">
               <text style="font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 16rpx; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{item.title}}</text>
               <view style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8rpx; margin-bottom: 16rpx;">
-                <view style="padding: 4rpx 12rpx; border-radius: 8rpx; background: hsl(45, 95%, 65%, 0.15);">
-                  <text style="font-size: 24rpx; font-weight: 500; color: hsl(45, 95%, 65%);">{{item.age_group}}</text>
+                <view style="padding: 4rpx 12rpx; border-radius: 8rpx; background: rgba(201, 123, 75, 0.15);">
+                  <text style="font-size: 24rpx; font-weight: 500; color: #C97B4B;">{{item.age_group}}</text>
                 </view>
-                <view style="padding: 4rpx 12rpx; border-radius: 8rpx; background: hsl(260, 60%, 65%, 0.15);">
-                  <text style="font-size: 24rpx; font-weight: 500; color: hsl(260, 60%, 65%);">{{item.language}}</text>
+                <view style="padding: 4rpx 12rpx; border-radius: 8rpx; background: rgba(94, 156, 127, 0.15);">
+                  <text style="font-size: 24rpx; font-weight: 500; color: #5E9C7F;">{{item.language}}</text>
                 </view>
               </view>
               <view style="display: flex; flex-direction: row; align-items: center;">

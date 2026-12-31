@@ -45,7 +45,7 @@
 
 .star-1 { top: 170rpx; right: 90rpx; }
 .star-2 { top: 500rpx; left: 44rpx; font-size: 34rpx; color: #d9a0ae; animation-delay: -0.8s; }
-.star-3 { top: 760rpx; right: 60rpx; font-size: 28rpx; color: #7fa4c8; animation-delay: -1.6s; }
+.star-3 { top: 760rpx; right: 60rpx; font-size: 28rpx; color: #5E9C7F; animation-delay: -1.6s; }
 
 @keyframes twinkle {
   0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
@@ -89,7 +89,7 @@
   font-size: 64rpx;
   font-weight: 800;
   letter-spacing: 6rpx;
-  background: linear-gradient(135deg, #c9785a 0%, #d9a05f 45%, #7fa4c8 100%);
+  background: linear-gradient(135deg, #c9785a 0%, #d9a05f 45%, #5E9C7F 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -346,7 +346,7 @@
 }
 
 .day-today .day-badge {
-  border: 4rpx solid #7fa4c8;
+  border: 4rpx solid #5E9C7F;
   background: #eef6ff;
   box-shadow: 0 0 0 0 rgba(127, 181, 245, 0.6);
   animation: todayRing 1.8s ease-out infinite;
@@ -362,7 +362,7 @@
   width: 22rpx;
   height: 22rpx;
   border-radius: 50%;
-  background: #7fa4c8;
+  background: #5E9C7F;
   animation: dotScale 1.4s ease-in-out infinite;
 }
 
@@ -393,7 +393,7 @@
 }
 
 .day-tag-today {
-  color: #5c86b5;
+  color: #4E8C7C;
   font-weight: 600;
 }
 

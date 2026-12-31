@@ -1,7 +1,7 @@
 /* pages/achievements/index.wxss */
 
 .achievements-container {
-  background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
   min-height: 100vh;
 }
 

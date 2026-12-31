@@ -2,7 +2,7 @@
 
 .analytics-container {
   min-height: 100vh;
-  background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
 }
 
 .scroll-container {
@@ -43,14 +43,14 @@
 
 .header-icon {
   font-size: 56rpx;
-  color: hsl(45 95% 65%);
+  color: #C97B4B;
   margin-right: 16rpx;
 }
 
 .page-title {
   font-size: 44rpx;
   font-weight: 700;
-  background: linear-gradient(135deg, hsl(45 90% 45%), hsl(50 85% 40%));
+  background: linear-gradient(135deg, #C97B4B, #B8653B);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -86,7 +86,7 @@
 .report-title {
   font-size: 36rpx;
   font-weight: 700;
-  color: hsl(45 95% 65%);
+  color: #C97B4B;
 }
 
 .report-period {
@@ -97,7 +97,7 @@
 
 .period-text {
   font-size: 24rpx;
-  color: hsl(45 95% 65%);
+  color: #C97B4B;
 }
 
 .report-summary {
@@ -132,7 +132,7 @@
 }
 
 .footer-link {
-  color: hsl(45 95% 65%);
+  color: #C97B4B;
 }
 
 .loading-container {

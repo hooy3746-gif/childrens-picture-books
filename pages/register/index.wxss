@@ -2,7 +2,7 @@
 
 .register-page {
   min-height: 100vh;
-  background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
 }
 
 .page-container {
@@ -24,7 +24,7 @@
 .page-title {
   font-size: 44rpx;
   font-weight: 700;
-  background: linear-gradient(135deg, hsl(45, 90%, 45%), hsl(50, 85%, 40%));
+  background: linear-gradient(135deg, #C97B4B, #B8653B);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -44,9 +44,9 @@
 }
 
 .input-wrapper {
-  background: hsl(48, 50%, 96%);
+  background: #FBF3E9;
   border-radius: 32rpx;
-  border: 2rpx solid hsl(45, 40%, 85%);
+  border: 2rpx solid #EFE2D2;
   overflow: hidden;
   margin-bottom: 24rpx;
 }
@@ -62,16 +62,16 @@
 
 .btn-primary {
   width: 100%;
-  background: linear-gradient(135deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%));
+  background: linear-gradient(135deg, #C97B4B, #D9A05F);
   color: hsl(0, 0%, 100%);
   border-radius: 56rpx;
   padding: 32rpx;
   font-size: 32rpx;
   font-weight: 600;
-  box-shadow: 0 8rpx 32rpx -4rpx hsl(45 95% 65% / 0.3);
+  box-shadow: 0 8rpx 32rpx -4rpx rgba(201, 123, 75, 0.3);
   text-align: center;
 }
 
 .text-primary {
-  color: hsl(45, 95%, 65%);
+  color: #C97B4B;
 }

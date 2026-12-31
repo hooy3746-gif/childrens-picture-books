@@ -4,7 +4,7 @@
 
 .page-container {
   min-height: 100vh;
-  background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
 }
 
 .scroll-view {
@@ -114,7 +114,7 @@
   align-items: center;
   margin-bottom: 32rpx;
   padding-bottom: 24rpx;
-  border-bottom: 2rpx solid hsl(48, 30%, 90%);
+  border-bottom: 2rpx solid #EFE2D2;
 }
 
 .timeline-content {
@@ -253,7 +253,7 @@
 .lc-slide { position: relative; overflow: hidden; box-sizing: border-box; height: 100%; border-radius: 40rpx;
   padding: 34rpx 36rpx; display: flex; flex-direction: row; align-items: center; }
 .lc-slide-1 { background: linear-gradient(135deg, #C97B4B 0%, #D9A05F 60%, #E7C184 100%); box-shadow: 0 24rpx 56rpx -16rpx rgba(201,123,75,.5); }
-.lc-slide-2 { background: linear-gradient(135deg, #7C6BB0 0%, #9E90C4 60%, #C7B8E4 100%); box-shadow: 0 24rpx 56rpx -16rpx rgba(124,107,176,.45); }
+.lc-slide-2 { background: linear-gradient(135deg, #5E9C7F 0%, #7DB79C 60%, #CFE8DA 100%); box-shadow: 0 24rpx 56rpx -16rpx rgba(94,156,127,.45); }
 .lc-slide-3 { background: linear-gradient(135deg, #4E8C7C 0%, #6FAE9A 60%, #A9D3C6 100%); box-shadow: 0 24rpx 56rpx -16rpx rgba(78,140,124,.45); }
 .lc-slide-hover { opacity: .96; }
 .lc-slide-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }

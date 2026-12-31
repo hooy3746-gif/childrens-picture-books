@@ -2,7 +2,7 @@
 
 .ability-test-container {
   min-height: 100vh;
-  background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
 }
 
 .scroll-view {
@@ -49,7 +49,7 @@
 .page-title {
   font-size: 44rpx;
   font-weight: 700;
-  background: linear-gradient(135deg, hsl(45 90% 45%), hsl(50 85% 40%));
+  background: linear-gradient(135deg, #C97B4B, #B8653B);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -104,7 +104,7 @@
 
 .progress-text {
   font-size: 28rpx;
-  color: hsl(45 95% 65%);
+  color: #C97B4B;
   font-weight: 600;
 }
 
@@ -117,7 +117,7 @@
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(135deg, hsl(45 95% 65%), hsl(50 100% 75%));
+  background: linear-gradient(135deg, #C97B4B, #D9A05F);
   border-radius: 9999rpx;
   box-shadow: 0 4rpx 12rpx rgba(69, 142, 255, 0.2);
 }
@@ -144,13 +144,13 @@
   font-size: 30rpx;
   color: hsl(30, 20%, 20%);
   text-align: left;
-  border: 2rpx solid hsl(45 40% 85%);
+  border: 2rpx solid #EFE2D2;
   box-sizing: border-box;
   box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
 }
 
 .option-btn-active {
-  background: linear-gradient(135deg, hsl(45 95% 65%), hsl(50 100% 75%));
+  background: linear-gradient(135deg, #C97B4B, #D9A05F);
   color: hsl(0, 0%, 100%);
   border: 2rpx solid transparent;
   box-shadow: 0 12rpx 32rpx rgba(69, 142, 255, 0.3);
@@ -177,7 +177,7 @@
 
 .completed-score {
   font-size: 32rpx;
-  color: hsl(45 95% 65%);
+  color: #C97B4B;
   font-weight: 600;
 }
 
@@ -193,7 +193,7 @@
 .btn-view-report,
 .btn-retake {
   flex: 1;
-  background: linear-gradient(135deg, hsl(45 95% 65%), hsl(50 100% 75%));
+  background: linear-gradient(135deg, #C97B4B, #D9A05F);
   color: hsl(0, 0%, 100%);
   border-radius: 9999rpx;
   padding: 32rpx;
@@ -201,12 +201,12 @@
   font-weight: 600;
   border: none;
   text-align: center;
-  box-shadow: 0 8rpx 32rpx -4rpx hsl(45 95% 65% / 0.3);
+  box-shadow: 0 8rpx 32rpx -4rpx rgba(201, 123, 75, 0.3);
   box-sizing: border-box;
 }
 
 .btn-retake {
-  background: hsl(48 50% 96%);
+  background: #FBF3E9;
   color: hsl(30, 20%, 20%);
   box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
 }

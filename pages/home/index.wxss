@@ -4,7 +4,7 @@
 
 .page-container {
   min-height: 100vh;
-  background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
 }
 
 .scroll-container {
@@ -81,7 +81,7 @@
   color: #2d3748;
   margin-bottom: 20rpx;
   letter-spacing: 2rpx;
-  background: linear-gradient(135deg, hsl(45, 90%, 45%), hsl(50, 85%, 40%));
+  background: linear-gradient(135deg, #C97B4B, #B8653B);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -292,7 +292,7 @@
 }
 
 .picture-book-card {
-  background: linear-gradient(135deg, #c97a8e, #8a79b8);
+  background: linear-gradient(135deg, #c97a8e, #5E9C7F);
   box-shadow: 0 16rpx 48rpx rgba(236, 72, 153, 0.3);
 }
 
@@ -322,7 +322,7 @@
 }
 
 .cloud-card {
-  background: linear-gradient(135deg, #7d82bb, #8a79b8);
+  background: linear-gradient(135deg, #7DB79C, #5E9C7F);
   box-shadow: 0 16rpx 48rpx rgba(102, 126, 234, 0.3);
 }
 
@@ -361,7 +361,7 @@
 .growth-center-inner {
   border-radius: 32rpx;
   padding: 40rpx;
-  background: linear-gradient(135deg, #7d82bb 0%, #8a79b8 100%);
+  background: linear-gradient(135deg, #7DB79C 0%, #5E9C7F 100%);
   box-shadow: 0 16rpx 48rpx rgba(102, 126, 234, 0.3);
 }
 
@@ -452,7 +452,7 @@
   padding: 20rpx 32rpx;
   height: 96rpx;
   border-radius: 24rpx;
-  border: 2rpx solid hsl(48, 30%, 90%);
+  border: 2rpx solid #EFE2D2;
   font-size: 30rpx;
   color: #1F2937;
   box-sizing: border-box;
@@ -495,7 +495,7 @@
 
 .filter-tag-default {
   background: #ffffff;
-  border-color: hsl(48, 30%, 90%);
+  border-color: #EFE2D2;
 }
 
 .filter-tag-text-active {
@@ -617,7 +617,7 @@
 .story-cover {
   width: 100%;
   height: 256rpx;
-  background: hsl(48, 50%, 96%);
+  background: #FBF3E9;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1150,12 +1150,12 @@
 
 /* ============ AI 创意画板 / 绘本动画视频 卡片 ============ */
 .ai-drawing-card {
-  background: linear-gradient(135deg, #5c86b5, #7fa4c8);
+  background: linear-gradient(135deg, #4E8C7C, #5E9C7F);
   box-shadow: 0 16rpx 48rpx rgba(59, 130, 246, 0.3);
 }
 
 .picture-book-video-card {
-  background: linear-gradient(135deg, #8a79b8, #c97a8e);
+  background: linear-gradient(135deg, #5E9C7F, #c97a8e);
   box-shadow: 0 16rpx 48rpx rgba(139, 92, 246, 0.3);
 }
 

@@ -3,7 +3,7 @@
 .voice-call-container {
   padding: 0;
   min-height: 100vh;
-  background: linear-gradient(to bottom, hsl(39, 100%, 98%), hsl(39, 100%, 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
 }
 
 .scroll-container {
@@ -47,7 +47,7 @@
 .page-title {
   font-size: 44rpx;
   font-weight: 700;
-  background: linear-gradient(135deg, hsl(45, 90%, 45%), hsl(50, 85%, 40%));
+  background: linear-gradient(135deg, #C97B4B, #B8653B);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -76,7 +76,7 @@
 }
 
 .voice-item {
-  background: hsl(48, 50%, 96%);
+  background: #FBF3E9;
   border-radius: 32rpx;
   padding: 32rpx;
   display: flex;
@@ -115,13 +115,13 @@
 
 .btn-primary {
   width: 100%;
-  background: linear-gradient(135deg, hsl(45, 95%, 65%), hsl(50, 100%, 75%));
+  background: linear-gradient(135deg, #C97B4B, #D9A05F);
   color: hsl(0, 0%, 100%);
   border-radius: 56rpx;
   padding: 32rpx;
   font-size: 32rpx;
   font-weight: 600;
-  box-shadow: 0 8rpx 32rpx -4rpx hsl(45 95% 65% / 0.3);
+  box-shadow: 0 8rpx 32rpx -4rpx rgba(201, 123, 75, 0.3);
 }
 
 .wave-container {
@@ -136,7 +136,7 @@
 .wave-dot {
   width: 16rpx;
   height: 16rpx;
-  background: hsl(45, 95%, 65%);
+  background: #C97B4B;
   border-radius: 9999rpx;
   animation: wave 1.2s ease-in-out infinite;
 }

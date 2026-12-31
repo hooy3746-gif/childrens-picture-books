@@ -2,7 +2,7 @@
 
 .container {
   min-height: 100vh;
-  background: linear-gradient(to bottom, hsl(260 30% 98%), hsl(260 20% 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
 }
 
 .scroll-view {
@@ -18,7 +18,7 @@
 .page-title {
   font-size: 48rpx;
   font-weight: bold;
-  background: linear-gradient(135deg, hsl(260 60% 65%), hsl(280 70% 70%));
+  background: linear-gradient(135deg, #5E9C7F, #7DB79C);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -81,7 +81,7 @@
 }
 
 .theme-item.theme-selected {
-  border-color: hsl(260 60% 65%);
+  border-color: #5E9C7F;
   background: rgba(260, 60%, 95%, 0.3);
   box-shadow: 0 8rpx 24rpx rgba(260, 60%, 65%, 0.15);
 }
@@ -103,7 +103,7 @@
   right: 8rpx;
   width: 40rpx;
   height: 40rpx;
-  background: hsl(260 60% 65%);
+  background: #5E9C7F;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -135,7 +135,7 @@
 }
 
 .mode-option.mode-active {
-  border-color: hsl(260 60% 65%);
+  border-color: #5E9C7F;
   background: rgba(260, 60%, 95%, 0.1);
 }
 
@@ -149,7 +149,7 @@
   width: 32rpx;
   height: 32rpx;
   border-radius: 50%;
-  background: hsl(260 60% 65%);
+  background: #5E9C7F;
 }
 
 /* ==================== 自动生成题目 ==================== */
@@ -171,7 +171,7 @@
 .auto-title-text {
   font-size: 32rpx;
   font-weight: 600;
-  color: hsl(260 60% 65%);
+  color: #5E9C7F;
   display: block;
 }
 
@@ -248,7 +248,7 @@
 
 .config-value {
   font-size: 28rpx;
-  color: hsl(260 60% 65%);
+  color: #5E9C7F;
   font-weight: 500;
 }
 
@@ -285,7 +285,7 @@
 
 .btn-generate {
   width: 100%;
-  background: linear-gradient(135deg, hsl(260 60% 65%), hsl(280 70% 70%));
+  background: linear-gradient(135deg, #5E9C7F, #7DB79C);
   color: white;
   border-radius: 999rpx;
   font-size: 32rpx;
@@ -305,7 +305,7 @@
 
 .btn-reset {
   width: 100%;
-  background: hsl(48 50% 96%);
+  background: #FBF3E9;
   color: hsl(30, 20%, 20%);
   border-radius: 999rpx;
   font-size: 28rpx;
@@ -348,13 +348,13 @@
 .progress-percent {
   font-size: 28rpx;
   font-weight: 600;
-  color: hsl(260 60% 65%);
+  color: #5E9C7F;
 }
 
 .progress-bar-bg {
   width: 100%;
   height: 16rpx;
-  background: hsl(48 50% 96%);
+  background: #FBF3E9;
   border-radius: 999rpx;
   overflow: hidden;
   margin-bottom: 24rpx;
@@ -362,7 +362,7 @@
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, hsl(260 60% 65%), hsl(280 70% 70%));
+  background: linear-gradient(90deg, #5E9C7F, #7DB79C);
   border-radius: 999rpx;
   transition: width 0.3s ease;
 }
@@ -382,7 +382,7 @@
 }
 
 .segment-dot.segment-done {
-  background: hsl(260 60% 65%);
+  background: #5E9C7F;
 }
 
 /* ==================== 故事结果展示 ==================== */
@@ -393,7 +393,7 @@
 }
 
 .result-header {
-  background: linear-gradient(135deg, hsl(260 60% 65%), hsl(280 70% 70%));
+  background: linear-gradient(135deg, #5E9C7F, #7DB79C);
   border-radius: 24rpx 24rpx 0 0;
   padding: 32rpx;
 }
@@ -434,7 +434,7 @@
   width: 48rpx;
   height: 48rpx;
   border-radius: 50%;
-  background: hsl(260 60% 65%);
+  background: #5E9C7F;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -482,7 +482,7 @@
 .image-hint-label {
   font-size: 24rpx;
   font-weight: 600;
-  color: hsl(260 60% 65%);
+  color: #5E9C7F;
   display: block;
   margin-bottom: 8rpx;
 }

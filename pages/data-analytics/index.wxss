@@ -2,7 +2,7 @@
 
 .data-analytics-container {
   min-height: 100vh;
-  background: linear-gradient(to bottom, hsl(39 100% 98%), hsl(39 100% 95%));
+  background: linear-gradient(to bottom, #FFFBF4, #FFF6EA);
 }
 
 .scroll-view {
@@ -49,7 +49,7 @@
 .page-title {
   font-size: 44rpx;
   font-weight: 700;
-  background: linear-gradient(135deg, hsl(45 90% 45%), hsl(50 85% 40%));
+  background: linear-gradient(135deg, #C97B4B, #B8653B);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -82,7 +82,7 @@
 .metric-item {
   flex: 1;
   min-width: 45%;
-  background: hsl(48 50% 96%);
+  background: #FBF3E9;
   border-radius: 32rpx;
   padding: 32rpx;
   box-sizing: border-box;
@@ -106,7 +106,7 @@
 .metric-value {
   font-size: 44rpx;
   font-weight: 700;
-  color: hsl(45 95% 65%);
+  color: #C97B4B;
 }
 
 .trend-chart {
@@ -129,7 +129,7 @@
 .trend-bar-fill {
   width: 100%;
   max-width: 48rpx;
-  background: linear-gradient(135deg, hsl(45 95% 65%), hsl(50 100% 75%));
+  background: linear-gradient(135deg, #C97B4B, #D9A05F);
   border-radius: 16rpx 16rpx 0 0;
   min-height: 40rpx;
   box-shadow: 0 4rpx 12rpx rgba(69, 142, 255, 0.2);
@@ -149,7 +149,7 @@
 
 .theme-item {
   padding: 24rpx;
-  background: hsl(48 50% 96%);
+  background: #FBF3E9;
   border-radius: 24rpx;
   box-sizing: border-box;
 }
@@ -171,7 +171,7 @@
 .theme-count {
   font-size: 28rpx;
   font-weight: 600;
-  color: hsl(45 95% 65%);
+  color: #C97B4B;
 }
 
 .theme-progress {
@@ -183,7 +183,7 @@
 
 .theme-progress-fill {
   height: 100%;
-  background: linear-gradient(135deg, hsl(45 95% 65%), hsl(50 100% 75%));
+  background: linear-gradient(135deg, #C97B4B, #D9A05F);
   border-radius: 9999rpx;
 }
 

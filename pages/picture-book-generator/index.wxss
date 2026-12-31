@@ -22,7 +22,7 @@
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, hsl(45, 90%, 45%), hsl(50, 85%, 40%));
+  background: linear-gradient(135deg, #C97B4B, #B8653B);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -160,23 +160,23 @@
 }
 
 .bg-primary {
-  background: linear-gradient(135deg, hsl(260, 60%, 65%), hsl(280, 70%, 70%));
+  background: linear-gradient(135deg, #5E9C7F, #7DB79C);
 }
 
 .bg-primary-30 {
-  background: hsl(260, 60%, 85%);
+  background: #CFE8DA;
 }
 
 .bg-border {
-  background: hsl(45, 30%, 85%);
+  background: #EFE2D2;
 }
 
 .bg-muted {
-  background: hsl(48, 50%, 96%);
+  background: #FBF3E9;
 }
 
 .bg-accent-10 {
-  background: hsl(45, 95%, 95%);
+  background: #FBEDE0;
 }
 
 .bg-white-50 {
@@ -208,11 +208,11 @@
 }
 
 .border-accent-30 {
-  border-color: hsl(45, 95%, 80%);
+  border-color: #F8E1CC;
 }
 
 .border-primary {
-  border-color: hsl(260, 60%, 65%);
+  border-color: #5E9C7F;
 }
 
 .p-4 {
@@ -345,11 +345,11 @@
 }
 
 .text-primary {
-  color: hsl(260, 60%, 65%);
+  color: #5E9C7F;
 }
 
 .text-accent {
-  color: hsl(45, 95%, 55%);
+  color: #C97B4B;
 }
 
 .text-accent-80 {
@@ -386,7 +386,7 @@
   width: 160rpx;
   height: 160rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, hsl(260 60% 92%), hsl(280 70% 94%));
+  background: linear-gradient(135deg, #E4F1EA, #E4F1EA);
   display: flex;
   align-items: center;
   justify-content: center;

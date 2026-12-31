@@ -454,3 +454,13 @@ page {
 - **速度**：0.75x / 1x / 1.25x 胶囊（`changePlaybackSpeed` data-speed）
 - **音色选择**：沿用原 `.voice-selector`；温馨提示与分享/返回首页按钮保留
 - JS 新增 `showStoryline: false` + `toggleStoryline()`
+
+---
+
+## 三十二、去掉「AI 味」配色（纯黄 + 紫蓝 → 暖陶 / 鼠尾草绿）
+
+- 3 个 teammate 并行（task-2 / task-3 / task-4，write scope 互不重叠）用 edit 工具替换，lead 补漏
+- 纯黄 hsl 金（`hsl(45 95% 65%)` `hsl(50 100% 75%)` `hsl(45 90% 45%)` 等老色值）→ `#C97B4B` / `#D9A05F` / `#B8653B` / `#FBEDE0` / `#FBF3E9` / `#EFE2D2`（v2 暖陶色）
+- 紫蓝（`#8a79b8` `#9e90c4` `#8994cc` `#7d82bb` `#c7b8e4` `#7fa4c8` `#5c86b5` `hsl(260…)` `hsl(280…)`）→ 鼠尾草绿 `#5E9C7F` / `#7DB79C` / `#6FAE9A` / `#CFE8DA` / `#4E8C7C`
+- 补漏：favorites wxml 内联色、eco-achievements 蓝/紫粉卡与文字、`voice-clone/voice-design/parent-center` 的 `.btn-clone-test` 亮蓝 `hsl(200 80% 50%)` → `#5E9C7F`、learning-center 大写 `#7C6BB0` → `#5E9C7F`、register / forgot-password 倒计时灰 `hsl(48 30% 90%)` → `#EFE2D2`
+- 共 39 个文件（325 insertions / 325 deletions）

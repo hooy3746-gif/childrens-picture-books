@@ -38,7 +38,7 @@
             <view class="flex-1 input-wrapper">
               <input class="input-field" type="number" placeholder="请输入验证码" value="{{verifyCode}}" bindinput="onVerifyCodeInput" />
             </view>
-            <button class="send-btn" disabled="{{countdown > 0}}" bindtap="handleSendCode" style="background: {{countdown > 0 ? 'hsl(48, 30%, 90%)' : 'linear-gradient(135deg, hsl(160, 50%, 70%), hsl(160, 50%, 65%))'}}; color: {{countdown > 0 ? 'hsl(30, 10%, 55%)' : 'white'}};">
+            <button class="send-btn" disabled="{{countdown > 0}}" bindtap="handleSendCode" style="background: {{countdown > 0 ? '#EFE2D2' : 'linear-gradient(135deg, hsl(160, 50%, 70%), hsl(160, 50%, 65%))'}}; color: {{countdown > 0 ? 'hsl(30, 10%, 55%)' : 'white'}};">
               {{countdown > 0 ? countdown + '秒' : '重新发送'}}
             </button>
           </view>

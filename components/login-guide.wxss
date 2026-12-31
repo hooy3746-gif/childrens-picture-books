@@ -71,7 +71,7 @@
   color: #2d3748;
   margin-bottom: 20rpx;
   letter-spacing: 2rpx;
-  background: linear-gradient(135deg, hsl(45, 90%, 45%), hsl(50, 85%, 40%));
+  background: linear-gradient(135deg, #C97B4B, #B8653B);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

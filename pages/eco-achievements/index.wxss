@@ -94,7 +94,7 @@
 }
 
 .stat-card-blue {
-  background: linear-gradient(to bottom right, hsl(210 80% 92%), hsl(190 70% 88%));
+  background: linear-gradient(to bottom right, #E8F3ED, #D7EDE4);
 }
 
 .stat-card-emerald {
@@ -102,7 +102,7 @@
 }
 
 .stat-card-amber {
-  background: linear-gradient(to bottom right, hsl(35 80% 92%), hsl(25 75% 88%));
+  background: linear-gradient(to bottom right, #FBEDE0, #F7E1C8);
 }
 
 .stat-value {
@@ -116,7 +116,7 @@
 }
 
 .stat-value-blue {
-  color: hsl(210 70% 40%);
+  color: #3F7A67;
 }
 
 .stat-value-emerald {
@@ -124,7 +124,7 @@
 }
 
 .stat-value-amber {
-  color: hsl(35 75% 40%);
+  color: #A86334;
 }
 
 .stat-label {
@@ -136,7 +136,7 @@
 
 /* 连续阅读卡片 */
 .streak-card {
-  background: linear-gradient(to right, hsl(270 70% 92%), hsl(330 70% 92%));
+  background: linear-gradient(to right, #FBEDE0, #FBEDF0);
   border-radius: 32rpx;
   padding: 32rpx;
   display: flex;
@@ -165,11 +165,11 @@
 }
 
 .streak-value-purple {
-  color: hsl(270 65% 45%);
+  color: #A86334;
 }
 
 .streak-value-pink {
-  color: hsl(330 65% 45%);
+  color: #C97A8E;
 }
 
 .streak-right {
@@ -271,7 +271,7 @@
 .achievement-item {
   width: calc(33.333% - 32rpx);
   margin: 16rpx;
-  background: linear-gradient(to bottom right, hsl(45 80% 92%), hsl(35 75% 88%));
+  background: linear-gradient(to bottom right, #FBEEDF, #F7E1C8);
   border-radius: 32rpx;
   padding: 32rpx;
   text-align: center;
@@ -330,7 +330,7 @@
 }
 
 .rank-gold {
-  background-color: hsl(45 85% 55%);
+  background-color: #C97B4B;
 }
 
 .rank-silver {
