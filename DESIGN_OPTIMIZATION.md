@@ -383,3 +383,15 @@ page {
 - JS：`data.countdown = 3`，`setInterval` 每秒 -1（3→2→1→0），归零自动 `wx.switchTab('/pages/home/index')`（失败 fallback `reLaunch`）；`onUnload/onHide` 清理定时器
 - 底部文案上移（bottom 100→216rpx）避免与跳过胶囊重叠
 - 说明：首页等 tabBar 页面仍不带原生返回按钮（微信规则）
+
+---
+
+## 二十七、tabBar 图标重绘（动漫卡通版，选中/未选中两套）
+
+- 4 个 tab × 2 状态 = 8 张 81×81 透明 PNG（Pillow 4× 超采样绘制后 LANCZOS 缩放）：
+  - 首页：小房子 + 笑脸（屋顶/身体暖陶色 + 奶油白）
+  - 学习中心：打开的书 + 星星 + 笑脸
+  - 家长中心：家长 + 孩子两个笑脸 + 爱心
+  - 我的：小孩脸（紫色头发 + 腮红 + 星星）
+- 未选中：同造型灰褐线稿（#B0A494）；选中：彩色填充（#C97B4B / #5E9C7F / #8A79B8 / #D9A05F / #C97A8E）
+- app.json tabBar `iconPath` / `selectedIconPath` 指向不变，直接替换文件
