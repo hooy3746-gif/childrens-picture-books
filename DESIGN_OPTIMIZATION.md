@@ -474,3 +474,15 @@ page {
 - **首页** `pages/home`：`displayStories = filteredStories.slice(0, 6)` 只展示 6 个推荐；网格下方灰色「更多故事 ›」（`filteredStories.length > 6` 时显示）→ `goToAllStories` → `/pages/all-stories/index`；scroll-view 加 `refresher-enabled / refresher-triggered / bindrefresherrefresh="onRefresh"` 实现**下拉刷新**；`bindscrolltolower="onReachBottom"` **上拉触底跳更多故事**
 - **新页面** `pages/all-stories`（更多故事）：搜索 + 年龄段 / 语言 / 故事类型筛选 + 全部故事网格 + 下拉刷新；数据同首页（`wx.cloud.database().collection('stories')` + 合并 `dbService.getUserPictureBooks`）；`app.json` pages 注册（44 页）
 - **我的绘本** `pages/my-picture-books`：`hasVideo = video_urls.length > 0` → 「视频绘本」徽标（`story-badge-video`）+ 顶部 tab「全部 / 视频绘本 (n)」；`filteredBooks` / `videoCount`；页数后显示「· n 个视频镜头」
+
+---
+
+## 三十四、修复：首页触底「跳两次」+ 改成「滑到底再滑一下才跳」
+
+- 原因：`lower-threshold="80"` 提前触底 + `bindscrolltolower` 惯性连发 → `goToAllStories` 被连续调用，push 了两个「更多故事」页
+- 修复（pages/home）：
+  - `lower-threshold` 80 → 0（真正到底才触发）
+  - `onReachBottom`：第一次到底只置 `_bottomArmed` 并显示提示（文字变「再滑一下 · 查看全部故事」），**不跳转**；已在底部后再滑一下（距上次 ≥600ms，忽略惯性连发）才 `goToAllStories()`
+  - `goToAllStories` 加 `_navigatingMore` 锁（navigateTo complete 后 800ms 解锁），杜绝重复跳转
+  - 新增 `bindscroll="onHomeScroll"`：滚离底部（scrollTop 回退 >30rpx）重置 `_bottomArmed` 与提示
+  - `onShow` 重置 `_navigatingMore` / `_bottomArmed` / `moreStoriesHint`

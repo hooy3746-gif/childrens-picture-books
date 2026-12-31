@@ -15,6 +15,7 @@ Page({
     stories: [],
     filteredStories: [],
     displayStories: [],
+    moreStoriesHint: false,
     refresherTriggered: false,
     sectionTitle: '全部故事',
     userPictureBooks: [],
@@ -54,6 +55,11 @@ Page({
     this.loadStories();
     this.loadUserPictureBooks();
     this.loadCheckinStatus();
+    // 从「更多故事」返回：重置触底待命 + 防重复跳转
+    this._navigatingMore = false;
+    this._bottomArmed = false;
+    this._bottomArmedAt = 0;
+    if (this.data.moreStoriesHint) this.setData({ moreStoriesHint: false });
   },
 
   // 加载每日签到状态（首页签到横幅）
@@ -640,7 +646,16 @@ Page({
 
   // 去「更多故事」整页
   goToAllStories: function () {
-    wx.navigateTo({ url: '/pages/all-stories/index' });
+    var that = this;
+    if (this._navigatingMore) return;
+    this._navigatingMore = true;
+    wx.navigateTo({
+      url: '/pages/all-stories/index',
+      complete: function () {
+        // 跳转完成后解锁（防止连续触发造成跳两次）
+        setTimeout(function () { that._navigatingMore = false; }, 800);
+      }
+    });
   },
 
   // 下拉刷新（scroll-view 的 refresher）
@@ -655,9 +670,35 @@ Page({
     }, 1200);
   },
 
-  // 上拉触底 → 更多故事
+  // 上拉触底：第一次到底只提示，再滑一下才跳转
   onReachBottom: function () {
+    if (this._navigatingMore) return;
+    var now = Date.now();
+    if (!this._bottomArmed) {
+      // 刚到最底：只显示提示，不跳转
+      this._bottomArmed = true;
+      this._bottomArmedAt = now;
+      if (!this.data.moreStoriesHint) this.setData({ moreStoriesHint: true });
+      return;
+    }
+    // 已在底部后再滑一下（忽略惯性连发的重复事件）→ 跳转
+    if (now - this._bottomArmedAt < 600) return;
     this.goToAllStories();
+  },
+
+  // 滚动监听：离开底部后重新待命（再到底部需要再滑一下）
+  onHomeScroll: function (e) {
+    var top = (e.detail && e.detail.scrollTop) || 0;
+    if (!this._bottomArmed) {
+      this._lastScrollTop = top;
+      return;
+    }
+    if (top < this._lastScrollTop - 30) {
+      this._bottomArmed = false;
+      this._bottomArmedAt = 0;
+      if (this.data.moreStoriesHint) this.setData({ moreStoriesHint: false });
+    }
+    this._lastScrollTop = top;
   },
 
   // 计算属性 - 卡片样式

@@ -42,7 +42,7 @@
     </view>
   </view>
 
-  <scroll-view scroll-y class="scroll-container" refresher-enabled="{{true}}" refresher-triggered="{{refresherTriggered}}" bindrefresherrefresh="onRefresh" bindscrolltolower="onReachBottom" lower-threshold="80">
+<scroll-view scroll-y class="scroll-container" refresher-enabled="{{true}}" refresher-triggered="{{refresherTriggered}}" bindrefresherrefresh="onRefresh" bindscrolltolower="onReachBottom" bindscroll="onHomeScroll" lower-threshold="0">
     <!-- 顶部：品牌 + 签到胶囊 -->
     <view class="home-head">
       <view class="home-head-left">
@@ -253,7 +253,7 @@
 
     <!-- 更多故事（灰色文字入口） -->
     <view wx:if="{{filteredStories.length > 6}}" class="more-stories" bindtap="goToAllStories">
-      <text class="more-stories-text">更多故事</text>
+      <text class="more-stories-text">{{moreStoriesHint ? '再滑一下 · 查看全部故事' : '更多故事'}}</text>
       <text class="more-stories-arrow">›</text>
     </view>
 
