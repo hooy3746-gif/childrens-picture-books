@@ -374,3 +374,12 @@ page {
 - 适配：`.lg-hero` 顶部 padding 200rpx → 72rpx（导航栏占位已由原生提供）
 - 登出流程：`wx.reLaunch('/pages/login/index')` → `wx.reLaunch('/pages/home/index')`（登录页与个人中心两处）——登出后落在游客态首页（首页有登录引导），这样登录页不再以栈深 1 打开 → 原生返回箭头正常
 - `splash` 仍为 `navigationStyle: custom`（启动页无导航栏，2.2s 后自动进首页）
+
+---
+
+## 二十六、Splash 底部「跳过 + 3 秒倒计时」
+
+- 「跳过」由右上角 → **底部居中**（`left:50%; transform:translateX(-50%)`，`bottom: calc(env(safe-area-inset-bottom)+64rpx)`），文案动态：`跳过 {{countdown}}s`
+- JS：`data.countdown = 3`，`setInterval` 每秒 -1（3→2→1→0），归零自动 `wx.switchTab('/pages/home/index')`（失败 fallback `reLaunch`）；`onUnload/onHide` 清理定时器
+- 底部文案上移（bottom 100→216rpx）避免与跳过胶囊重叠
+- 说明：首页等 tabBar 页面仍不带原生返回按钮（微信规则）

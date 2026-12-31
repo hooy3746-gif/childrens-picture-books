@@ -16,7 +16,8 @@
     <text class="splash-foot-text">和孩子一起，读一个温暖的小故事</text>
   </view>
 
+  <!-- 底部居中：跳过 + 倒计时 -->
   <view class="splash-skip" catchtap="handleSkip">
-    <text class="splash-skip-text">跳过</text>
+    <text class="splash-skip-text">跳过 {{countdown}}s</text>
   </view>
 </view>

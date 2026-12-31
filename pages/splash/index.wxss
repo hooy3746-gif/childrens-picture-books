@@ -94,7 +94,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 100rpx;
+  bottom: 216rpx;
   text-align: center;
 }
 
@@ -106,16 +106,21 @@
 
 .splash-skip {
   position: absolute;
-  top: 88rpx;
-  top: calc(env(safe-area-inset-top) + 24rpx);
-  right: 40rpx;
-  padding: 12rpx 30rpx;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 64rpx);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 14rpx 46rpx;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   border: 2rpx solid #F0E1CD;
+  box-shadow: 0 10rpx 24rpx rgba(140, 96, 56, 0.12);
 }
 
 .splash-skip-text {
-  font-size: 24rpx;
+  font-size: 26rpx;
+  font-weight: 600;
   color: #8A7A6B;
 }
