@@ -382,7 +382,7 @@ Page({
           }
           
           wx.showToast({ title: '已退出登录', icon: 'success', duration: 1500 });
-          setTimeout(function() { wx.reLaunch({ url: '/pages/login/index' }); }, 1500);
+          setTimeout(function() { wx.reLaunch({ url: '/pages/home/index' }); }, 1500);
         }
       }
     });

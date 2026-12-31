@@ -365,3 +365,12 @@ page {
 4. **设置与更多** 列表：阅读数据与偏好 / 隐私保护指引 / 用户服务协议
 5. 退出登录
 - 全部块同一宽度（user-container 左右 40rpx）
+
+---
+
+## 二十五、原生返回按钮修复（导航栏）
+
+- **登录页** `pages/login/index.json` 由 `navigationStyle: custom` → `default`：现在有原生导航栏（标题「登录」）与原生返回箭头（从首页 / 个人中心 / 每日签到 / 家长中心 / 声音克隆 / AI 音色设计 等处以 `navigateTo` 进入时自动出现）
+- 适配：`.lg-hero` 顶部 padding 200rpx → 72rpx（导航栏占位已由原生提供）
+- 登出流程：`wx.reLaunch('/pages/login/index')` → `wx.reLaunch('/pages/home/index')`（登录页与个人中心两处）——登出后落在游客态首页（首页有登录引导），这样登录页不再以栈深 1 打开 → 原生返回箭头正常
+- `splash` 仍为 `navigationStyle: custom`（启动页无导航栏，2.2s 后自动进首页）

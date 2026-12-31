@@ -276,7 +276,7 @@ Page({
           });
           
           setTimeout(function() {
-            wx.reLaunch({ url: '/pages/login/index' });
+            wx.reLaunch({ url: '/pages/home/index' });
           }, 1500);
         }
       }
