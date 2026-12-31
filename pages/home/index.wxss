@@ -516,7 +516,7 @@
 }
 
 .stories-section {
-  padding: 0 40rpx 160rpx;
+  padding: 0 40rpx 8rpx;
 }
 
 .section-title {
@@ -861,7 +861,7 @@
   }
 
   .stories-section {
-    padding: 0 60rpx 160rpx;
+    padding: 0 60rpx 8rpx;
   }
 
   .stories-grid {
@@ -1255,6 +1255,6 @@
 .pc-hero-unsupported-text { font-size: 24rpx; color: #FFFFFF; }
 
 /* 首页：更多故事（灰色文字入口） */
-.more-stories { display: flex; flex-direction: row; justify-content: center; align-items: center; padding: 24rpx 0 8rpx; }
+.more-stories { display: flex; flex-direction: row; justify-content: center; align-items: center; padding: 16rpx 0 24rpx; }
 .more-stories-text { font-size: 26rpx; color: #A08B77; letter-spacing: 1rpx; }
 .more-stories-arrow { margin-left: 8rpx; font-size: 28rpx; color: #A08B77; }
