@@ -3,6 +3,9 @@ const dbService = require('../../utils/db-service.js');
 Page({
   data: {
     books: [],
+    filteredBooks: [],
+    activeTab: 'all',
+    videoCount: 0,
     loading: true
   },
 
@@ -50,6 +53,9 @@ Page({
       // 处理和修复图片URL，确保安全性
       const processedBooks = books.map((book, index) => {
         const safeBook = { ...book };
+        // 视频绘本：video_urls 数组有内容即为视频绘本
+        safeBook.hasVideo = !!(book.video_urls && book.video_urls.length > 0);
+        safeBook.videoCount = book.video_urls ? book.video_urls.length : 0;
         // 确保有封面图片字段 - 注意这里是cover_url还是cover_image
         const coverField = safeBook.cover_url || safeBook.cover_image || '';
         
@@ -65,16 +71,35 @@ Page({
         
         return safeBook;
       });
-      
-      this.setData({ 
-        books: processedBooks, 
-        loading: false 
+
+      // 有视频的绘本排前面
+      processedBooks.sort(function (a, b) { return (b.hasVideo ? 1 : 0) - (a.hasVideo ? 1 : 0); });
+      const videoCount = processedBooks.filter(function (b) { return b.hasVideo; }).length;
+      const activeTab = this.data.activeTab;
+      const filteredBooks = activeTab === 'video'
+        ? processedBooks.filter(function (b) { return b.hasVideo; })
+        : processedBooks;
+
+      this.setData({
+        books: processedBooks,
+        filteredBooks: filteredBooks,
+        videoCount: videoCount,
+        loading: false
       });
-      
+
     } catch (error) {
       console.error('[我的绘本] 加载绘本失败:', error);
       this.setData({ loading: false });
     }
+  },
+
+  // 切换 tab：全部 / 视频绘本
+  switchTab(e) {
+    var tab = e.currentTarget.dataset.tab || 'all';
+    if (tab === this.data.activeTab) return;
+    var books = this.data.books || [];
+    var filteredBooks = tab === 'video' ? books.filter(function (b) { return b.hasVideo; }) : books;
+    this.setData({ activeTab: tab, filteredBooks: filteredBooks });
   },
 
   goBack() {
@@ -93,15 +118,24 @@ Page({
   // 图片加载失败处理 - 备用图片逻辑
   onImageError(e) {
     var index = e.currentTarget.dataset.index;
+    var errId = e.currentTarget.dataset.id;
     var books = this.data.books;
+    // filteredBooks 下标可能与 books 不一致，按 id 定位
+    if (errId) {
+      for (var i = 0; i < books.length; i++) {
+        if (books[i].id === errId) { index = i; break; }
+      }
+    }
     
     if (books && books[index]) {
       console.log('[我的绘本] 封面图片加载失败，使用备用图片:', index);
       // 标记该图片出错，避免循环重试
       books[index]._imageError = true;
       books[index].cover_url = this.getFallbackImage(index);
-      
-      this.setData({ books: books });
+
+      var activeTab = this.data.activeTab;
+      var filteredBooks = activeTab === 'video' ? books.filter(function (b) { return b.hasVideo; }) : books;
+      this.setData({ books: books, filteredBooks: filteredBooks });
     }
   },
 

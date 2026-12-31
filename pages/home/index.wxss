@@ -1253,3 +1253,8 @@
 .pc-hero-unsupported { display: flex; flex-direction: row; align-items: center; margin-top: 20rpx; padding: 16rpx 20rpx; border-radius: 20rpx; background: rgba(255,255,255,.2); }
 .pc-hero-unsupported-icon { width: 40rpx; height: 40rpx; margin-right: 10rpx; }
 .pc-hero-unsupported-text { font-size: 24rpx; color: #FFFFFF; }
+
+/* 首页：更多故事（灰色文字入口） */
+.more-stories { display: flex; flex-direction: row; justify-content: center; align-items: center; padding: 24rpx 0 8rpx; }
+.more-stories-text { font-size: 26rpx; color: #A08B77; letter-spacing: 1rpx; }
+.more-stories-arrow { margin-left: 8rpx; font-size: 28rpx; color: #A08B77; }

@@ -13,24 +13,38 @@
   </view>
   
   <scroll-view scroll-y class="scroll-container">
-    
+
+    <!-- 分类 tabs：全部 / 视频绘本 -->
+    <view class="my-books-tabs">
+      <view class="my-books-tab {{activeTab === 'all' ? 'my-books-tab-active' : ''}}" bindtap="switchTab" data-tab="all">
+        <text class="my-books-tab-text">全部</text>
+      </view>
+      <view class="my-books-tab {{activeTab === 'video' ? 'my-books-tab-active' : ''}}" bindtap="switchTab" data-tab="video">
+        <text class="my-books-tab-text">视频绘本 ({{videoCount}})</text>
+      </view>
+    </view>
+
     <!-- 加载状态 -->
     <view wx:if="{{loading}}" class="loading-state">
       <text class="loading-text">加载中...</text>
     </view>
     
     <!-- 空状态 -->
-    <view wx:elif="{{books.length === 0}}" class="empty-state">
+    <view wx:elif="{{filteredBooks.length === 0}}" class="empty-state">
       <image class="empty-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
-      <text class="empty-text">暂无绘本，去创作一本吧！</text>
+      <text class="empty-text">{{activeTab === 'video' ? '暂无视频绘本，去创作一本吧！' : '暂无绘本，去创作一本吧！'}}</text>
     </view>
     
     <!-- 故事列表 - 与首页完全一致的grid布局 -->
     <view wx:else class="stories-grid">
-      <view wx:for="{{books}}" wx:key="id" class="story-card" bindtap="viewBook" data-id="{{item.id}}" hover-class="story-card-hover">
+      <view wx:for="{{filteredBooks}}" wx:key="id" class="story-card" bindtap="viewBook" data-id="{{item.id}}" hover-class="story-card-hover">
         
-        <!-- Q版绘本标识 -->
-        <view class="story-badge story-badge-picture-book">
+        <!-- 视频绘本 / Q版绘本 标识 -->
+        <view wx:if="{{item.hasVideo}}" class="story-badge story-badge-video">
+          <image class="badge-icon emoji-icon" src="/assets/icons/1f3ac.png" mode="aspectFit" />
+          <text class="badge-label">视频绘本</text>
+        </view>
+        <view wx:else class="story-badge story-badge-picture-book">
           <image class="badge-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
           <text class="badge-label">Q版绘本</text>
         </view>
@@ -42,7 +56,7 @@
         
         <!-- 故事封面 -->
         <view class="story-cover">
-          <image wx:if="{{item.cover_url && !item._imageError}}" class="story-cover-image" src="{{item.cover_url}}" mode="aspectFill" binderror="onImageError" data-index="{{index}}" />
+          <image wx:if="{{item.cover_url && !item._imageError}}" class="story-cover-image" src="{{item.cover_url}}" mode="aspectFill" binderror="onImageError" data-index="{{index}}" data-id="{{item.id}}" />
           <image wx:else class="story-cover-placeholder emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
         </view>
         
@@ -59,7 +73,7 @@
           </view>
           <view class="story-meta">
             <image class="meta-icon emoji-icon" src="/assets/icons/1f550.png" mode="aspectFit" />
-            <text class="meta-text">{{item.pages ? item.pages.length : 5}}页</text>
+            <text class="meta-text">{{item.pages ? item.pages.length : 5}}页{{item.hasVideo ? ' · ' + item.videoCount + ' 个视频镜头' : ''}}</text>
           </view>
         </view>
       </view>

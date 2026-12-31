@@ -1,0 +1,114 @@
+<!-- 更多故事 —— 全部故事列表（搜索 + 筛选 + 下拉刷新） -->
+<view class="page-container">
+  <scroll-view scroll-y class="scroll-container"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refresherTriggered}}"
+    bindrefresherrefresh="onRefresh">
+
+    <!-- 搜索框 -->
+    <view class="search-section">
+      <view class="search-input-wrapper">
+        <input class="search-input" placeholder="搜索故事..." value="{{searchText}}" bindinput="onSearchInput" />
+      </view>
+    </view>
+
+    <!-- 筛选器 -->
+    <view class="filter-section">
+      <!-- 年龄段 -->
+      <text class="filter-label">年龄段</text>
+      <view class="filter-tags">
+        <view class="filter-tag {{!selectedAgeGroup ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectAgeGroup" data-value="">
+          <text class="{{!selectedAgeGroup ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">全部</text>
+        </view>
+        <view wx:for="{{ageGroups}}" wx:key="*this" class="filter-tag {{selectedAgeGroup === item ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectAgeGroup" data-value="{{item}}">
+          <text class="{{selectedAgeGroup === item ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 语言 -->
+      <text class="filter-label">语言</text>
+      <view class="filter-tags">
+        <view class="filter-tag {{!selectedLanguage ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectLanguage" data-value="">
+          <text class="{{!selectedLanguage ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">全部</text>
+        </view>
+        <view wx:for="{{languages}}" wx:key="*this" class="filter-tag {{selectedLanguage === item ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectLanguage" data-value="{{item}}">
+          <text class="{{selectedLanguage === item ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 故事类型 -->
+      <text class="filter-label">故事类型</text>
+      <view class="filter-tags">
+        <view class="filter-tag {{!selectedStoryType ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectStoryType" data-value="">
+          <text class="{{!selectedStoryType ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">全部</text>
+        </view>
+        <view wx:for="{{storyTypes}}" wx:key="value" class="filter-tag {{selectedStoryType === item.value ? 'filter-tag-active' : 'filter-tag-default'}}" bindtap="selectStoryType" data-value="{{item.value}}">
+          <image class="filter-tag-icon emoji-icon" src="{{item.icon}}" mode="aspectFit" />
+          <text class="{{selectedStoryType === item.value ? 'filter-tag-text-active' : 'filter-tag-text-default'}}">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 故事列表 -->
+    <view class="stories-section">
+      <text class="section-title">{{sectionTitle}}</text>
+
+      <!-- 加载状态 -->
+      <view wx:if="{{loading}}" class="loading-state">
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:elif="{{filteredStories.length === 0}}" class="empty-state">
+        <image class="empty-icon emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
+        <text class="empty-text">暂无故事</text>
+      </view>
+
+      <!-- 故事列表 -->
+      <view wx:else class="stories-grid">
+        <view wx:for="{{filteredStories}}" wx:key="id" class="story-card" bindtap="handleStoryClick" data-story="{{item}}" hover-class="story-card-hover">
+          <!-- 绘本特殊标识 -->
+          <view wx:if="{{item.is_picture_book}}" class="story-badge story-badge-picture-book">
+            <image class="badge-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
+            <text class="badge-label">Q版绘本</text>
+          </view>
+          <!-- 互动故事标识 -->
+          <view wx:elif="{{item.story_type === 'interactive'}}" class="story-badge story-badge-interactive">
+            <image class="badge-icon emoji-icon" src="/assets/icons/1f3ae.png" mode="aspectFit" />
+            <text class="badge-label">互动</text>
+          </view>
+          <!-- 精选故事标识 -->
+          <view wx:elif="{{item.story_type === 'featured'}}" class="story-badge story-badge-featured">
+            <view class="badge-label emoji-line"><image class="emoji-icon" src="/assets/icons/2b50.png" mode="aspectFit" /><text class="emoji-line-text">精选</text></view>
+          </view>
+
+          <!-- 故事封面 -->
+          <view class="story-cover">
+            <image wx:if="{{item.cover_image && !item._imageError}}" class="story-cover-image" src="{{item.cover_image}}" mode="aspectFill" binderror="onImageError" data-index="{{index}}" />
+            <image wx:if="{{!item.cover_image || item._imageError}}" class="story-cover-placeholder emoji-icon" src="/assets/icons/1f4d6.png" mode="aspectFit" />
+          </view>
+
+          <!-- 故事信息 -->
+          <view class="story-info">
+            <text class="story-title">{{item.title}}</text>
+            <view class="story-tags">
+              <view class="story-tag story-tag-primary">
+                <text class="story-tag-text">{{item.age_group}}</text>
+              </view>
+              <view class="story-tag story-tag-secondary">
+                <text class="story-tag-text">{{item.language}}</text>
+              </view>
+            </view>
+            <view class="story-meta">
+              <image class="meta-icon emoji-icon" src="/assets/icons/1f550.png" mode="aspectFit" />
+              <text class="meta-text">{{item.duration_minutes || 5}}分钟</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区域 -->
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+</view>

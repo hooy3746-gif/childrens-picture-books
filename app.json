@@ -2,6 +2,7 @@
   "pages": [
     "pages/splash/index",
     "pages/home/index",
+    "pages/all-stories/index",
     "pages/learning-center/index",
     "pages/login/index",
     "pages/story-detail/index",

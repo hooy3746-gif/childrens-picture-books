@@ -14,6 +14,8 @@ Page({
     isLoggedIn: false,
     stories: [],
     filteredStories: [],
+    displayStories: [],
+    refresherTriggered: false,
     sectionTitle: '全部故事',
     userPictureBooks: [],
     loading: true,
@@ -217,6 +219,7 @@ Page({
             that.setData({
               stories: [],
               filteredStories: [],
+              displayStories: [],
     sectionTitle: '全部故事',
               loading: false
             });
@@ -250,7 +253,7 @@ Page({
           fail: function (err) {
             clearTimeout(timeoutId);
             console.error('加载故事失败:', err);
-            that.setData({ loading: false, stories: [], filteredStories: [] });
+            that.setData({ loading: false, stories: [], filteredStories: [], displayStories: [] });
             // 即使基础故事加载失败，也尝试合并用户绘本
             that.mergeUserPictureBooks();
           }
@@ -303,7 +306,8 @@ Page({
     
     that.setData({
       stories: allStories,
-      filteredStories: allStories
+      filteredStories: allStories,
+      displayStories: allStories.slice(0, 6)
     });
     
     console.log('[首页] 合并故事列表完成:', allStories.length, '个内容');
@@ -403,7 +407,11 @@ Page({
     } else if (selectedStoryType === 'user_generated') {
       sectionTitle = 'Q版形象故事 (' + filtered.length + ')';
     }
-    that.setData({ filteredStories: filtered, sectionTitle: sectionTitle });
+    that.setData({
+      filteredStories: filtered,
+      displayStories: filtered.slice(0, 6),
+      sectionTitle: sectionTitle
+    });
   },
 
   // 场景推荐
@@ -469,6 +477,7 @@ Page({
 
         that.setData({
           filteredStories: finalStories,
+          displayStories: finalStories.slice(0, 6),
           loading: false
         });
         wx.showToast({
@@ -619,10 +628,36 @@ Page({
     var index = e.currentTarget.dataset.index;
     var stories = this.data.filteredStories;
     if (index !== undefined && index < stories.length) {
-      var key = 'filteredStories[' + index + ']._imageError';
-      this.setData({ [key]: true });
+      var patch = {};
+      patch['filteredStories[' + index + ']._imageError'] = true;
+      if (index < this.data.displayStories.length) {
+        patch['displayStories[' + index + ']._imageError'] = true;
+      }
+      this.setData(patch);
       console.log('[首页] 故事图片加载失败:', index, stories[index].cover_image);
     }
+  },
+
+  // 去「更多故事」整页
+  goToAllStories: function () {
+    wx.navigateTo({ url: '/pages/all-stories/index' });
+  },
+
+  // 下拉刷新（scroll-view 的 refresher）
+  onRefresh: function () {
+    var that = this;
+    that.setData({ refresherTriggered: true });
+    that.loadStories();
+    that.loadUserPictureBooks();
+    that.loadCheckinStatus();
+    setTimeout(function () {
+      that.setData({ refresherTriggered: false });
+    }, 1200);
+  },
+
+  // 上拉触底 → 更多故事
+  onReachBottom: function () {
+    this.goToAllStories();
   },
 
   // 计算属性 - 卡片样式

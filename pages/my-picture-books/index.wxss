@@ -240,3 +240,37 @@
   padding-bottom: env(safe-area-inset-bottom);
   height: 40rpx;
 }
+
+/* ===== 视频绘本：tab 条 + 徽标 ===== */
+.my-books-tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  padding: 0 0 20rpx;
+}
+
+.my-books-tab {
+  padding: 10rpx 26rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2rpx solid var(--border);
+}
+
+.my-books-tab-active {
+  background: #C97B4B;
+  border-color: #C97B4B;
+}
+
+.my-books-tab-text {
+  font-size: 24rpx;
+  color: var(--muted-foreground);
+}
+
+.my-books-tab-active .my-books-tab-text {
+  color: #ffffff;
+}
+
+.story-badge-video {
+  background: linear-gradient(135deg, #5E9C7F, #7DB79C);
+}

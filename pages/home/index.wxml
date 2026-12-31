@@ -42,7 +42,7 @@
     </view>
   </view>
 
-  <scroll-view scroll-y class="scroll-container">
+  <scroll-view scroll-y class="scroll-container" refresher-enabled="{{true}}" refresher-triggered="{{refresherTriggered}}" bindrefresherrefresh="onRefresh" bindscrolltolower="onReachBottom" lower-threshold="80">
     <!-- 顶部：品牌 + 签到胶囊 -->
     <view class="home-head">
       <view class="home-head-left">
@@ -209,7 +209,7 @@
 
       <!-- 故事列表 -->
       <view wx:else class="stories-grid">
-        <view wx:for="{{filteredStories}}" wx:key="id" class="story-card" bindtap="handleStoryClick" data-story="{{item}}" hover-class="story-card-hover">
+        <view wx:for="{{displayStories}}" wx:key="id" class="story-card" bindtap="handleStoryClick" data-story="{{item}}" hover-class="story-card-hover">
           <!-- 绘本特殊标识 -->
           <view wx:if="{{item.is_picture_book}}" class="story-badge story-badge-picture-book">
             <image class="badge-icon emoji-icon" src="/assets/icons/1f3a8.png" mode="aspectFit" />
@@ -249,6 +249,12 @@
           </view>
         </view>
       </view>
+    </view>
+
+    <!-- 更多故事（灰色文字入口） -->
+    <view wx:if="{{filteredStories.length > 6}}" class="more-stories" bindtap="goToAllStories">
+      <text class="more-stories-text">更多故事</text>
+      <text class="more-stories-arrow">›</text>
     </view>
 
     <!-- 底部安全区域 -->

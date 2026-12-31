@@ -464,3 +464,13 @@ page {
 - 紫蓝（`#8a79b8` `#9e90c4` `#8994cc` `#7d82bb` `#c7b8e4` `#7fa4c8` `#5c86b5` `hsl(260…)` `hsl(280…)`）→ 鼠尾草绿 `#5E9C7F` / `#7DB79C` / `#6FAE9A` / `#CFE8DA` / `#4E8C7C`
 - 补漏：favorites wxml 内联色、eco-achievements 蓝/紫粉卡与文字、`voice-clone/voice-design/parent-center` 的 `.btn-clone-test` 亮蓝 `hsl(200 80% 50%)` → `#5E9C7F`、learning-center 大写 `#7C6BB0` → `#5E9C7F`、register / forgot-password 倒计时灰 `hsl(48 30% 90%)` → `#EFE2D2`
 - 共 39 个文件（325 insertions / 325 deletions）
+
+---
+
+## 三十三、首页「最多 6 个推荐 + 更多故事页」+ 下拉刷新 + 我的绘本含视频绘本
+
+并行 3 个 teammate（task-5 首页 / task-6 更多故事页 / task-7 我的绘本），写作用域互不重叠：
+
+- **首页** `pages/home`：`displayStories = filteredStories.slice(0, 6)` 只展示 6 个推荐；网格下方灰色「更多故事 ›」（`filteredStories.length > 6` 时显示）→ `goToAllStories` → `/pages/all-stories/index`；scroll-view 加 `refresher-enabled / refresher-triggered / bindrefresherrefresh="onRefresh"` 实现**下拉刷新**；`bindscrolltolower="onReachBottom"` **上拉触底跳更多故事**
+- **新页面** `pages/all-stories`（更多故事）：搜索 + 年龄段 / 语言 / 故事类型筛选 + 全部故事网格 + 下拉刷新；数据同首页（`wx.cloud.database().collection('stories')` + 合并 `dbService.getUserPictureBooks`）；`app.json` pages 注册（44 页）
+- **我的绘本** `pages/my-picture-books`：`hasVideo = video_urls.length > 0` → 「视频绘本」徽标（`story-badge-video`）+ 顶部 tab「全部 / 视频绘本 (n)」；`filteredBooks` / `videoCount`；页数后显示「· n 个视频镜头」
