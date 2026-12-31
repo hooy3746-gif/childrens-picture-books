@@ -114,9 +114,11 @@
   align-items: center;
   padding: 14rpx 46rpx;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.82);
-  border: 2rpx solid #F0E1CD;
-  box-shadow: 0 10rpx 24rpx rgba(140, 96, 56, 0.12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.55) 100%);
+  backdrop-filter: blur(32rpx) saturate(1.3);
+  -webkit-backdrop-filter: blur(32rpx) saturate(1.3);
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.95), 0 10rpx 24rpx rgba(140, 96, 56, 0.12);
 }
 
 .splash-skip-text {

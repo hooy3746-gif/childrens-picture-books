@@ -405,3 +405,18 @@ page {
 - 选中：彩色渐变（暖陶 #F2A863→#C0723E、鼠尾草 #7FBF9F→#44826E、丁香紫 #A99ADB→#6F5EAA、蜂蜜 #F0BE74→#C9924E、玫瑰 #E492A2→#C97A8E、肤色 #FFE8D0→#F0C39B）
 - 未选中：同造型灰度渐变（#D6CCBF→#ADA294 等），完全填充（非线稿）
 - 4 个 tab：小房子 / 打开的书（书签+星星） / 家长+孩子+爱心 / 小孩头像
+
+---
+
+## 二十九、Liquid Glass（iOS 26 风）—— 只做局部
+
+**结论：局部合适，全站不合适。**
+- 儿童阅读正文区需要高对比度/低干扰，液态玻璃会降低可读性；低端安卓微信 webview 的 `backdrop-filter` 性能开销也大。
+- 所以只用在 **浮层 / 弹窗 / 底部面板 / 胶囊按钮**（它们浮在内容之上，玻璃感最自然）。
+
+**落地（`app.wxss` v2.2 · Liquid Glass）**
+- `.liquid-glass` / `.liquid-glass-strong`：渐变半透白 + `backdrop-filter: blur(40rpx) saturate(1.4)` + 亮边 + 内高光 + 柔影；`.liquid-pill` 胶囊
+- `.modal-dialog` 全局覆盖（parent-center / voice-clone / voice-design 的弹窗）改为液态玻璃
+- 登录页底部面板 `.lg-sheet`：blur 30→44rpx + 渐变透明 + 内高光
+- splash 「跳过」胶囊：加 blur(32rpx) 玻璃
+- `@supports not (backdrop-filter…)` 回退为更实的底，保证可读

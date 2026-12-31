@@ -938,3 +938,37 @@ page {
 /* 5) 页面容器统一留白：左右 32rpx 页边距（与首页 40rpx 节奏一致）+ 底部留白 */
 .page-content { padding: 16rpx 40rpx 120rpx !important; box-sizing: border-box; }
 .page-container { padding-bottom: 24rpx; }
+/* ============================================================
+ * Design System v2.2 · Liquid Glass（iOS 26 风格，局部使用）
+ * 只用于浮层 / 弹窗 / 底部面板 / 胶囊按钮，不铺在正文阅读区
+ * ============================================================ */
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.46) 100%);
+  backdrop-filter: blur(40rpx) saturate(1.4);
+  -webkit-backdrop-filter: blur(40rpx) saturate(1.4);
+  border: 2rpx solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.95), inset 0 -2rpx 0 rgba(255, 255, 255, 0.35), 0 24rpx 60rpx -20rpx rgba(120, 80, 40, 0.28);
+}
+.liquid-glass-strong {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 252, 246, 0.82) 100%);
+  backdrop-filter: blur(44rpx) saturate(1.35);
+  -webkit-backdrop-filter: blur(44rpx) saturate(1.35);
+  border: 2rpx solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.95), 0 28rpx 70rpx -22rpx rgba(120, 80, 40, 0.3);
+}
+.liquid-pill { border-radius: 999rpx; padding: 12rpx 28rpx; }
+
+/* 弹窗统一液态玻璃（3 个页面有 modal-dialog） */
+.modal-dialog {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 252, 246, 0.8) 100%) !important;
+  backdrop-filter: blur(44rpx) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(44rpx) saturate(1.35) !important;
+  border: 2rpx solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.95), 0 28rpx 70rpx -22rpx rgba(120, 80, 40, 0.3) !important;
+}
+
+/* 不支持 backdrop-filter 时的回退：更实的底，保证可读 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass,
+  .liquid-glass-strong { background: rgba(255, 252, 246, 0.94); }
+}
