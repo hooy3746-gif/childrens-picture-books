@@ -43,7 +43,11 @@ Page({
     audioContext: null,
     sampleAudioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', // 示例音频用于测试
     displayCurrentTime: '00:00', // 格式化后的当前播放时间
-    displayDuration: '00:00'     // 格式化后的总时长
+    displayDuration: '00:00',    // 格式化后的总时长
+    lyricLines: [],              // 歌词行（滚动阅读）
+    lyricIndex: 0,               // 当前朗读到的行
+    lyricIntoId: '',             // scroll-into-view 目标
+    lyricAuto: true
   },
 
   onLoad: function(options) {
@@ -124,6 +128,7 @@ Page({
             progress: progress 
           });
           that.updateDisplayTimes(); // 更新显示时间
+          that.updateLyricProgress(current, total); // 歌词滚动：读到哪滚到哪
         }
       });
 
@@ -134,6 +139,7 @@ Page({
         if (total > 0) {
           that.setData({ duration: total });
           that.updateDisplayTimes(); // 更新显示时间
+          that.updateLyricProgress(current, total); // 歌词滚动：读到哪滚到哪
         }
       });
 
@@ -426,6 +432,7 @@ Page({
     
     if (this.data.currentPageIndex < maxIndex) {
       this.setData({ currentPageIndex: this.data.currentPageIndex + 1 });
+      this.syncLyricToPage();
       setTimeout(function() {
         that.startPlay();
       }, 500);
@@ -597,6 +604,7 @@ Page({
     this.stopPlay();
     if (this.data.currentPageIndex > 0) {
       this.setData({ currentPageIndex: this.data.currentPageIndex - 1 });
+      this.syncLyricToPage();
     }
   },
 
@@ -605,6 +613,7 @@ Page({
     var maxIndex = this.data.hasSegments ? this.data.segments.length - 1 : this.data.storyPages.length - 1;
     if (this.data.currentPageIndex < maxIndex) {
       this.setData({ currentPageIndex: this.data.currentPageIndex + 1 });
+      this.syncLyricToPage();
     }
   },
 
@@ -612,6 +621,7 @@ Page({
     var newIndex = e.detail.current;
     var oldIndex = this.data.currentPageIndex;
     this.setData({ currentPageIndex: newIndex });
+    this.syncLyricToPage();
     if (this.data.isPlaying && newIndex !== oldIndex) {
       this.stopPlay();
       var that = this;
@@ -668,6 +678,98 @@ Page({
     }, 2500);
   },
 
+  // ================= 歌词式滚动（音乐软件风格） =================
+  splitLyricSentences: function(text) {
+    var out = [];
+    if (!text) return out;
+    var buf = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      buf += ch;
+      var isEnd = '。！？!?…'.indexOf(ch) >= 0 || ch === '\n';
+      var soft = ('，,、；;：:'.indexOf(ch) >= 0) && buf.length >= 28;
+      if (isEnd || soft) {
+        var s = buf.replace(/\s+/g, '').trim();
+        if (s) out.push(s);
+        buf = '';
+      }
+    }
+    var rest = buf.replace(/\s+/g, '').trim();
+    if (rest) out.push(rest);
+    return out;
+  },
+
+  buildLyricLines: function() {
+    var that = this;
+    var d = this.data;
+    var lines = [];
+    if (d.hasSegments && d.segments && d.segments.length) {
+      for (var i = 0; i < d.segments.length; i++) {
+        var seg = d.segments[i];
+        var parts = that.splitLyricSentences(seg.text || '');
+        if (!parts.length) parts = [seg.name || ('第' + (i + 1) + '段')];
+        for (var j = 0; j < parts.length; j++) {
+          lines.push({ id: 'lyric-' + lines.length, text: parts[j], segIndex: i, weight: Math.max(4, parts[j].length) });
+        }
+      }
+    } else {
+      var content = (d.story && d.story.content) || '';
+      var parts2 = that.splitLyricSentences(content);
+      for (var k = 0; k < parts2.length; k++) {
+        lines.push({ id: 'lyric-' + k, text: parts2[k], segIndex: 0, weight: Math.max(4, parts2[k].length) });
+      }
+    }
+    that.setData({
+      lyricLines: lines,
+      lyricIndex: 0,
+      lyricIntoId: lines.length ? lines[0].id : ''
+    });
+  },
+
+  syncLyricToPage: function() {
+    var lines = this.data.lyricLines || [];
+    if (!lines.length) return;
+    var seg = this.data.currentPageIndex || 0;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].segIndex === seg) {
+        this.setData({ lyricIndex: i, lyricIntoId: lines[i].id });
+        return;
+      }
+    }
+  },
+
+  updateLyricProgress: function(current, total) {
+    if (!total || total <= 0) return;
+    var lines = this.data.lyricLines || [];
+    if (!lines.length) return;
+    var seg = this.data.currentPageIndex || 0;
+    var idxs = [];
+    var totalW = 0;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].segIndex === seg) { idxs.push(i); totalW += lines[i].weight; }
+    }
+    if (!idxs.length || totalW <= 0) return;
+    var p = Math.max(0, Math.min(0.999, current / total));
+    var acc = 0, pick = idxs[idxs.length - 1];
+    for (var k = 0; k < idxs.length; k++) {
+      acc += lines[idxs[k]].weight;
+      if (p <= acc / totalW) { pick = idxs[k]; break; }
+    }
+    if (pick !== this.data.lyricIndex) {
+      this.setData({ lyricIndex: pick, lyricIntoId: lines[pick].id });
+    }
+  },
+
+  onLyricTap: function(e) {
+    var idx = parseInt(e.currentTarget.dataset.index, 10);
+    var lines = this.data.lyricLines || [];
+    if (isNaN(idx) || !lines[idx]) return;
+    var patch = { lyricIndex: idx, lyricIntoId: lines[idx].id };
+    if (lines[idx].segIndex !== this.data.currentPageIndex) {
+      patch.currentPageIndex = lines[idx].segIndex;
+    }
+    this.setData(patch);
+  },
   loadStory: function(storyId) {
     var that = this;
     if (!storyId) return;
@@ -728,6 +830,7 @@ Page({
         });
       }
 
+      that.buildLyricLines();
       wx.setNavigationBarTitle({ title: '故事详情' });
     });
   }

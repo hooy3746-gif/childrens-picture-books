@@ -940,3 +940,14 @@
     min-height: 100rpx;
   }
 }
+/* ============================================================
+ * 歌词式滚动阅读（参考 CSDN《uni-app x 歌词滚动与同步实现详解》思路：
+ * 时间轴数组 + onTimeUpdate 计算 currentIndex + scroll-into-view + 行高亮）
+ * ============================================================ */
+.lyric-wrap { margin: 0 0 24rpx; border-radius: 32rpx; background: rgba(255, 255, 255, 0.78); border: 2rpx solid var(--border); box-shadow: var(--shadow-card); overflow: hidden; }
+.lyric-scroll { height: 620rpx; box-sizing: border-box; padding: 0 16rpx; }
+.lyric-pad { height: 200rpx; }
+.lyric-line { padding: 16rpx 22rpx; border-radius: 24rpx; transition: all 0.28s ease; }
+.lyric-text { font-size: 30rpx; line-height: 1.75; color: #A2917F; }
+.lyric-line-active { background: rgba(201, 123, 75, 0.10); }
+.lyric-line-active .lyric-text { font-size: 36rpx; font-weight: 700; color: var(--foreground); }

@@ -420,3 +420,19 @@ page {
 - 登录页底部面板 `.lg-sheet`：blur 30→44rpx + 渐变透明 + 内高光
 - splash 「跳过」胶囊：加 blur(32rpx) 玻璃
 - `@supports not (backdrop-filter…)` 回退为更实的底，保证可读
+
+---
+
+## 三十、故事详情：歌词式滚动阅读（读到哪、滚到哪）
+
+**联网找的参考**
+- GitHub 搜到多个「小程序歌词滚动」开源项目：CalDey/uni-caldey-music（网易云音乐小程序，歌词自动居中滚动定位）、careelaine/NetEase--cloud--music-wechat-small-program、ledudu/WechatApp 等
+- CSDN《uni-app x 跨平台开发实战：HarmonyOS 爱音乐 App 歌词滚动与同步实现详解》：LyricLine { time, text } 时间轴 → onTimeUpdate 算 currentLyricIndex → `scroll-view` + `scroll-into-view=currentLyricId` → 当前行高亮
+
+**实现（`pages/story-detail`）**
+- `buildLyricLines`：按句（。！？… ，长句在逗号处断）生成 `lyricLines:[{id,text,segIndex,weight}]`；有 segments 时按段分组，否则按 `story.content`
+- `updateLyricProgress(current,total)`：按 **字符权重** 把播放进度映射到当前段内的行 → `lyricIndex / lyricIntoId`
+- `scroll-view scroll-into-view="{{lyricIntoId}}" scroll-with-animation` + 上下 200rpx 留白让当前行居中
+- 当前行：放大 36rpx 加粗、底色浅陶；其它行 30rpx 淡色
+- 切页（onSwiperChange / prevPage / nextPage / playNextPage）→ `syncLyricToPage()`；点歌词行可跳转（`onLyricTap`）
+- 去掉 swiper 图文/分页模式、模式切换与翻页控制（歌词滚动替代）
