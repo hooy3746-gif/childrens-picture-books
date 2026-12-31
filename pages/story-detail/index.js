@@ -9,7 +9,7 @@ Page({
     currentPageIndex: 0,
     showPageMode: false,
     useAudioSync: false,
-    cloudUploadStatus: 'disconnected',
+    cloudUploadStatus: 'coverplateonnected',
     cloudServerEnabled: true,
     fontSize: 'large',
     playbackSpeed: 1.0,
@@ -44,11 +44,11 @@ Page({
     sampleAudioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', // 示例音频用于测试
     displayCurrentTime: '00:00', // 格式化后的当前播放时间
     displayDuration: '00:00',    // 格式化后的总时长
-    lyricLines: [],              // 歌词行（滚动阅读）
-    lyricIndex: 0,               // 当前朗读到的行
-    lyricIntoId: '',             // scroll-into-view 目标
-    showLyric: false,            // 是否显示歌词层（点唱片切换）
-    lyricAuto: true
+    storylineLines: [],              // 故事文字行（滚动阅读）
+    storylineIndex: 0,               // 当前朗读到的行
+    storylineIntoId: '',             // scroll-into-view 目标
+    showStoryline: false,            // 是否显示故事文字层（点封面切换）
+    storylineAuto: true
   },
 
   onLoad: function(options) {
@@ -129,7 +129,7 @@ Page({
             progress: progress 
           });
           that.updateDisplayTimes(); // 更新显示时间
-          that.updateLyricProgress(current, total); // 歌词滚动：读到哪滚到哪
+          that.updateStorylineProgress(current, total); // 故事文字滚动：读到哪滚到哪
         }
       });
 
@@ -140,7 +140,7 @@ Page({
         if (total > 0) {
           that.setData({ duration: total });
           that.updateDisplayTimes(); // 更新显示时间
-          that.updateLyricProgress(current, total); // 歌词滚动：读到哪滚到哪
+          that.updateStorylineProgress(current, total); // 故事文字滚动：读到哪滚到哪
         }
       });
 
@@ -433,7 +433,7 @@ Page({
     
     if (this.data.currentPageIndex < maxIndex) {
       this.setData({ currentPageIndex: this.data.currentPageIndex + 1 });
-      this.syncLyricToPage();
+      this.syncStorylineToPage();
       setTimeout(function() {
         that.startPlay();
       }, 500);
@@ -605,7 +605,7 @@ Page({
     this.stopPlay();
     if (this.data.currentPageIndex > 0) {
       this.setData({ currentPageIndex: this.data.currentPageIndex - 1 });
-      this.syncLyricToPage();
+      this.syncStorylineToPage();
     }
   },
 
@@ -614,7 +614,7 @@ Page({
     var maxIndex = this.data.hasSegments ? this.data.segments.length - 1 : this.data.storyPages.length - 1;
     if (this.data.currentPageIndex < maxIndex) {
       this.setData({ currentPageIndex: this.data.currentPageIndex + 1 });
-      this.syncLyricToPage();
+      this.syncStorylineToPage();
     }
   },
 
@@ -622,7 +622,7 @@ Page({
     var newIndex = e.detail.current;
     var oldIndex = this.data.currentPageIndex;
     this.setData({ currentPageIndex: newIndex });
-    this.syncLyricToPage();
+    this.syncStorylineToPage();
     if (this.data.isPlaying && newIndex !== oldIndex) {
       this.stopPlay();
       var that = this;
@@ -661,13 +661,13 @@ Page({
     var that = this;
     var status = this.data.cloudUploadStatus;
     if (status === 'connected') {
-      this.setData({ cloudUploadStatus: 'disconnected' });
-      wx.setStorageSync('globalCloudUploadStatus', 'disconnected');
+      this.setData({ cloudUploadStatus: 'coverplateonnected' });
+      wx.setStorageSync('globalCloudUploadStatus', 'coverplateonnected');
       wx.showToast({ title: '已断开连接', icon: 'none', duration: 1500 });
       return;
     }
     if (status === 'failed') {
-      this.setData({ cloudUploadStatus: 'disconnected' });
+      this.setData({ cloudUploadStatus: 'coverplateonnected' });
       return;
     }
     this.setData({ cloudUploadStatus: 'connecting' });
@@ -679,8 +679,8 @@ Page({
     }, 2500);
   },
 
-  // ================= 歌词式滚动（音乐软件风格） =================
-  splitLyricSentences: function(text) {
+  // ================= 故事文字式滚动（全屏播放器风格） =================
+  splitStorylineSentences: function(text) {
     var out = [];
     if (!text) return out;
     var buf = '';
@@ -700,48 +700,48 @@ Page({
     return out;
   },
 
-  buildLyricLines: function() {
+  buildStorylineLines: function() {
     var that = this;
     var d = this.data;
     var lines = [];
     if (d.hasSegments && d.segments && d.segments.length) {
       for (var i = 0; i < d.segments.length; i++) {
         var seg = d.segments[i];
-        var parts = that.splitLyricSentences(seg.text || '');
+        var parts = that.splitStorylineSentences(seg.text || '');
         if (!parts.length) parts = [seg.name || ('第' + (i + 1) + '段')];
         for (var j = 0; j < parts.length; j++) {
-          lines.push({ id: 'lyric-' + lines.length, text: parts[j], segIndex: i, weight: Math.max(4, parts[j].length) });
+          lines.push({ id: 'storyline-' + lines.length, text: parts[j], segIndex: i, weight: Math.max(4, parts[j].length) });
         }
       }
     } else {
       var content = (d.story && d.story.content) || '';
-      var parts2 = that.splitLyricSentences(content);
+      var parts2 = that.splitStorylineSentences(content);
       for (var k = 0; k < parts2.length; k++) {
-        lines.push({ id: 'lyric-' + k, text: parts2[k], segIndex: 0, weight: Math.max(4, parts2[k].length) });
+        lines.push({ id: 'storyline-' + k, text: parts2[k], segIndex: 0, weight: Math.max(4, parts2[k].length) });
       }
     }
     that.setData({
-      lyricLines: lines,
-      lyricIndex: 0,
-      lyricIntoId: lines.length ? lines[0].id : ''
+      storylineLines: lines,
+      storylineIndex: 0,
+      storylineIntoId: lines.length ? lines[0].id : ''
     });
   },
 
-  syncLyricToPage: function() {
-    var lines = this.data.lyricLines || [];
+  syncStorylineToPage: function() {
+    var lines = this.data.storylineLines || [];
     if (!lines.length) return;
     var seg = this.data.currentPageIndex || 0;
     for (var i = 0; i < lines.length; i++) {
       if (lines[i].segIndex === seg) {
-        this.setData({ lyricIndex: i, lyricIntoId: lines[i].id });
+        this.setData({ storylineIndex: i, storylineIntoId: lines[i].id });
         return;
       }
     }
   },
 
-  updateLyricProgress: function(current, total) {
+  updateStorylineProgress: function(current, total) {
     if (!total || total <= 0) return;
-    var lines = this.data.lyricLines || [];
+    var lines = this.data.storylineLines || [];
     if (!lines.length) return;
     var seg = this.data.currentPageIndex || 0;
     var idxs = [];
@@ -756,21 +756,21 @@ Page({
       acc += lines[idxs[k]].weight;
       if (p <= acc / totalW) { pick = idxs[k]; break; }
     }
-    if (pick !== this.data.lyricIndex) {
-      this.setData({ lyricIndex: pick, lyricIntoId: lines[pick].id });
+    if (pick !== this.data.storylineIndex) {
+      this.setData({ storylineIndex: pick, storylineIntoId: lines[pick].id });
     }
   },
 
-  // 点唱片 <-> 歌词 切换
-  toggleLyric: function() {
-    this.setData({ showLyric: !this.data.showLyric });
+  // 点封面 <-> 故事文字 切换
+  toggleStoryline: function() {
+    this.setData({ showStoryline: !this.data.showStoryline });
   },
 
-  onLyricTap: function(e) {
+  onStorylineTap: function(e) {
     var idx = parseInt(e.currentTarget.dataset.index, 10);
-    var lines = this.data.lyricLines || [];
+    var lines = this.data.storylineLines || [];
     if (isNaN(idx) || !lines[idx]) return;
-    var patch = { lyricIndex: idx, lyricIntoId: lines[idx].id };
+    var patch = { storylineIndex: idx, storylineIntoId: lines[idx].id };
     if (lines[idx].segIndex !== this.data.currentPageIndex) {
       patch.currentPageIndex = lines[idx].segIndex;
     }
@@ -836,7 +836,7 @@ Page({
         });
       }
 
-      that.buildLyricLines();
+      that.buildStorylineLines();
       wx.setNavigationBarTitle({ title: '故事详情' });
     });
   }

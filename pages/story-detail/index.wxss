@@ -941,19 +941,19 @@
   }
 }
 /* ============================================================
- * 歌词式滚动阅读（参考 CSDN《uni-app x 歌词滚动与同步实现详解》思路：
+ * 故事文字式滚动阅读（参考 CSDN《uni-app x 故事文字滚动与同步实现详解》思路：
  * 时间轴数组 + onTimeUpdate 计算 currentIndex + scroll-into-view + 行高亮）
  * ============================================================ */
-.lyric-wrap { margin: 0 0 24rpx; border-radius: 32rpx; background: rgba(255, 255, 255, 0.78); border: 2rpx solid var(--border); box-shadow: var(--shadow-card); overflow: hidden; }
-.lyric-scroll { height: 620rpx; box-sizing: border-box; padding: 0 16rpx; }
-.lyric-pad { height: 200rpx; }
-.lyric-line { padding: 16rpx 22rpx; border-radius: 24rpx; transition: all 0.28s ease; }
-.lyric-text { font-size: 30rpx; line-height: 1.75; color: #A2917F; }
-.lyric-line-active { background: rgba(201, 123, 75, 0.10); }
-.lyric-line-active .lyric-text { font-size: 36rpx; font-weight: 700; color: var(--foreground); }
+.storyline-wrap { margin: 0 0 24rpx; border-radius: 32rpx; background: rgba(255, 255, 255, 0.78); border: 2rpx solid var(--border); box-shadow: var(--shadow-card); overflow: hidden; }
+.storyline-scroll { height: 620rpx; box-sizing: border-box; padding: 0 16rpx; }
+.storyline-pad { height: 200rpx; }
+.storyline-line { padding: 16rpx 22rpx; border-radius: 24rpx; transition: all 0.28s ease; }
+.storyline-text { font-size: 30rpx; line-height: 1.75; color: #A2917F; }
+.storyline-line-active { background: rgba(201, 123, 75, 0.10); }
+.storyline-line-active .storyline-text { font-size: 36rpx; font-weight: 700; color: var(--foreground); }
 /* ============================================================
- * 全屏音乐播放器 v2（唱片 + 歌词层）
- * 由新 index.wxml 使用；同文件后写覆盖上一轮遗留的 .lyric-* 规则
+ * 全屏故事播放器 v2（封面 + 故事文字层）
+ * 由新 index.wxml 使用；同文件后写覆盖上一轮遗留的 .storyline-* 规则
  * ============================================================ */
 
 /* 1) 页面容器 / 背景 */
@@ -983,28 +983,28 @@
 /* 3) 舞台 */
 .player-stage { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; min-height: 600rpx; width: 100%; }
 
-/* 4) 唱片 */
-.disc-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; width: 100%; }
-.disc-aura { position: absolute; left: 50%; top: 50%; width: 520rpx; height: 520rpx; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle at 50% 50%, rgba(236, 178, 120, 0.35) 0%, rgba(236, 178, 120, 0) 70%); pointer-events: none; z-index: 0; }
-.disc { position: relative; z-index: 1; width: 460rpx; height: 460rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, #3a3a3a 0%, #262626 42%, #111111 100%); box-shadow: 0 0 0 6rpx rgba(20, 20, 20, 0.55), inset 0 0 0 10rpx rgba(255, 255, 255, 0.06), inset 0 0 0 26rpx rgba(0, 0, 0, 0.5), inset 0 0 0 30rpx rgba(255, 255, 255, 0.05), inset 0 0 0 50rpx rgba(0, 0, 0, 0.4), inset 0 0 0 54rpx rgba(255, 255, 255, 0.04), inset 0 0 0 80rpx rgba(0, 0, 0, 0.35), 0 40rpx 80rpx -20rpx rgba(60, 40, 20, 0.45); animation: disc-spin 20s linear infinite; animation-play-state: paused; }
-.disc-spin { animation-play-state: running; }
-.disc-cover { width: 300rpx; height: 300rpx; border-radius: 50%; box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.35); }
-.disc-cover-empty { display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #FFFFFF 0%, #FFF1DE 100%); }
-.disc-cover-icon { width: 120rpx; height: 120rpx; }
-.disc-hole { position: absolute; left: 50%; top: 50%; width: 28rpx; height: 28rpx; margin: -14rpx 0 0 -14rpx; border-radius: 50%; background: #FFFBF4; box-shadow: inset 0 0 0 4rpx rgba(0, 0, 0, 0.35); }
-.disc-hint { margin-top: 24rpx; }
-.disc-hint-text { font-size: 24rpx; color: var(--muted-foreground); }
+/* 4) 封面 */
+.cover-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; width: 100%; }
+.cover-aura { position: absolute; left: 50%; top: 50%; width: 520rpx; height: 520rpx; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle at 50% 50%, rgba(236, 178, 120, 0.35) 0%, rgba(236, 178, 120, 0) 70%); pointer-events: none; z-index: 0; }
+.coverplate { position: relative; z-index: 1; width: 460rpx; height: 460rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, #3a3a3a 0%, #262626 42%, #111111 100%); box-shadow: 0 0 0 6rpx rgba(20, 20, 20, 0.55), inset 0 0 0 10rpx rgba(255, 255, 255, 0.06), inset 0 0 0 26rpx rgba(0, 0, 0, 0.5), inset 0 0 0 30rpx rgba(255, 255, 255, 0.05), inset 0 0 0 50rpx rgba(0, 0, 0, 0.4), inset 0 0 0 54rpx rgba(255, 255, 255, 0.04), inset 0 0 0 80rpx rgba(0, 0, 0, 0.35), 0 40rpx 80rpx -20rpx rgba(60, 40, 20, 0.45); animation: cover-spin 20s linear infinite; animation-play-state: paused; }
+.cover-spin { animation-play-state: running; }
+.cover-image { width: 300rpx; height: 300rpx; border-radius: 50%; box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.35); }
+.cover-image-empty { display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #FFFFFF 0%, #FFF1DE 100%); }
+.cover-image-icon { width: 120rpx; height: 120rpx; }
+.cover-hole { position: absolute; left: 50%; top: 50%; width: 28rpx; height: 28rpx; margin: -14rpx 0 0 -14rpx; border-radius: 50%; background: #FFFBF4; box-shadow: inset 0 0 0 4rpx rgba(0, 0, 0, 0.35); }
+.cover-hint { margin-top: 24rpx; }
+.cover-hint-text { font-size: 24rpx; color: var(--muted-foreground); }
 
-/* 5) 歌词层 */
-.lyric-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; width: 100%; z-index: 2; animation: lyric-fade 0.35s ease both; }
-.lyric-scroll { height: 100%; width: 100%; box-sizing: border-box; padding: 0 32rpx; }
-.lyric-pad { height: 220rpx; }
-.lyric-line { padding: 16rpx 20rpx; border-radius: 24rpx; transition: all 0.28s ease; }
-.lyric-line-active { background: rgba(201, 123, 75, 0.10); }
-.lyric-text { font-size: 30rpx; line-height: 1.7; color: #A2917F; }
-.lyric-line-active .lyric-text { font-size: 36rpx; font-weight: 700; color: var(--foreground); }
-.lyric-hint { position: absolute; left: 0; right: 0; bottom: 12rpx; text-align: center; }
-.lyric-hint-text { font-size: 24rpx; color: var(--muted-foreground); }
+/* 5) 故事文字层 */
+.storyline-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; width: 100%; z-index: 2; animation: storyline-fade 0.35s ease both; }
+.storyline-scroll { height: 100%; width: 100%; box-sizing: border-box; padding: 0 32rpx; }
+.storyline-pad { height: 220rpx; }
+.storyline-line { padding: 16rpx 20rpx; border-radius: 24rpx; transition: all 0.28s ease; }
+.storyline-line-active { background: rgba(201, 123, 75, 0.10); }
+.storyline-text { font-size: 30rpx; line-height: 1.7; color: #A2917F; }
+.storyline-line-active .storyline-text { font-size: 36rpx; font-weight: 700; color: var(--foreground); }
+.storyline-hint { position: absolute; left: 0; right: 0; bottom: 12rpx; text-align: center; }
+.storyline-hint-text { font-size: 24rpx; color: var(--muted-foreground); }
 
 /* 6) 进度 */
 .player-progress { display: flex; flex-direction: row; align-items: center; gap: 16rpx; padding: 0 40rpx; }
@@ -1029,5 +1029,14 @@
 .player-speed-pill-active .player-speed-text { color: #FFFFFF; }
 
 /* 动效 */
-@keyframes disc-spin { to { transform: rotate(360deg); } }
-@keyframes lyric-fade { from { opacity: 0; transform: translateY(16rpx); } to { opacity: 1; transform: none; } }
+@keyframes cover-spin { to { transform: rotate(360deg); } }
+@keyframes storyline-fade { from { opacity: 0; transform: translateY(16rpx); } to { opacity: 1; transform: none; } }
+/* ===== 底部区块统一留白（40rpx）+ 紧凑重排：音色 → 分享/首页 → 温馨提示 ===== */
+.voice-selector { margin: 0 40rpx; padding: 10rpx 24rpx; border-top: none; border-radius: 28rpx; background: rgba(255, 255, 255, 0.72); border: 2rpx solid var(--border); box-shadow: var(--shadow-card); }
+.voice-selector-header { background: transparent; padding: 18rpx 4rpx; }
+.action-buttons { flex-direction: row; margin: 24rpx 40rpx 0; gap: 20rpx; }
+.share-btn, .home-btn { flex: 1; width: auto; padding: 26rpx 0; border-radius: 999rpx; }
+.share-text, .home-text { font-size: 28rpx; }
+.tips-card { margin: 24rpx 40rpx 0; padding: 28rpx 32rpx; border-radius: 28rpx; background: rgba(255, 255, 255, 0.8); box-shadow: var(--shadow-card); }
+.tips-title { font-size: 28rpx; }
+.tips-text { font-size: 24rpx; line-height: 1.7; }

@@ -423,34 +423,34 @@ page {
 
 ---
 
-## 三十、故事详情：歌词式滚动阅读（读到哪、滚到哪）
+## 三十、故事详情：故事文字式滚动阅读（读到哪、滚到哪）
 
 **联网找的参考**
-- GitHub 搜到多个「小程序歌词滚动」开源项目：CalDey/uni-caldey-music（网易云音乐小程序，歌词自动居中滚动定位）、careelaine/NetEase--cloud--music-wechat-small-program、ledudu/WechatApp 等
-- CSDN《uni-app x 跨平台开发实战：HarmonyOS 爱音乐 App 歌词滚动与同步实现详解》：LyricLine { time, text } 时间轴 → onTimeUpdate 算 currentLyricIndex → `scroll-view` + `scroll-into-view=currentLyricId` → 当前行高亮
+- GitHub 搜到多个「小程序故事文字滚动」开源项目：CalDey/uni-caldey-music（开源小程序，故事文字自动居中滚动定位）、careelaine/NetEase--cloud--music-wechat-small-program、ledudu/WechatApp 等
+- CSDN《uni-app x 跨平台开发实战：HarmonyOS 故事文字滚动与同步实现详解》：StorylineLine { time, text } 时间轴 → onTimeUpdate 算 currentStorylineIndex → `scroll-view` + `scroll-into-view=currentStorylineId` → 当前行高亮
 
 **实现（`pages/story-detail`）**
-- `buildLyricLines`：按句（。！？… ，长句在逗号处断）生成 `lyricLines:[{id,text,segIndex,weight}]`；有 segments 时按段分组，否则按 `story.content`
-- `updateLyricProgress(current,total)`：按 **字符权重** 把播放进度映射到当前段内的行 → `lyricIndex / lyricIntoId`
-- `scroll-view scroll-into-view="{{lyricIntoId}}" scroll-with-animation` + 上下 200rpx 留白让当前行居中
+- `buildStorylineLines`：按句（。！？… ，长句在逗号处断）生成 `storylineLines:[{id,text,segIndex,weight}]`；有 segments 时按段分组，否则按 `story.content`
+- `updateStorylineProgress(current,total)`：按 **字符权重** 把播放进度映射到当前段内的行 → `storylineIndex / storylineIntoId`
+- `scroll-view scroll-into-view="{{storylineIntoId}}" scroll-with-animation` + 上下 200rpx 留白让当前行居中
 - 当前行：放大 36rpx 加粗、底色浅陶；其它行 30rpx 淡色
-- 切页（onSwiperChange / prevPage / nextPage / playNextPage）→ `syncLyricToPage()`；点歌词行可跳转（`onLyricTap`）
-- 去掉 swiper 图文/分页模式、模式切换与翻页控制（歌词滚动替代）
+- 切页（onSwiperChange / prevPage / nextPage / playNextPage）→ `syncStorylineToPage()`；点故事文字行可跳转（`onStorylineTap`）
+- 去掉 swiper 图文/分页模式、模式切换与翻页控制（故事文字滚动替代）
 
 ---
 
-## 三十一、故事详情：全屏音乐播放器（唱片 ↔ 歌词 渐变切换）
+## 三十一、故事详情：全屏故事播放器（封面 ↔ 故事文字 渐变切换）
 
 采用并行分工：Lead 写 WXML 结构 + JS 状态，teammate `css-player`（共享任务 task-1，write scope: `pages/story-detail/index.wxss`）写 WXSS。
 
 - **全屏**：`.player-page` min-height 100vh，暖色渐变底（#FFFDF8→#FFF3E3→#F7E4CE）+ 3 团弥散光晕
 - **顶部**：标题（40rpx/800，2 行截断）+ 年龄段 / 主题 / 语言胶囊
 - **舞台 `.player-stage`（flex:1）**：
-  - **唱片视图** `.disc-stage`：460rpx 黑胶（径向渐变 + 内环纹路 + 外阴影 + `.disc-aura` 外圈柔光），中间 300rpx 封面（无封面则 icon 占位）+ 中心孔；播放时 `disc-spin`（20s 线性旋转，暂停时 animation-play-state: paused）
-  - **歌词视图** `.lyric-layer`：沿用 lyricLines（scroll-into-view 自动滚动 + 当前行高亮），入层 `lyric-fade` 0.35s 淡入
-  - 轻点唱片 → `toggleLyric` 淡入歌词；轻点歌词 → 回唱片（同一页）
+  - **封面视图** `.cover-stage`：460rpx 圆形盘面（径向渐变 + 内环纹路 + 外阴影 + `.cover-aura` 外圈柔光），中间 300rpx 封面（无封面则 icon 占位）+ 中心孔；播放时 `cover-spin`（20s 线性旋转，暂停时 animation-play-state: paused）
+  - **故事文字视图** `.storyline-layer`：沿用 storylineLines（scroll-into-view 自动滚动 + 当前行高亮），入层 `storyline-fade` 0.35s 淡入
+  - 轻点封面 → `toggleStoryline` 淡入故事文字；轻点故事文字 → 回封面（同一页）
 - **进度**：当前时间 · slider · 总时长（`displayCurrentTime/displayDuration/progress`）
 - **控制**：上一页（prevPage）/ 128rpx 渐变主按钮（togglePlay）/ 下一页（nextPage）
 - **速度**：0.75x / 1x / 1.25x 胶囊（`changePlaybackSpeed` data-speed）
 - **音色选择**：沿用原 `.voice-selector`；温馨提示与分享/返回首页按钮保留
-- JS 新增 `showLyric: false` + `toggleLyric()`
+- JS 新增 `showStoryline: false` + `toggleStoryline()`
