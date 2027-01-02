@@ -497,3 +497,14 @@ page {
   - 超过 36px：`pullUpRelease` → 文案变「松开，查看全部故事」，箭头翻转 180°
   - 松手：还原高度，达到阈值则 `goToAllStories()`（带 `_navigatingMore` 锁）
 - 无 loading 转圈动效（没做 spinner）；滚回上方（scrollTop 回退 30rpx）重置 armed / 高度 / 提示
+
+---
+
+## 三十六、播放控制图标重绘（替换蓝色 emoji 方块图标）
+
+- 问题：播放区 / 控制区用的是 emoji 转出的蓝色方块图（`23ea` `23e9` `25b6` `23f8` `25c0`），与暖陶配色违和
+- 新图标（Pillow 4× 超采样绘制，96×96 透明 PNG）：
+  - 白色：`player-play.png` `player-pause.png` `player-prev.png` `player-next.png`（彩色/渐变底上用）
+  - 暖陶 #C97B4B：`player-*-brown.png`（浅色底上用）
+  - 棕色 chevron：`arrow-left-brown.png` / `arrow-right-brown.png`（上一页 / 下一页）
+- 替换：「story-detail」主按钮白色 play/pause、两侧棕色 prev/next；`picture-book-detail` 同款 + 翻页 chevron；`ai-chat` 语音按钮（棕）；`voice-clone` 预览（白，在绿色按钮上）；`voice-design` 试听（棕）

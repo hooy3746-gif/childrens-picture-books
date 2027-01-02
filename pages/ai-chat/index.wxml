@@ -143,7 +143,7 @@
                 data-msg-id="{{item.id}}"
                 wx:if="{{item.id === currentPlayingMsgId && ttsPlaying && !ttsPaused}}"
               >
-                <image class="voice-icon emoji-icon" src="/assets/icons/23f8.png" mode="aspectFit" />
+                <image class="voice-icon emoji-icon" src="/assets/icons/player-pause-brown.png" mode="aspectFit" />
                 <text class="voice-label">暂停</text>
               </view>
               <view
@@ -152,7 +152,7 @@
                 data-msg-id="{{item.id}}"
                 wx:if="{{item.id === currentPlayingMsgId && ttsPlaying && ttsPaused}}"
               >
-                <image class="voice-icon emoji-icon" src="/assets/icons/25b6.png" mode="aspectFit" />
+                <image class="voice-icon emoji-icon" src="/assets/icons/player-play-brown.png" mode="aspectFit" />
                 <text class="voice-label">继续</text>
               </view>
               <view

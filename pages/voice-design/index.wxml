@@ -79,7 +79,7 @@
         <view wx:if="{{voiceDesignAudioUrl}}" class="design-result">
           <view class="design-result-title emoji-line"><image class="emoji-icon" src="/assets/icons/1f3a7.png" mode="aspectFit" /><text class="emoji-line-text">试听效果</text></view>
           <view class="design-result-audio" bindtap="handlePlayDesignAudio">
-            <image class="design-result-play emoji-icon" src="{{isDesignAudioPlaying ? '/assets/icons/23f8.png' : '/assets/icons/25b6.png'}}" mode="aspectFit" />
+            <image class="design-result-play emoji-icon" src="{{isDesignAudioPlaying ? '/assets/icons/player-pause-brown.png' : '/assets/icons/player-play-brown.png'}}" mode="aspectFit" />
             <text class="design-result-text">{{isDesignAudioPlaying ? '正在播放...' : '点击播放试听'}}</text>
           </view>
           <text class="design-result-desc">{{voiceDesignDesc}}</text>

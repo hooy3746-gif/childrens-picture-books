@@ -89,7 +89,7 @@
 
               <view class="profile-actions">
                 <button class="btn-action btn-preview" wx:if="{{item.voice_data}}" bindtap="handlePreviewVoice" data-voice="{{item.voice_data}}">
-                  <image class="btn-action-icon emoji-icon" src="/assets/icons/25b6.png" mode="aspectFit" />
+                  <image class="btn-action-icon emoji-icon" src="/assets/icons/player-play.png" mode="aspectFit" />
                   <text>预览</text>
                 </button>
                 <button class="btn-action btn-clone-test" wx:if="{{item.voice_features && item.voice_features.clone_model}}" bindtap="handleTestClone" data-profile="{{item}}">

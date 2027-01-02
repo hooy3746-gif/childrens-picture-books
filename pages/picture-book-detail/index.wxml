@@ -73,18 +73,18 @@
       <view class="controls-wrapper">
         <!-- 后退按钮 -->
         <view class="control-btn prev-btn" bindtap="stopPlay">
-          <image class="btn-icon emoji-icon" src="/assets/icons/23ea.png" mode="aspectFit" />
+          <image class="btn-icon emoji-icon" src="/assets/icons/player-prev-brown.png" mode="aspectFit" />
         </view>
 
         <!-- 主播放按钮 -->
         <view class="main-play-btn {{isPlaying ? 'playing' : ''}}" bindtap="togglePlay">
-          <image wx:if="{{!isPlaying}}" class="play-icon emoji-icon" src="/assets/icons/25b6.png" mode="aspectFit" />
-          <image wx:else class="pause-icon emoji-icon" src="/assets/icons/23f8.png" mode="aspectFit" />
+          <image wx:if="{{!isPlaying}}" class="play-icon emoji-icon" src="/assets/icons/player-play.png" mode="aspectFit" />
+          <image wx:else class="pause-icon emoji-icon" src="/assets/icons/player-pause.png" mode="aspectFit" />
         </view>
 
         <!-- 前进按钮 -->
         <view class="control-btn next-btn" bindtap="stopPlay">
-          <image class="btn-icon emoji-icon" src="/assets/icons/23e9.png" mode="aspectFit" />
+          <image class="btn-icon emoji-icon" src="/assets/icons/player-next-brown.png" mode="aspectFit" />
         </view>
       </view>
 
@@ -122,12 +122,12 @@
     <!-- 翻页控制 -->
     <view class="page-controls">
       <view class="control-btn" bindtap="prevPage" hover-class="control-btn-hover" disabled="{{currentPageIndex === 0}}">
-        <image class="control-icon emoji-icon" src="/assets/icons/25c0.png" mode="aspectFit" />
+        <image class="control-icon emoji-icon" src="/assets/icons/arrow-left-brown.png" mode="aspectFit" />
         <text class="control-text">上一页</text>
       </view>
       <view class="control-btn" bindtap="nextPage" hover-class="control-btn-hover" disabled="{{currentPageIndex >= book.pages.length - 1}}">
         <text class="control-text">下一页</text>
-        <image class="control-icon emoji-icon" src="/assets/icons/25b6.png" mode="aspectFit" />
+        <image class="control-icon emoji-icon" src="/assets/icons/arrow-right-brown.png" mode="aspectFit" />
       </view>
     </view>
 
